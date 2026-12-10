@@ -159,19 +159,6 @@ def project_showcase(p):
             '<h3 class="project-showcase-gallery-title">Přímo z projektu</h3><div class="project-showcase-gallery">'+''.join(shots)+'</div>'+link+'</section>')
 
 
-def valkyrie_video(p):
-    video=escape(p['video'],quote=True)
-    poster=escape(p['poster'],quote=True)
-    return ('<section id="valkyra" class="valkyra-web relative z-10 mx-auto max-w-7xl px-6" aria-labelledby="valkyra-title">'
-            '<div class="valkyra-web-copy"><p class="valkyra-web-kicker">// 3D ukázka z NexVerse</p>'
-            '<h2 id="valkyra-title">'+escape(p['heading'])+'</h2>'
-            '<p>'+escape(p['text'])+'</p></div>'
-            '<figure><video controls playsinline preload="metadata" controlslist="nodownload" poster="'+poster+'" '
-            'aria-label="Crimson Valkýra: celá postava, křídla a světelné efekty">'
-            '<source src="'+video+'" type="video/mp4">Tento prohlížeč neumí přehrát ukázku.</video>'
-            '<figcaption>'+escape(p['caption'])+' Podrobnosti si můžeš prohlédnout na celé obrazovce.</figcaption></figure></section>')
-
-
 def render(slug,page):
     title=page['title']+' — MORFIAI' if slug else 'MORFIAI — každý nápad je začátek nového světa'
     head=template('head')
@@ -212,10 +199,6 @@ def render(slug,page):
     if page.get('presentation'):
         head=head.replace('</head>','<link rel="stylesheet" href="assets/engine-presentation.css?v=1"/></head>')
         pres=presentation(page['presentation'])
-    valkyra=''
-    if page.get('valkyrie_video'):
-        valkyra=valkyrie_video(page['valkyrie_video'])
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/valkyra-showcase.css?v=1"/></head>')
     showcase=''
     if page.get('showcase'):
         head=head.replace('</head>','<link rel="stylesheet" href="assets/project-showcase.css?v=1"/></head>')
@@ -249,7 +232,7 @@ def render(slug,page):
                '<div class="article-rule transition-all duration-700 ease-out opacity-0" style="transition-delay:140ms" aria-hidden="true"></div>')
         article='<section id="pribeh" class="site-article relative z-10 mx-auto max-w-3xl px-6 py-28">'+intro+''.join(parts)+'</section>'
     contact=template('contact',heading=page.get('contact_heading','Máte nápad? <em class="text-neon-gradient">Ozvěte se.</em>'),text=escape(page.get('contact_text','Zajímá vás některý z projektů nebo spolupráce? Napište nám.')))
-    out=head+'<body><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+'<div class="h-px bg-neon-gradient"></div>'+valkyra+features+dl+live+pres+showcase+split+article+contact+template('foot')
+    out=head+'<body><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+'<div class="h-px bg-neon-gradient"></div>'+features+dl+live+pres+showcase+split+article+contact+template('foot')
     # Content must remain available if JS is disabled. Reveal animation is progressive.
     out=out.replace('</head>','<noscript><style>.opacity-0{opacity:1!important}.translate-y-8{transform:none!important}</style></noscript></head>')
     path=ROOT/slug/'index.html' if slug else ROOT/'index.html'

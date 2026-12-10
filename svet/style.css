@@ -89,5 +89,5 @@ input[type=search] { width: 100%; font: inherit; color: var(--text); background:
   background: #0c1418ee; border-radius: 9px; max-width: calc(100% - 24px); }
 #picture-controls[hidden], #game-picture[hidden], #picture-fullscreen[hidden] { display: none; }
 #picture-label { padding: 0 5px; font-size: 12px; color: var(--muted); }
-body.original-picture .panel, body.original-picture .panel-toggle { display: none; }
+body.original-picture .panel, body.original-picture .panel-toggle, body.original-picture .map-world-labels { display: none; }
 @media (max-width: 720px) { body:not(.original-picture) #picture-controls { top: 54px; bottom: auto; } }

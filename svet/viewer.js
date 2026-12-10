@@ -28,6 +28,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, LOW_END ? 1.25 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const labels = new CSS2DRenderer();
 labels.domElement.style.cssText = 'position:fixed;inset:0;pointer-events:none';
+labels.domElement.classList.add('map-world-labels');
 document.body.appendChild(labels.domElement);
 
 const scene = new THREE.Scene();

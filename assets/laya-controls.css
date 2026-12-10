@@ -36,3 +36,15 @@
 .nex-glb-live > .nex-download-controls{max-height:none!important}
 
 .nex-face-controls{flex-wrap:wrap;gap:8px 18px}.nex-face-controls select{background:#080c10;color:var(--neon-cyan);border:1px solid currentColor;padding:8px;min-height:40px;max-width:155px}
+
+/* Efekty náhledu (Crimson Valkýra): řádek pod výběrem animace, stejné prvky jako u tváře. */
+.nex-fx-controls{position:relative;order:3;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0;color:var(--neon-cyan);font:12px JetBrains Mono,monospace}
+.nex-fx-controls label{display:flex;align-items:center;gap:8px;min-height:40px}
+.nex-fx-controls select{background:#080c10;color:var(--neon-cyan);border:1px solid currentColor;padding:8px;min-height:40px;max-width:250px}
+.nex-fx-controls button{padding:8px 12px;border:1px solid currentColor;background:#080c10;color:inherit;min-height:40px}
+.nex-fx-controls button:disabled,.nex-fx-controls select:disabled{opacity:.4}
+.nex-fx-controls[data-fx-active="on"] select{border-color:var(--neon-pink);color:var(--neon-pink)}
+#nex-glb-viewer:has(.nex-fx-controls) .nex-animation-controls{order:4}
+#nex-glb-viewer:has(.nex-fx-controls) .nex-download-controls{order:5}
+@media(max-width:640px){.nex-fx-controls{gap:8px;padding:4px 0}.nex-fx-controls label{flex:1 1 100%;min-width:0;justify-content:space-between}.nex-fx-controls select{flex:1;min-width:0;max-width:none;min-height:44px}}
+.nex-fx-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}

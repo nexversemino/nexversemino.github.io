@@ -9,7 +9,7 @@
 <meta property="og:description" content="Živý svět, ve kterém rozhoduje AI Laya. Sleduj ho v přímém přenosu.">
 <meta property="og:url" content="https://morfiai.eu/svet/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=8c3062e248">
+<link rel="stylesheet" href="style.css?v=original-live-1">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -19,6 +19,12 @@
 </head>
 <body>
 <canvas id="scene"></canvas>
+<div id="game-picture" hidden><img id="game-frame" alt="Živý pohled přímo ze hry Korálkový lov"></div>
+<div id="picture-controls" role="group" aria-label="Pohled do světa" hidden>
+  <span id="picture-label">Původní obraz hry · živě</span>
+  <button type="button" id="picture-mode" aria-pressed="false">Zobrazit 3D mapu</button>
+  <button type="button" id="picture-fullscreen">Celá obrazovka</button>
+</div>
 
 <header class="bar">
   <div class="brand"><a href="https://morfiai.eu/">MORFIAI</a> · Laya World <span>· živý svět</span></div>
@@ -64,6 +70,6 @@
   </div>
 </div>
 
-<script type="module" src="viewer.js?v=2adcb20816"></script>
+<script type="module" src="viewer.js?v=original-live-1"></script>
 </body>
 </html>

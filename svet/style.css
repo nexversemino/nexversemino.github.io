@@ -78,3 +78,15 @@ input[type=search] { width: 100%; font: inherit; color: var(--text); background:
   .panel-toggle { display: block; }
   .viewers { display: none; }
 }
+
+/* Dekódované snímky z viewportu původní hry. Mapa zůstává jako alternativní pohled. */
+#game-picture { position: fixed; inset: 0; background: #070b0d; pointer-events: none; }
+#game-picture img { width: 100%; height: 100%; object-fit: contain; display: block; }
+#game-picture:fullscreen { width: 100%; height: 100%; }
+#picture-controls { position: fixed; z-index: 2; left: 12px; bottom: 12px; display: flex;
+  gap: 6px; flex-wrap: wrap; align-items: center; padding: 6px; border: 1px solid var(--line);
+  background: #0c1418ee; border-radius: 9px; max-width: calc(100% - 24px); }
+#picture-controls[hidden], #game-picture[hidden], #picture-fullscreen[hidden] { display: none; }
+#picture-label { padding: 0 5px; font-size: 12px; color: var(--muted); }
+body.original-picture .panel, body.original-picture .panel-toggle { display: none; }
+@media (max-width: 720px) { body:not(.original-picture) #picture-controls { top: 54px; bottom: auto; } }

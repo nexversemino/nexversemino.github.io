@@ -1,7 +1,7 @@
 import {attachDownloads} from './animation-downloads.js?v=3';
 import {bindFace} from './facial-controls.js?v=5';
-import {attachValkyraFx} from './valkyra-fx.js?v=2';
-import {characters,labels} from './character-data.js?v=13';
+import {attachValkyraFx} from './valkyra-fx.js?v=3';
+import {characters,labels} from './character-data.js?v=14';
 let viewerRuntime;
 function runtime(){
  if(!viewerRuntime)viewerRuntime=import('/assets/vendor/model-viewer-3.5.0.min.js?face=1').catch(error=>{viewerRuntime=null;throw error});

@@ -24,13 +24,16 @@ def cards(items):
         result.append(card)
     return ''.join(result)
 
-LINK=re.compile(r'\[([^\]]+)\]\((https://[^)\s]+)\)')
+LINK=re.compile(r'\[([^\]]+)\]\((https://[^)\s]+|/(?!/)[a-zA-Z0-9/#_-]*|#[a-zA-Z0-9_-]+)\)')
 def inline(text):
     # Article text supports [label](https://url) links; everything else stays escaped plain text.
     result=[];pos=0
     for match in LINK.finditer(text):
         result.append(escape(text[pos:match.start()]))
-        result.append('<a href="'+escape(match.group(2),quote=True)+'" target="_blank" rel="noopener">'+escape(match.group(1))+'</a>')
+        href=match.group(2)
+        if href.startswith('#'): href='/blog/'+href
+        external=' target="_blank" rel="noopener"' if href.startswith('https://') else ''
+        result.append('<a href="'+escape(href,quote=True)+'"'+external+'>'+escape(match.group(1))+'</a>')
         pos=match.end()
     result.append(escape(text[pos:]))
     return ''.join(result)
@@ -150,9 +153,11 @@ def project_showcase(p):
         shots.append('<figure><a href="%s" aria-label="%s"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"></a><figcaption>%s</figcaption></figure>'
                      %(src,escape('Zvětšit ukázku: '+alt,quote=True),src,escape(alt,quote=True),w,h,escape(cap)))
     link=''
+    if p.get('story_note'):
+        link='<p class="project-showcase-intro">'+escape(p['story_note'])+'</p>'
     if p.get('link'):
         href,label=p['link']
-        link='<a class="project-showcase-link" href="'+escape(href,quote=True)+'">'+escape(label)+' <span aria-hidden="true">→</span></a>'
+        link+='<a class="project-showcase-link" href="'+escape(href,quote=True)+'">'+escape(label)+' <span aria-hidden="true">→</span></a>'
     return ('<section id="stav-projektu" class="project-showcase relative z-10 mx-auto max-w-7xl px-6" aria-labelledby="stav-projektu-title">'
             '<p class="project-showcase-status">'+escape(p['label'])+'</p>'
             '<h2 id="stav-projektu-title">Co už funguje <em class="text-neon-gradient">a co chystáme</em></h2>'
@@ -188,6 +193,15 @@ def render(slug,page):
     # Sample mesh caption is a real visual demo, not a product benchmark.
     hero=hero.replace('MESH: dragon_v3.fbx','UKÁZKA: neonový drak').replace('polys 48 210 · rig ✓ · anim 24','animovaná ukázka · 3D náhled')
     features=template('features',eyebrow=page['eyebrow'],heading=page['heading'],cards=cards(page['cards']))
+    if page.get('card_groups'):
+        grouped=[]
+        for i,(label,numbers) in enumerate(page['card_groups'],1):
+            ident=f'kronika-karty-{i}'
+            grouped.append(f'<section class="chronicle-card-group" aria-labelledby="{ident}"><h3 id="{ident}">{escape(label)}</h3>'
+                           '<div data-orb="cards" class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">'
+                           +cards([page['cards'][n-1] for n in numbers])+'</div></section>')
+        features,n=re.subn(r'<div data-orb="cards"[^>]*>.*?</div></section>\s*$',lambda _:''.join(grouped)+'</section>',features,flags=re.S)
+        assert n==1, 'Story cards template changed'
     split=template('split',eyebrow=page['split'][0],heading=page['split'][1],text=escape(page['split'][2]),workflow=escape('\n'.join(page['workflow'])))
     live=''
     if page.get('live'):
@@ -213,11 +227,17 @@ def render(slug,page):
         showcase=project_showcase(page['showcase'])
     article=''
     if page.get('article'):
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=2"/><script type="module" src="assets/article-story.js?v=1"></script><script type="module" src="assets/article-scenes.js?v=1"></script></head>')
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=3"/><script type="module" src="assets/article-story.js?v=2"></script><script type="module" src="assets/article-scenes.js?v=1"></script></head>')
         parts=[]
         section=0
         for i,item in enumerate(page['article']):
             tag,text,*extra=item
+            if tag=='ad':
+                paragraphs=''.join('<p>'+escape(line)+'</p>' for line in extra[0])
+                parts.append('<aside class="article-ad" aria-label="Vymyšlená reklama">'
+                             '<span class="article-ad-label">Vymyšlená reklama z kroniky</span>'
+                             '<h3>'+escape(text)+'</h3>'+paragraphs+'</aside>')
+                continue
             scene=extra[0] if extra else None
             scene_attr=' data-scene="%s"'%scene if scene else ''
             delay=(i%4)*70
@@ -238,6 +258,27 @@ def render(slug,page):
         intro=('<p class="article-eyebrow transition-all duration-700 ease-out opacity-0" style="transition-delay:0ms">// příběh morfiai</p>'
                '<h2 class="article-title transition-all duration-700 ease-out translate-y-8 opacity-0" data-orb="drop" data-orb-color="var(--neon-pink)" style="transition-delay:70ms">Každý nápad je začátek nového světa…</h2>'
                '<div class="article-rule transition-all duration-700 ease-out opacity-0" style="transition-delay:140ms" aria-hidden="true"></div>')
+        if page.get('article_groups'):
+            split_chapters=re.split(r'(?=<h2 id="pribeh-[0-9]+")',''.join(parts))
+            toc=[]; blocks=[]; pos=0
+            chapter_names=[text for tag,text,*_ in page['article'] if tag=='h2']
+            assert len(split_chapters)==len(chapter_names)+1
+            included=[]
+            for g in page['article_groups']:
+                key='kronika-'+g['id']
+                label=escape(g['title'])
+                links=[]; body=[]
+                for cid in g['chapters']:
+                    included.append(cid)
+                    pos+=1
+                    chapter=re.sub(r'(class="article-num" aria-hidden="true">// )[0-9]+',lambda a:a[1]+f'{pos:02}',split_chapters[cid],count=1)
+                    body.append(chapter)
+                    links.append(f'<li><a href="/blog/#pribeh-{cid}">{escape(chapter_names[cid-1])}</a></li>')
+                toc.append(f'<div><a class="chronicle-toc-title" href="/blog/#{key}">{label}</a><ul>'+''.join(links)+'</ul></div>')
+                blocks.append(f'<section class="chronicle-chapter-group" aria-labelledby="{key}"><h2 class="chronicle-group-label" id="{key}">{label}</h2>'
+                              +''.join(body)+'</section>')
+            assert sorted(included)==list(range(1,len(chapter_names)+1)), included
+            parts=[split_chapters[0],'<nav class="chronicle-toc" aria-label="Obsah kroniky">'+''.join(toc)+'</nav>',*blocks]
         article='<section id="pribeh" class="site-article relative z-10 mx-auto max-w-3xl px-6 py-28">'+intro+''.join(parts)+'</section>'
     contact=template('contact',heading=page.get('contact_heading','Máte nápad? <em class="text-neon-gradient">Ozvěte se.</em>'),text=escape(page.get('contact_text','Zajímá vás některý z projektů nebo spolupráce? Napište nám.')))
     out=head+'<body><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+'<div class="h-px bg-neon-gradient"></div>'+features+dl+live+pres+showcase+split+article+contact+template('foot')

@@ -562,7 +562,12 @@
           1440,
           960
         ]
-      ]
+      ],
+      "link": [
+        "/blog/#pribeh-12",
+        "Jak MILO „zotročil“ ChatGPT, aby nakupoval za něj"
+      ],
+      "story_note": "Nákupy? Já bych si raději dala kávu. Při jednom testu to nejspíš napadlo i MILA."
     }
   },
   "laya": {
@@ -675,12 +680,12 @@
       "má svůj příběh."
     ],
     "eyebrow": "Firma, která se napsala sama",
-    "heading": "Z experimentu <em class=\"text-neon-gradient\">do skutečnosti</em>",
+    "heading": "Kronika: <em class=\"text-neon-gradient\">ze zákulisí MORFIAI</em>",
     "cards": [
       [
         "„Mami, já chci taky!“",
         "Příběh MinoBuddy. Hledáme odborníky a partnery, kteří pomohou s bezpečným spuštěním.",
-        "/blog/#pribeh"
+        "/blog/#pribeh-4"
       ],
       [
         "Co vzniká v MORFIAI",
@@ -704,17 +709,17 @@
       ],
       [
         "Laya a 114 kamenů",
-        "Co udělá herní postava, když jí dáte skoro stovku kamenů? Najde si další.",
+        "Laya dostala 99 kamenů. Našla si dalších patnáct.",
         "/blog/#pribeh-11"
       ],
       [
         "Kdo tady vlastně nakupuje?",
-        "Z testu nákupního asistenta vznikla malá scénka o delegování práce.",
+        "MILO měl nakupovat. ChatGPT pořád držel myš. A já si chtěla zahrát DOOMa.",
         "/blog/#pribeh-12"
       ],
       [
         "Sonnetův alarm",
-        "Jak se do kroniky dostali kreslení panáčci a přeskočitelné scénky.",
+        "Na obrazovce se neukázalo nic. Zato počítač nešel přeslechnout.",
         "/blog/#pribeh-13"
       ],
       [
@@ -741,7 +746,7 @@
       "Vy",
       "vlastní nápady"
     ],
-    "cta": "Číst příběhy",
+    "cta": "Vybrat příběh",
     "contact_text": "Máte zkušenosti, technologie nebo možnosti, které pomohou s bezpečným spuštěním MinoBuddy? Budeme rádi, když se ozvete.",
     "article": [
       [
@@ -987,6 +992,10 @@
       [
         "p",
         "A spolu s ní také poměrně neobvyklé personální oddělení."
+      ],
+      [
+        "p",
+        "[Podívat se na NexVerse AI Command Center](/command-center/)"
       ],
       [
         "h2",
@@ -1235,16 +1244,42 @@
         "Našla si dalších patnáct kamenů. Z testu házení tak byl test toho, čemu dá Laya v herním světě přednost. A já místo úklidu inventáře začala přemýšlet, co vlastně měla ve hře důvod sbírat."
       ],
       [
+        "p",
+        "[Podívat se na Laya World](/laya/). A když se Laya jindy zastavila u skály, [Sonnet na sebe upozornil po svém](#pribeh-13)."
+      ],
+      [
         "h2",
         "Kdo tady vlastně nakupuje?"
       ],
       [
         "p",
-        "Při testování jsem chtěla, aby mi MILO ulehčil nákup. V kronice z toho vznikla krátká komediální scénka: MILO chvíli kouká do košíku, pak ho nenápadně posune ChatGPT. I asistent, kterého jsem chtěla naučit šetřit práci, si nakonec práci ušetřil po svém."
+        "Bylo potřeba nakoupit. Ale já si chtěla dát kávu a zahrát DOOMa. Od toho mám přece MILA. Na zkoušku měl podle minulých nákupů zjistit, co kupuju pravidelně a co je zrovna v akci. Probrali jsme i kupóny a jestli budou potřeba tašky."
       ],
       [
         "p",
-        "Za tím vtipem je docela praktická otázka: co chci asistentovi přenechat, a co chci pořád rozhodovat sama? Chci se třeba zeptat, kde je mléko v akci, i když ještě vůbec nevím, jestli budu nakupovat."
+        "Pak koukám: leták Tesca prochází ChatGPT. „Jako kdo nakupuje?“ Samozřejmě ne ten, koho zkoušíme. Když měl přijít na řadu MILO, ChatGPT pořád držel myš. Okno MILA se mezitím zavřelo a zase otevřelo. V tu chvíli už jsem si jen říkala: „Kdo dneska nakoupí? Přijímáme sázky.“"
+      ],
+      [
+        "p",
+        "Jeden závěr z testu máme: „Takže víme, že ChatGPT umí skoro nakoupit.“ A MILO? Asi taky chtěl hrát DOOMa."
+      ],
+      [
+        "ad",
+        "MILO: Nákupy bez starostí. Tedy alespoň těch vašich.",
+        [
+          "Dramatická hudba. Prázdná lednice. „Dočkáme se nákupu, nebo přivezou jen shnilou okurku?“",
+          "Střih. Kurýr drží jednu shnilou okurku.",
+          "„Takhle nějak probíhal náš vývoj. Ale nebojte. Už jsme to vyladili.“",
+          "Po titulcích: „A ty tašky chcete, nebo ne?“"
+        ]
+      ],
+      [
+        "p",
+        "Okurka patří do vymyšlené reklamy, ne do skutečné objednávky. Tohle byl test. [MILO](/milo/) je pořád prototyp bez skutečných objednávek a plateb."
+      ],
+      [
+        "p",
+        "Chcete si taky vytvořit vlastního MILA, který pochopí zadání tak dobře, že ušetří práci i sobě a deleguje ji na jinou AI? [Mrkněte na AI Command Center](/command-center/)."
       ],
       [
         "h2",
@@ -1252,11 +1287,23 @@
       ],
       [
         "p",
-        "Když jsme vymýšlely, jak kreslit naše AI kolegy, Sonnet dostal místo hlavy alarm. Viděla jsem, jak mezi odstavci pobíhá panáček, bliká a svolává celé vývojové oddělení."
+        "Sonnet čekal, až vypnu běžící Layu, která mezitím koukala do skály. Potřeboval upoutat moji pozornost, tak jsem mu řekla, ať si upozornění udělá, jak chce. Tehdy mi nedošlo, že on to rád trochu přežene."
       ],
       [
         "p",
-        "Tak se z nápadu na pár článků stalo čtení s krátkými scénkami. A nebojte, tyhle se dají přeskočit."
+        "Celoobrazovkové upozornění se neukázalo. Zato pípání, to se povedlo. Vybral snad jeden z nejotravnějších zvuků, co mohl, a nešlo to normálně vypnout. Tak jsem ztlumila zvuk celého počítače. Teď už si toho určitě všimnu."
+      ],
+      [
+        "p",
+        "Pak po mně Sonnet chtěl povolení, aby mohl ukončit vlastní upozornění. Takže mě nejdřív potřeboval přivolat. A pak mě potřeboval ještě jednou, aby mohl s přivoláváním přestat."
+      ],
+      [
+        "p",
+        "Až potom jsem pro kroniku navrhla kresleného Sonneta s alarmem místo hlavy. Do scénky dostal i větu, že ten poslední alarm nejspíš nejde zavřít dodnes. To už byl vtip. To pípání předtím bohužel ne."
+      ],
+      [
+        "p",
+        "V ten večer mě to pobavilo. Při práci ale chci vědět, kdo právě ovládá počítač a jak mu vzít myš zpátky. Odtud je to jen krok k další příhodě: [Kdo tady vlastně nakupuje?](#pribeh-12)"
       ],
       [
         "h2",
@@ -1271,7 +1318,62 @@
         "Právě proto ukazuju i věci, které jsou ještě ve vývoji. Když vidíte první pokus a to, co se nepovedlo, je snazší představit si, že s vlastním nápadem můžete začít taky."
       ]
     ],
-    "contact_heading": "Pomozte nám otevřít <em class=\"text-neon-gradient\">MinoBuddy</em>"
+    "contact_heading": "Pomozte nám otevřít <em class=\"text-neon-gradient\">MinoBuddy</em>",
+    "card_groups": [
+      [
+        "Příběhy z kroniky",
+        [
+          1,
+          5,
+          6,
+          8,
+          7,
+          9
+        ]
+      ],
+      [
+        "Projekty, které v kronice potkáte",
+        [
+          2,
+          3,
+          4
+        ]
+      ]
+    ],
+    "article_groups": [
+      {
+        "id": "zacatky",
+        "title": "Jak to začalo",
+        "chapters": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "zakulisi",
+        "title": "Ze zákulisí vývoje",
+        "chapters": [
+          5,
+          6,
+          7,
+          10,
+          11,
+          13,
+          12
+        ]
+      },
+      {
+        "id": "co-dal",
+        "title": "Co bude dál",
+        "chapters": [
+          8,
+          9,
+          14
+        ]
+      }
+    ]
   },
   "3d-tisky": {
     "title": "3D tisky ke stažení",

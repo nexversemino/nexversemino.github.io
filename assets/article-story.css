@@ -74,3 +74,22 @@
   33% { color: #e32bff; }
   67% { color: #ffc629; }
 }
+
+/* Kronika: čtení po částech, funkční i bez JavaScriptu. */
+.chronicle-card-group{margin-top:3rem}
+.chronicle-card-group>h3{margin:0 0 1.15rem;font:600 .83rem/1.5 'JetBrains Mono',monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--neon-cyan)}
+.chronicle-card-group+.chronicle-card-group{margin-top:3.75rem;padding-top:1.75rem;border-top:1px solid var(--border)}
+.chronicle-toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2.5rem 0 0}
+.chronicle-toc>div{min-width:0;padding:1rem;border:1px solid var(--border);background:color-mix(in srgb,var(--background) 94%,var(--neon-cyan))}
+.chronicle-toc-title{font:600 .82rem/1.45 'JetBrains Mono',monospace;color:var(--neon-cyan)}
+.chronicle-toc ul{margin:.8rem 0 0;padding-inline-start:1rem;list-style:disc}
+.chronicle-toc li{margin-top:.55rem;font-size:.92rem;line-height:1.4;overflow-wrap:anywhere}
+.chronicle-toc a:hover{text-decoration:underline;text-underline-offset:.2em;color:var(--neon-pink)}
+.chronicle-toc a:focus-visible{outline:2px solid var(--neon-cyan);outline-offset:3px}
+#pribeh .chronicle-group-label{margin-top:4rem;padding:.65rem .85rem;border-left:3px solid var(--neon-pink);font:600 .85rem/1.45 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--neon-pink);background:color-mix(in srgb,var(--background) 93%,var(--neon-pink))}
+.chronicle-group-label+h2{margin-top:2.1rem}
+.article-ad{margin:2.25rem 0;padding:clamp(1rem,3vw,1.55rem);border:1px solid var(--border);border-left:3px solid var(--neon-lime);background:color-mix(in srgb,var(--background) 94%,var(--neon-lime))}
+.article-ad-label{font:600 .78rem/1.4 'JetBrains Mono',monospace;color:var(--neon-lime)}
+.site-article .article-ad h3{margin-top:.65rem;color:var(--foreground)}
+.site-article .article-ad p{margin-top:.85rem;line-height:1.65}
+@media(max-width:680px){.chronicle-toc{grid-template-columns:1fr}.chronicle-card-group+.chronicle-card-group{margin-top:2.75rem}}

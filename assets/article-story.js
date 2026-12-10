@@ -19,7 +19,7 @@ if(section){
   nav.setAttribute('aria-label','Kapitoly článku');
   for(const head of heads){
    const link=document.createElement('a');
-   link.href='#'+head.id;
+   link.href=location.pathname+'#'+head.id;
    const dot=document.createElement('span');
    dot.className='article-dot';
    const label=document.createElement('span');
@@ -27,7 +27,9 @@ if(section){
    label.textContent=(head.dataset.chapter||'').trim();
    link.append(dot,label);
    link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
     event.preventDefault();
+    if(location.hash!=='#'+head.id)history.pushState(null,'',link.getAttribute('href'));
     head.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
    });
    nav.appendChild(link);

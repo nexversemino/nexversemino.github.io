@@ -1,3 +1,4 @@
+import {livePicture} from '../assets/laya-picture-feed.js?v=1';
 // Laya World · živý svět – prohlížeč pro diváky.
 // Veřejně: stránka na morfiai.eu/svet stahuje stav světa z live.morfiai.eu (Hostinger), kam ho posílá herní PC.
 // Místně: připojí se přes WebSocket přímo k python/live_relay.py. Stránka jen zobrazuje, nic neovládá.
@@ -207,6 +208,7 @@ function followPoint() {
 let lastFollow = null;
 function animate(now) {
   requestAnimationFrame(animate);
+  if (document.hidden || document.body.classList.contains('original-picture')) return;
   const dt = Math.min(0.1, (now - (animate.last || now)) / 1000); animate.last = now;
   const k = 1 - Math.exp(-8 * dt);
   for (const t of tracks.values()) { t.p.lerp(t.target, k); t.yaw = lerpAngle(t.yaw, t.targetYaw, k); }
@@ -323,8 +325,8 @@ async function pollLoop() {
         state.viewers = s.viewers || state.viewers;
         if (online && s.server_time !== lastServerTime) {
           lastServerTime = s.server_time;
-          const { game_picture, ...core } = s.core;
-          showGamePicture(game_picture);
+          const { game_picture, game_picture_frames, ...core } = s.core;
+          player.update({game_picture,game_picture_frames});
           onMessage({ ...core, type: 'core' });
           if (s.crowd) onMessage({ ...s.crowd, type: 'crowd' });
         }
@@ -342,23 +344,22 @@ async function pollLoop() {
       fetch(`${API}/api/ping.php?s=${sid}`, { cache: 'no-store' }).then((r) => r.ok && r.json())
         .then((p) => { if (p) state.viewers = p.viewers; }).catch(() => {});
     }
-    if (!online || performance.now() - lastPictureAt > 4500) clearGamePicture();
+    if (!online || !player.fresh()) player.clear();
     if (online !== state.online || !reachable) { state.online = online; renderStatus(!reachable); }
     else if (online) renderStatus();
-    await sleep(online ? 500 : 3000);
+    await sleep(document.hidden ? 3000 : online ? 440 : 3000);
   }
 }
 function connect() { if (USE_WS) connectWs(); else pollLoop(); }
 
 // ---------- panel ----------
 const $ = (id) => document.getElementById(id);
-let lastPictureId = '', lastPictureAt = -Infinity, preferOriginal = true;
+let available = false, preferOriginal = true;
 const pictureView = $('game-picture');
 const pictureFrame = $('game-frame');
 const pictureToggle = $('picture-mode');
 const fullscreen = $('picture-fullscreen');
 function applyPictureView() {
-  const available = !!lastPictureId;
   $('picture-controls').hidden = !available;
   pictureView.hidden = !(available && preferOriginal);
   document.body.classList.toggle('original-picture', available && preferOriginal);
@@ -367,32 +368,24 @@ function applyPictureView() {
   $('picture-label').textContent = preferOriginal ? 'Původní obraz hry · živě' : '3D mapa světa · živě';
   fullscreen.hidden = !available || !preferOriginal || !document.fullscreenEnabled;
 }
-function showGamePicture(frame) {
-  if (!frame || typeof frame.id !== 'string' || !/^\d{10,22}$/.test(frame.id) ||
-      typeof frame.jpeg !== 'string' || frame.jpeg.length > 96000 || !/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(frame.jpeg)) return;
-  if (frame.id === lastPictureId) return;
-  const wasAvailable = !!lastPictureId;
-  lastPictureId = frame.id;
-  lastPictureAt = performance.now();
-  pictureFrame.src = 'data:image/jpeg;base64,' + frame.jpeg;
-  if (!wasAvailable) applyPictureView();
-}
-function clearGamePicture() {
-  if (!lastPictureId) return;
-  lastPictureId = '';
-  lastPictureAt = -Infinity;
-  pictureFrame.removeAttribute('src');
-  if (document.fullscreenElement === pictureView) document.exitFullscreen().catch(() => {});
-  applyPictureView();
-}
+const player = livePicture({
+  paint: src => { pictureFrame.src = src; },
+  availability: show => {
+    available = show;
+    if (!show) {
+      pictureFrame.removeAttribute('src');
+      if (document.fullscreenElement === pictureView) document.exitFullscreen().catch(() => {});
+    }
+    applyPictureView();
+  },
+  reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches
+});
 pictureToggle.addEventListener('click', () => { preferOriginal = !preferOriginal; applyPictureView(); });
 fullscreen.addEventListener('click', () => { pictureView.requestFullscreen?.().catch(() => {}); });
 function setStatus(text, online) { $('status').className = 'status ' + (online ? 'online' : 'offline'); $('status').querySelector('b').textContent = text; }
 function renderStatus(disconnected = false) {
   setStatus(state.online ? 'Laya je vzhůru · živě' : disconnected ? 'Nedostupné' : 'Laya spí', state.online);
   $('sleeping').hidden = state.online;
-  const video = document.querySelector('.sleeping-video');   // smyčka ze hry jen když Laya spí
-  if (video) { if (state.online) video.pause(); else video.play().catch(() => {}); }
   $('viewers').textContent = state.online ? `${state.viewers} ${state.viewers === 1 ? 'divák' : state.viewers < 5 ? 'diváci' : 'diváků'}` : '';
 }
 // Názvy taktik stejně jako v python/directives.py (LABELS) + pár dalších, které hra posílá.
@@ -472,6 +465,6 @@ $('panel-toggle').addEventListener('click', () => $('panel').classList.toggle('h
 
 // ---------- start ----------
 ensureTerrain();
-setInterval(() => { if (state.online) ensureTerrain(); }, 5000);
+setInterval(() => { if (state.online && !document.hidden && !document.body.classList.contains('original-picture')) ensureTerrain(); }, 5000);
 requestAnimationFrame(animate);
 connect();

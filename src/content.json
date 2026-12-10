@@ -585,22 +585,21 @@
       ],
       [
         "Živý svět",
-        "Sleduj Layu v přímém přenosu, když běží její počítač. Když spí, ukáže se ukázka ze hry.",
+        "Sleduj Layu v přímém přenosu, když běží její počítač.",
         "/svet/"
       ]
     ],
     "live": {
       "eyebrow": "Živý svět",
       "heading": "Laya právě <em class=\"text-neon-gradient\">rozhoduje</em>",
-      "text": "Když běží hra na připojeném počítači, může stránka ukázat živý stav světa. Když přenos není dostupný, podívejte se na záznam z Korálkového lovu.",
-      "video": "/svet/media/nahled.mp4",
+      "text": "Když Laya hraje, tady uvidíš malý živý náhled z Korálkového lovu. Kliknutím ho otevřeš ve větším zobrazení.",
       "poster": "/svet/media/nahled.jpg",
       "status_url": "https://live.morfiai.eu/state/state.json",
-      "badge": "Ukázka ze hry",
+      "badge": "Připojuji živý náhled…",
       "caption": "Sledovat živý svět →",
       "link": "/svet/",
       "button": "Otevřít živý svět",
-      "note": "Video je záznam ze skutečné hry. Stav připojení ukazuje stránka živého světa."
+      "note": "Když je přenos offline, náhled ukáže jen statický snímek ze hry."
     },
     "split": [
       "Průběžný vývoj",

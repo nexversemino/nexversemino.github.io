@@ -56,7 +56,14 @@
       "vlastní nápady"
     ],
     "cta": "Objevit projekty",
-    "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám."
+    "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám.",
+    "valkyrie_video": {
+      "video": "/assets/valkyra-showcase/crimson-valkyra.mp4",
+      "poster": "/assets/valkyra-showcase/crimson-valkyra.webp",
+      "heading": "Crimson Valkýra",
+      "text": "Okřídlená postava z NexVerse Asset Enginu. V krátké ukázce je vidět celá silueta, práce křídel a světelné efekty.",
+      "caption": "Samostatná pohybová ukázka pro MORFIAI. Pouze video."
+    }
   },
   "engine": {
     "title": "NexVerse Asset Engine",

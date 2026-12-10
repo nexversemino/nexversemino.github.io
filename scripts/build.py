@@ -92,24 +92,28 @@ def presentation(p):
     out.append('</section>')
     return ''.join(out)
 
+def live_card(l):
+    return ('<a class="laya-live-frame" href="%s" aria-label="%s">'
+            '<img class="laya-live-game" src="%s" alt="Náhled původní hry Korálkový lov" width="640" height="360" decoding="async"/>'
+            '<span class="laya-live-badge" data-live-status="%s">%s</span>'
+            '<span class="laya-live-caption">%s</span></a>'
+            %(escape(l['link'],quote=True),escape(l['button'],quote=True),escape(l['poster'],quote=True),
+              escape(l['status_url'],quote=True),escape(l['badge']),escape(l['caption'])))
+
+
 def live_preview(l):
-    """Small live game preview, with a still image only while offline."""
+    """Supporting text beneath the live hero; only one player is loaded."""
     def rv(inner,delay=0):
         return '<div class="%s" style="transition-delay:%dms">%s</div>'%(REVEAL,delay,inner)
     link=escape(l['link'],quote=True)
-    poster=escape(l['poster'],quote=True)
-    return ('<section id="zivy-svet" class="laya-live relative z-10 mx-auto max-w-7xl px-6 py-28">'
+    return ('<section id="zivy-svet-info" class="laya-live relative z-10 mx-auto max-w-7xl px-6 py-28">'
             +rv('<p class="font-mono text-xs uppercase tracking-[0.3em] text-neon-cyan">// %s</p>'
                 '<h2 class="mt-4 max-w-3xl font-display text-5xl font-light leading-[1.2] md:text-6xl"><span data-orb="bounce" data-orb-color="var(--neon-cyan)">%s</span></h2>'
                 '<p class="laya-live-intro">%s</p>'%(escape(l['eyebrow']),l['heading'],escape(l['text'])))
-            +rv('<a class="laya-live-frame" href="%s" aria-label="%s">'
-                '<img class="laya-live-game" src="%s" alt="Náhled původní hry Korálkový lov" width="640" height="360" decoding="async" loading="lazy"/>'
-                '<span class="laya-live-badge" data-live-status="%s">%s</span>'
-                '<span class="laya-live-caption">%s</span></a>'
-                %(link,escape(l['button'],quote=True),poster,escape(l['status_url'],quote=True),escape(l['badge']),escape(l['caption'])),120)
             +rv('<div class="laya-live-actions"><a href="%s" class="block bg-neon-gradient px-10 py-5 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground">%s</a>'
                 '<p class="laya-live-note">%s</p></div>'%(link,escape(l['button']),escape(l['note'])),180)
             +'</section>')
+
 
 def downloads(d):
     """Downloadable 3D print sets (used by /3d-tisky/). Text is escaped; files are plain links
@@ -187,8 +191,14 @@ def render(slug,page):
     split=template('split',eyebrow=page['split'][0],heading=page['split'][1],text=escape(page['split'][2]),workflow=escape('\n'.join(page['workflow'])))
     live=''
     if page.get('live'):
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/laya-live.css?v=small-2"/><script type="module" src="assets/laya-live.js?v=small-2"></script></head>')
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/laya-live.css?v=small-3"/><script type="module" src="assets/laya-live.js?v=small-2"></script></head>')
         live=live_preview(page['live'])
+        if slug == 'laya':
+            head=re.sub(r'<link[^>]*href="assets/hero-(?:CWIhvXXv[.]png|video[.]css[^"]*)"[^>]*>', '', head)
+            head=head.replace('https://morfiai.eu/assets/hero-CWIhvXXv.png','https://morfiai.eu/svet/media/nahled.jpg')
+            marker='<div class="relative min-h-[60vh] overflow-hidden">'
+            assert hero.count(marker)==1 and hero.endswith('</section>')
+            hero=hero.split(marker,1)[0]+'<div id="zivy-svet" class="laya-live laya-live-hero">'+live_card(page['live'])+'</div></section>'
     dl=''
     if page.get('downloads'):
         head=head.replace('</head>','<link rel="stylesheet" href="assets/downloads.css?v=1"/></head>')

@@ -592,7 +592,7 @@
     "live": {
       "eyebrow": "Živý svět",
       "heading": "Laya právě <em class=\"text-neon-gradient\">rozhoduje</em>",
-      "text": "Když Laya hraje, tady uvidíš malý živý náhled z Korálkového lovu. Kliknutím ho otevřeš ve větším zobrazení.",
+      "text": "Když Laya hraje, její přenos vidíš nahoře. Kliknutím na živý náhled ho otevřeš ve větším zobrazení.",
       "poster": "/svet/media/nahled.jpg",
       "status_url": "https://live.morfiai.eu/state/state.json",
       "badge": "Připojuji živý náhled…",
@@ -631,7 +631,7 @@
         ],
         [
           "Webový náhled",
-          "Živá stránka počítá s přenosem z počítače, kde hra běží. Mimo přenos slouží záznam ze skutečné hry."
+          "Živý náhled ukazuje původní hru z počítače. Když je vypnutý, uvidíš označený statický snímek."
         ],
         [
           "Zkušební interakce",
@@ -641,7 +641,7 @@
       "next": [
         [
           "Spolehlivější přenos",
-          "Ověřit, že návštěvník vždy pozná, jestli sleduje živou hru, nebo záznam."
+          "Zlepšovat plynulost živého obrazu i při pomalejším připojení."
         ],
         [
           "Viditelné reakce na podněty",

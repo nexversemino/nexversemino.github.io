@@ -11,3 +11,6 @@
 .laya-live-actions{margin-top:2.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 2rem}
 .laya-live-actions a{display:inline-block}
 .laya-live-note{margin:0;max-width:34rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.8125rem;line-height:1.6;color:var(--muted-foreground)}
+.laya-live-hero{display:grid;align-content:center;justify-items:center;min-height:20rem;padding:1.75rem 1.5rem 3rem;scroll-margin-top:5rem}
+.laya-live-hero .laya-live-frame{margin-top:0}
+@media(min-width:1024px){.laya-live-hero{min-height:60vh;padding:7rem 2rem 3rem}}

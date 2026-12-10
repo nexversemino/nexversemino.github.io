@@ -91,3 +91,20 @@ input[type=search] { width: 100%; font: inherit; color: var(--text); background:
 #picture-label { padding: 0 5px; font-size: 12px; color: var(--muted); }
 body.original-picture .panel, body.original-picture .panel-toggle, body.original-picture .map-world-labels { display: none; }
 @media (max-width: 720px) { body:not(.original-picture) #picture-controls { top: 54px; bottom: auto; } }
+
+/* Webové úkoly: samostatný panel, který nepřekrývá živý obraz napořád. */
+.task-dock{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;width:min(330px,calc(100vw - 24px));border:1px solid #286575;border-radius:12px;background:#0b141bed;box-shadow:0 8px 26px #0008;color:#edf8fb}
+.task-dock:not([open]){width:auto}
+.task-dock summary{padding:10px 13px;color:#76f6ff;font-size:14px;font-weight:720;cursor:pointer;min-height:44px}
+.task-dock summary:focus-visible,.task-dock button:focus-visible,.task-dock select:focus-visible{outline:2px solid #76f6ff;outline-offset:2px}
+.task-sheet{padding:0 12px 10px}
+.task-sheet form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.task-sheet label{grid-column:1/-1;color:#c5dbe2}
+.task-sheet select,.task-sheet button{min-height:42px;border-radius:7px;border:1px solid #41626b;color:#edf8fb}
+.task-sheet select{width:100%;padding:5px;background:#0d212b;font:inherit}
+.task-sheet button{background:#12354a}
+.task-sheet button:disabled{opacity:.52;cursor:not-allowed}
+.task-sheet p{min-height:19px;margin:9px 0 0;color:#a6c4ce;font-size:12px}
+.embed .task-dock{display:none}
+@media(min-width:721px){body:not(.original-picture) .panel{bottom:62px}body:not(.original-picture) .task-dock[open]{bottom:64px}}
+@media(max-width:720px){body.original-picture #picture-controls{bottom:66px}.panel{bottom:65px}}

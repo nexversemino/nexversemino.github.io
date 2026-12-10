@@ -9,7 +9,7 @@
 <meta property="og:description" content="Živý svět, ve kterém rozhoduje AI Laya. Sleduj ho v přímém přenosu.">
 <meta property="og:url" content="https://morfiai.eu/svet/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=spectator-1">
+<link rel="stylesheet" href="style.css?v=laya-tasks-1">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -71,5 +71,21 @@
 </div>
 
 <script type="module" src="viewer.js?v=spectator-1"></script>
+<details id="laya-task-dock" class="task-dock">
+  <summary>Dát Laye úkol</summary>
+  <div class="task-sheet">
+    <form id="laya-task-form">
+      <label for="laya-task-action">Co má Laya udělat?</label>
+      <select id="laya-task-action">
+        <option value="explore">Prozkoumej okolí</option>
+        <option value="land">Bezpečně přistaň</option>
+        <option value="river">Leť k řece</option>
+      </select>
+      <button id="laya-task-send" type="submit" disabled>Odeslat úkol</button>
+    </form>
+    <p id="laya-task-status" role="status" aria-live="polite">Kontroluji, jestli je Laya online…</p>
+  </div>
+</details>
+<script type="module" src="tasks.js?v=1"></script>
 </body>
 </html>

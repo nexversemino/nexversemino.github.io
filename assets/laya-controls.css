@@ -48,3 +48,27 @@
 #nex-glb-viewer:has(.nex-fx-controls) .nex-download-controls{order:5}
 @media(max-width:640px){.nex-fx-controls{gap:8px;padding:4px 0}.nex-fx-controls label{flex:1 1 100%;min-width:0;justify-content:space-between}.nex-fx-controls select{flex:1;min-width:0;max-width:none;min-height:44px}}
 .nex-fx-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+/* Large, separate stage keeps the moving character clear of all controls. */
+#nex-glb-viewer:has(.nex-download-controls) .nex-model-slot{height:clamp(520px,68vh,740px);overflow:hidden}
+#nex-glb-viewer{scroll-margin-top:100px}
+#nex-glb-viewer .nex-glb-hint{top:54px;right:12px;font-size:10px}
+.nex-camera-controls{position:absolute;bottom:12px;right:12px;display:flex;gap:8px;z-index:3}
+.nex-camera-controls button,.nex-speech-controls button{border:1px solid var(--neon-cyan);background:#080c10df;color:var(--neon-cyan);font:12px JetBrains Mono,monospace;padding:10px;min-height:44px}
+.nex-camera-controls button[aria-pressed="true"]{background:#003e46}
+.nex-speech-controls{order:3;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0 12px;color:var(--neon-cyan);font:12px JetBrains Mono,monospace}
+.nex-speech-controls label{display:flex;align-items:center;gap:10px;max-width:100%}
+.nex-speech-controls input{width:clamp(200px,32vw,440px);max-width:100%;min-height:44px;padding:8px;background:#080c10;color:var(--neon-cyan);border:1px solid currentColor;font:inherit}
+.nex-speech-controls [role="status"]{width:100%;text-align:center;font-size:11px}
+.nex-speech-controls [role="status"]:empty{display:none}
+#nex-glb-viewer:has(.nex-speech-controls) .nex-fx-controls{order:4}
+#nex-glb-viewer:has(.nex-speech-controls) .nex-animation-controls{order:5}
+#nex-glb-viewer:has(.nex-speech-controls) .nex-download-controls{order:6}
+@media(max-width:640px){
+ #nex-glb-viewer:has(.nex-download-controls) .nex-model-slot{height:490px}
+ .nex-camera-controls{bottom:8px;right:8px;gap:6px}
+ .nex-camera-controls button{font-size:11px;padding:8px}
+ .nex-speech-controls label{width:100%;flex-direction:column;align-items:stretch;gap:6px}
+ .nex-speech-controls input{width:100%;min-width:0}
+ #nex-glb-viewer .nex-glb-hint{top:54px;text-align:center;left:0;right:0;font-size:9px!important}
+}

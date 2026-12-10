@@ -38,7 +38,7 @@
     "split": [
       "Jak vzniká MORFIAI",
       "Zvědavost, která <em data-orb=\"drop\" data-orb-color=\"var(--neon-lime)\" class=\"text-neon-gradient\">tvoří</em>",
-      "Začíná to hraním a otázkou, jestli by něco nešlo jednodušeji. Z experimentu vznikne nástroj pro vlastní práci. A když může pomoci i ostatním, hledáme cestu, jak ho zpřístupnit."
+      "Začíná to hraním a otázkou, jestli by něco nešlo jednodušeji. Z experimentu vznikne nástroj pro vlastní práci. A když může pomoci i ostatním, hledáme cestu, jak ho zpřístupnit. A jestli to někoho povzbudí k vlastní tvorbě, je to úspěch, i kdybych se o tom nikdy nedozvěděla."
     ],
     "workflow": [
       "Hrát si",
@@ -330,6 +330,65 @@
         "Placené požadavky se automaticky neopakují.",
         "Zálohu knihovny jde obnovit do nové složky, aniž by se přepsala ta současná."
       ]
+    },
+    "showcase": {
+      "label": "Lokální vývojová verze",
+      "intro": "Otevřete model z knihovny, připravte ho pro pohyb a vyexportujte ho do hry. Ukázky jsou přímo z pracovní verze NexVerse.",
+      "now": [
+        [
+          "Knihovna a Character Creator",
+          "Roztřiďte si assety, prohlédněte model v 3D a sestavte vzhled postavy z dostupných vlasů, oblečení a doplňků."
+        ],
+        [
+          "Rig, póza a animace",
+          "Přidejte postavě kostru, ověřte ji v póze, přeneste pohyb a přehrajte ho v náhledu. Výsledek můžete uložit jako GLB."
+        ],
+        [
+          "2D, 3D a scény",
+          "Studio má pracovní nástroje pro 2D assety, generování 3D, kontrolu textur a sestavování prostředí včetně World Labu. Dostupnost generátorů závisí na nastavení."
+        ]
+      ],
+      "next": [
+        [
+          "Složitější postavy",
+          "Zpřesnit automatické rigování křídel, ocasů a dalších končetin. U nestandardních tvorů stále kontrolujeme, kde se model při pohybu deformuje."
+        ],
+        [
+          "Plynulejší práce",
+          "Propojit výběr assetu, pokyn v chatu, rigování a export tak, aby se dalo navázat přímo na rozpracovaný model."
+        ],
+        [
+          "Detaily, které se hýbou",
+          "Rozpracovat ovladatelný pohyb vlasů a látky a doplnit ukázky, podle kterých si tvůrce jednotlivé kroky vyzkouší."
+        ]
+      ],
+      "shots": [
+        [
+          "/assets/presentation/asset-knihovna.webp",
+          "Knihovna NexVerse se seznamem assetů a 3D náhledem draka",
+          "Knihovna a náhled herního assetu.",
+          948,
+          602
+        ],
+        [
+          "/assets/presentation/asset-kostra.webp",
+          "Ovládání kostry a náhled postavy v Asset Enginu",
+          "Rigování v pracovní verzi studia.",
+          948,
+          602
+        ],
+        [
+          "/assets/presentation/asset-character.webp",
+          "Character Creator s 3D postavou a ovládáním vzhledu",
+          "Character Creator: úprava vzhledu postavy.",
+          948,
+          602
+        ]
+      ],
+      "link": [
+        "/#funkce",
+        "Vyzkoušet veřejnou galerii animací"
+      ]
     }
   },
   "command-center": {
@@ -374,29 +433,74 @@
       "vlastní nápady"
     ],
     "cta": "Poznat projekt",
-    "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám."
+    "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám.",
+    "showcase": {
+      "label": "Lokální vývojová verze",
+      "intro": "Command Center spojuje modely, nástroje a práci na projektech. Z většího zadání umí připravit plán, rozdělit ho do kroků a ukázat, co už běží a co ještě čeká.",
+      "now": [
+        [
+          "Vlastní modely a kontexty",
+          "Připojte kompatibilní lokální model a oddělte chaty podle projektů. Pracovní verze uchovává také obrázkové přílohy."
+        ],
+        [
+          "Agenti a fronta úloh",
+          "Rozdělte zadání na dílčí kroky. Přehled ukazuje průběh práce a pomůže dohledat, který krok čeká na jiný nebo na vás."
+        ],
+        [
+          "Změny pod kontrolou",
+          "Než se úprava použije, můžete si prohlédnout rozdíly. K vývojové práci patří i testy a možnost nepovedenou změnu vrátit."
+        ]
+      ],
+      "next": [
+        [
+          "Navázat po přerušení",
+          "Zpřesnit obnovu rozpracovaných úloh po restartu, aby systém neopakoval kroky, které už dokončil."
+        ],
+        [
+          "Záložní model a víc počítačů",
+          "Lépe přepínat při nedostupnosti modelu a ověřit spolehlivější rozdělení úloh mezi počítače."
+        ],
+        [
+          "První veřejná verze",
+          "Připravit instalaci a návod pro nové uživatele. Základní verze je plánovaná zdarma."
+        ]
+      ],
+      "shots": [
+        [
+          "/assets/presentation/commander-panel.webp",
+          "Přehled Commanderu s ukázkovým projektem, agenty a úlohami",
+          "Command Center v ukázkovém pracovním prostoru.",
+          1440,
+          898
+        ]
+      ],
+      "link": [
+        "/engine/",
+        "Podívat se na NexVerse Asset Engine"
+      ]
+    }
   },
   "milo": {
     "title": "MILO",
-    "description": "Autonomní nákupní asistent pro úsporu času. Hlas, přístupnost, slevy a jednodušší každodenní nákupy.",
+    "description": "Český nákupní asistent ve vývoji. Lokální prototyp ukazuje zkušební košík a přehled zásob; skutečné nákupy ani platby nespouští.",
     "lines": [
       "Méně hledání.",
-      "Více ��asu."
+      "Více času."
     ],
     "eyebrow": "MILO · ve vývoji",
     "heading": "Nákupy s menší <em class=\"text-neon-gradient\">námahou</em>",
     "cards": [
       [
+        "Zkušební košík",
+        "V místním prototypu si sestavíte košík, projdete cenu s dopravou a vyzkoušíte potvrzení bez platby."
+      ],
+      [
         "Hlas a přístupnost",
-        "Cílem je ovládání, které pomůže i lidem, pro které je běžné procházení e-shopů obtížné."
+        "Připravujeme hlasové ovládání v češtině a čitelnější přehled nabídek."
       ],
       [
-        "Hledání slev",
-        "Vyhledávání nabídek a úspora času při porovnávání nákupních možností jsou součástí zaměření projektu."
-      ],
-      [
-        "Vývoj a testování",
-        "MILO zatím není veřejně dostupná hotová služba. Automatizaci nákupů ověřujeme na konkrétních postupech."
+        "Zásoby a slevy",
+        "Zkoušíme přehled zásob a odhad, co bude potřeba doplnit. Porovnání skutečných obchodů je další krok."
       ]
     ],
     "split": [
@@ -418,7 +522,48 @@
       "vlastní nápady"
     ],
     "cta": "Poznat MILO",
-    "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám."
+    "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám.",
+    "showcase": {
+      "label": "Lokální prototyp · bez skutečných plateb",
+      "intro": "MILO vzniká pro chvíle, kdy chcete zjistit, co se vyplatí, a nechcete kvůli tomu procházet pět e-shopů. Záměrem je usnadnit přípravu nákupu i samotné čtení nabídek.",
+      "now": [
+        [
+          "Košík v češtině",
+          "V místním prototypu můžete přidávat a odebírat zboží, zkontrolovat součet včetně simulované dopravy a potvrdit zkušební objednávku."
+        ],
+        [
+          "Zásoby a oblíbené položky",
+          "Prototyp vede zkušební přehled zásob, oblíbených položek a předchozích objednávek. Zkoušíme odhad, kdy bude potřeba doplnit zásoby."
+        ],
+        [
+          "Bez přístupu k platbám",
+          "Ukázka pracuje s testovacími daty. Neobjednává ve skutečných obchodech a není veřejně dostupnou službou."
+        ]
+      ],
+      "next": [
+        [
+          "Hlas a čitelnost",
+          "České hlasové ovládání a přehledné čtení letáků mají pomoct i lidem, kterým běžné e-shopy nevyhovují."
+        ],
+        [
+          "Srovnání včetně dopravy",
+          "Připojit a ověřit reálné nabídky, aby šlo porovnat celou cenu nákupu, ne jen cenu jedné položky."
+        ],
+        [
+          "Historie jen se souhlasem",
+          "Učit se ze skutečných nákupů jen po souhlasu. Upozornění má v náhledu zůstat neutrální a případné automatické objednávání má být volitelné."
+        ]
+      ],
+      "shots": [
+        [
+          "/assets/presentation/milo-kosik.webp",
+          "Český zkušební košík v aplikaci MILO, označený bez plateb",
+          "MILO: zkušební košík v lokálním prototypu.",
+          1440,
+          960
+        ]
+      ]
+    }
   },
   "laya": {
     "title": "Laya World",
@@ -447,7 +592,7 @@
     "live": {
       "eyebrow": "Živý svět",
       "heading": "Laya právě <em class=\"text-neon-gradient\">rozhoduje</em>",
-      "text": "Laya World v přímém přenosu: hrdina, had, obyvatelé i auta se pohybují podle toho, co se Laya právě rozhodla. Svět běží, jen když je zapnutý počítač, na kterém Laya žije.",
+      "text": "Když běží hra na připojeném počítači, může stránka ukázat živý stav světa. Když přenos není dostupný, podívejte se na záznam z Korálkového lovu.",
       "video": "/svet/media/nahled.mp4",
       "poster": "/svet/media/nahled.jpg",
       "status_url": "https://live.morfiai.eu/state/state.json",
@@ -455,7 +600,7 @@
       "caption": "Sledovat živý svět →",
       "link": "/svet/",
       "button": "Otevřít živý svět",
-      "note": "Video je záznam ze skutečné hry. Na stránce živého světa si vybereš, koho sledovat, a uvidíš, co Laya vnímá a proč se rozhodla."
+      "note": "Video je záznam ze skutečné hry. Stav připojení ukazuje stránka živého světa."
     },
     "split": [
       "Průběžný vývoj",
@@ -476,7 +621,52 @@
       "vlastní nápady"
     ],
     "cta": "Poznat Layu",
-    "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám."
+    "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám.",
+    "showcase": {
+      "label": "Herní prototyp a veřejná ukázka",
+      "intro": "Laya World vzniká z vlastní hry Korálkový lov. Zajímá mě, co postava ve světě skutečně udělá, když nedostane jen jednu předem napsanou cestu.",
+      "now": [
+        [
+          "Hratelný základ v Godotu",
+          "Na Korálkovém lovu zkoušíme, jak Laya prochází prostředím a reaguje na to, co se kolem ní děje."
+        ],
+        [
+          "Webový náhled",
+          "Živá stránka počítá s přenosem z počítače, kde hra běží. Mimo přenos slouží záznam ze skutečné hry."
+        ],
+        [
+          "Zkušební interakce",
+          "V testovací verzi je moderovaný chat, fronta požadavků a trasy do Podhradí a k Jezeru. Veřejný chat zde zatím neslibujeme."
+        ]
+      ],
+      "next": [
+        [
+          "Spolehlivější přenos",
+          "Ověřit, že návštěvník vždy pozná, jestli sleduje živou hru, nebo záznam."
+        ],
+        [
+          "Viditelné reakce na podněty",
+          "Rozšířit návrhy, které návštěvníci mohou Laye poslat, a ukazovat, co z nich Laya ve hře provedla."
+        ],
+        [
+          "Vlastní obyvatelé",
+          "Později přidat tvorbu postavy a její vstup do světa po schválení."
+        ]
+      ],
+      "shots": [
+        [
+          "/svet/media/nahled.jpg",
+          "Záběr krajiny a postavy ze hry Korálkový lov",
+          "Záběr z Laya World: Korálkový lov.",
+          1280,
+          720
+        ]
+      ],
+      "link": [
+        "/svet/",
+        "Otevřít ukázku Laya World"
+      ]
+    }
   },
   "blog": {
     "title": "Firma, která se napsala sama",
@@ -507,6 +697,31 @@
         "Učení ve hře",
         "Laya World: experimenty s rozhodováním a chováním postav.",
         "/laya/"
+      ],
+      [
+        "Čtvrtá AI se rozloučila",
+        "Jak jsem zjistila, komu svěřit práci a kdy si vzít myš zpátky.",
+        "/blog/#pribeh-10"
+      ],
+      [
+        "Laya a 114 kamenů",
+        "Co udělá herní postava, když jí dáte skoro stovku kamenů? Najde si další.",
+        "/blog/#pribeh-11"
+      ],
+      [
+        "Kdo tady vlastně nakupuje?",
+        "Z testu nákupního asistenta vznikla malá scénka o delegování práce.",
+        "/blog/#pribeh-12"
+      ],
+      [
+        "Sonnetův alarm",
+        "Jak se do kroniky dostali kreslení panáčci a přeskočitelné scénky.",
+        "/blog/#pribeh-13"
+      ],
+      [
+        "Co je pro mě úspěch",
+        "Možná se o tom nikdy nedozvím. I to je pro mě úspěch.",
+        "/blog/#pribeh-14"
       ]
     ],
     "split": [
@@ -728,6 +943,10 @@
       [
         "p",
         "Nechci dětem nabídnout další digitální prostředí bez odpovídající ochrany."
+      ],
+      [
+        "p",
+        "V MinoBuddy má dítě rozhodovat i o tom, s čím mu průvodce pomůže. Může samo napsat dialog nebo složit hudbu a požádat Mina třeba jen o nápady na animaci křídel. Svůj styl nemusí přebírat z našich postav."
       ],
       [
         "p",
@@ -991,6 +1210,66 @@
       [
         "p",
         "Pokračování? To záleží na tom, co mě zase napadne."
+      ],
+      [
+        "h2",
+        "Čtvrtá AI se rozloučila"
+      ],
+      [
+        "p",
+        "Jedna AI skvěle programuje. Druhá navrhuje grafiku. Třetí najde chybu, kterou první dvě přehlédly. A čtvrtá mi s naprostým sebevědomím oznámila, že na to není naprogramovaná, rozloučila se a ukončila spolupráci."
+      ],
+      [
+        "p",
+        "Tak jsem se postupně naučila, komu co svěřit, kdy výsledek zkontrolovat a kdy vzít myš zpátky. Naše vývojové oddělení nemá kancelář ani společnou kuchyňku. Zato občas řeší, kdo právě ovládá kurzor."
+      ],
+      [
+        "h2",
+        "Laya a 114 kamenů"
+      ],
+      [
+        "p",
+        "Zkoušela jsem, jak Laya v Korálkovém lovu hází kameny. Když jsem jí ty první vyházela, dala jsem jí 99 dalších a od ostatních předmětů po jednom kuse. Chtěla jsem vědět, co udělá s takhle nevyváženým batohem."
+      ],
+      [
+        "p",
+        "Našla si dalších patnáct kamenů. Z testu házení tak byl test toho, čemu dá Laya v herním světě přednost. A já místo úklidu inventáře začala přemýšlet, co vlastně měla ve hře důvod sbírat."
+      ],
+      [
+        "h2",
+        "Kdo tady vlastně nakupuje?"
+      ],
+      [
+        "p",
+        "Při testování jsem chtěla, aby mi MILO ulehčil nákup. V kronice z toho vznikla krátká komediální scénka: MILO chvíli kouká do košíku, pak ho nenápadně posune ChatGPT. I asistent, kterého jsem chtěla naučit šetřit práci, si nakonec práci ušetřil po svém."
+      ],
+      [
+        "p",
+        "Za tím vtipem je docela praktická otázka: co chci asistentovi přenechat, a co chci pořád rozhodovat sama? Chci se třeba zeptat, kde je mléko v akci, i když ještě vůbec nevím, jestli budu nakupovat."
+      ],
+      [
+        "h2",
+        "Sonnetův alarm"
+      ],
+      [
+        "p",
+        "Když jsme vymýšlely, jak kreslit naše AI kolegy, Sonnet dostal místo hlavy alarm. Viděla jsem, jak mezi odstavci pobíhá panáček, bliká a svolává celé vývojové oddělení."
+      ],
+      [
+        "p",
+        "Tak se z nápadu na pár článků stalo čtení s krátkými scénkami. A nebojte, tyhle se dají přeskočit."
+      ],
+      [
+        "h2",
+        "Co je pro mě úspěch"
+      ],
+      [
+        "p",
+        "Možná si někdo přečte, jak jsem se do toho pustila, a napadne ho zkusit něco, na co si do té doby netroufal. Třeba z toho vznikne něco úžasného, co bych já sama nikdy nevymyslela. A možná se o tom nikdy nedozvím. I to je pro mě úspěch."
+      ],
+      [
+        "p",
+        "Právě proto ukazuju i věci, které jsou ještě ve vývoji. Když vidíte první pokus a to, co se nepovedlo, je snazší představit si, že s vlastním nápadem můžete začít taky."
       ]
     ],
     "contact_heading": "Pomozte nám otevřít <em class=\"text-neon-gradient\">MinoBuddy</em>"

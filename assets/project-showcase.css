@@ -1,0 +1,23 @@
+/* Product evidence and roadmap, within the existing MORFIAI visual system. */
+.project-showcase{padding-block:clamp(3.5rem,8vw,7rem);overflow-wrap:anywhere}
+.project-showcase-status,.project-showcase-gallery-title{color:var(--neon-cyan,#61f4ff);font:500 .78rem/1.5 "JetBrains Mono",monospace;letter-spacing:.13em;text-transform:uppercase;margin:0 0 .75rem}
+.project-showcase-status::before{content:"// "}
+.project-showcase h2{font:400 clamp(2.4rem,5.5vw,4.4rem)/1.07 "Cormorant Garamond",Georgia,serif;margin:0 0 1rem}
+.project-showcase-intro{font-size:1.13rem;line-height:1.6;max-width:67ch;margin:0 0 2rem}
+.project-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.project-status-col{border:1px solid rgba(115,230,245,.25);border-radius:.5rem;padding:clamp(1rem,3vw,1.7rem);background:rgba(93,220,239,.035)}
+.project-status-col+div{border-color:rgba(243,104,224,.29);background:rgba(243,104,224,.035)}
+.project-status-col h3{margin:0 0 1rem;color:var(--neon-cyan,#61f4ff);font:600 1.65rem/1.15 "Cormorant Garamond",Georgia,serif}
+.project-status-col+div h3{color:var(--neon-pink,#ff9aeb)}
+.project-status-col ul{list-style:none;padding:0;margin:0;display:grid;gap:.9rem}
+.project-status-col li+li{border-top:1px solid rgba(255,255,255,.12);padding-top:.85rem}
+.project-status-col h4{font-weight:700;margin:0 0 .22rem}
+.project-status-col p{margin:0;line-height:1.5}
+.project-showcase-gallery-title{margin-top:2rem}
+.project-showcase-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.project-showcase-gallery figure{margin:0;min-width:0;max-width:56rem}
+.project-showcase-gallery img{display:block;width:100%;height:auto;border-radius:.45rem;border:1px solid rgba(115,230,245,.25)}
+.project-showcase-gallery figcaption{font-size:.92rem;margin-top:.5rem}
+.project-showcase-link{display:inline-block;margin-top:1.3rem;color:var(--neon-cyan,#61f4ff);text-decoration:underline;text-underline-offset:.2em}
+.project-showcase a:focus-visible{outline:2px solid var(--neon-cyan,#61f4ff);outline-offset:4px}
+@media(max-width:640px){.project-status-grid{grid-template-columns:minmax(0,1fr)}}

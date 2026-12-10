@@ -138,6 +138,27 @@ def downloads(d):
     out.append('</section>')
     return ''.join(out)
 
+def project_showcase(p):
+    def group(title, rows):
+        items=''.join('<li><h4>'+escape(t)+'</h4><p>'+escape(x)+'</p></li>' for t,x in rows)
+        return '<div class="project-status-col"><h3>'+title+'</h3><ul>'+items+'</ul></div>'
+    shots=[]
+    for src, alt, cap, w, h in p['shots']:
+        src=escape(src,quote=True)
+        shots.append('<figure><a href="%s" aria-label="%s"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"></a><figcaption>%s</figcaption></figure>'
+                     %(src,escape('Zvětšit ukázku: '+alt,quote=True),src,escape(alt,quote=True),w,h,escape(cap)))
+    link=''
+    if p.get('link'):
+        href,label=p['link']
+        link='<a class="project-showcase-link" href="'+escape(href,quote=True)+'">'+escape(label)+' <span aria-hidden="true">→</span></a>'
+    return ('<section id="stav-projektu" class="project-showcase relative z-10 mx-auto max-w-7xl px-6" aria-labelledby="stav-projektu-title">'
+            '<p class="project-showcase-status">'+escape(p['label'])+'</p>'
+            '<h2 id="stav-projektu-title">Co už funguje <em class="text-neon-gradient">a co chystáme</em></h2>'
+            '<p class="project-showcase-intro">'+escape(p['intro'])+'</p>'
+            '<div class="project-status-grid">'+group('V současné verzi',p['now'])+group('V plánu',p['next'])+'</div>'
+            '<h3 class="project-showcase-gallery-title">Přímo z projektu</h3><div class="project-showcase-gallery">'+''.join(shots)+'</div>'+link+'</section>')
+
+
 def render(slug,page):
     title=page['title']+' — MORFIAI' if slug else 'MORFIAI — každý nápad je začátek nového světa'
     head=template('head')
@@ -178,6 +199,10 @@ def render(slug,page):
     if page.get('presentation'):
         head=head.replace('</head>','<link rel="stylesheet" href="assets/engine-presentation.css?v=1"/></head>')
         pres=presentation(page['presentation'])
+    showcase=''
+    if page.get('showcase'):
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/project-showcase.css?v=1"/></head>')
+        showcase=project_showcase(page['showcase'])
     article=''
     if page.get('article'):
         head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=2"/><script type="module" src="assets/article-story.js?v=1"></script><script type="module" src="assets/article-scenes.js?v=1"></script></head>')
@@ -207,7 +232,7 @@ def render(slug,page):
                '<div class="article-rule transition-all duration-700 ease-out opacity-0" style="transition-delay:140ms" aria-hidden="true"></div>')
         article='<section id="pribeh" class="site-article relative z-10 mx-auto max-w-3xl px-6 py-28">'+intro+''.join(parts)+'</section>'
     contact=template('contact',heading=page.get('contact_heading','Máte nápad? <em class="text-neon-gradient">Ozvěte se.</em>'),text=escape(page.get('contact_text','Zajímá vás některý z projektů nebo spolupráce? Napište nám.')))
-    out=head+'<body><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+'<div class="h-px bg-neon-gradient"></div>'+features+dl+live+pres+split+article+contact+template('foot')
+    out=head+'<body><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+'<div class="h-px bg-neon-gradient"></div>'+features+dl+live+pres+showcase+split+article+contact+template('foot')
     # Content must remain available if JS is disabled. Reveal animation is progressive.
     out=out.replace('</head>','<noscript><style>.opacity-0{opacity:1!important}.translate-y-8{transform:none!important}</style></noscript></head>')
     path=ROOT/slug/'index.html' if slug else ROOT/'index.html'

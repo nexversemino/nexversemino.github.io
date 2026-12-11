@@ -297,13 +297,42 @@
             "Větší model lze rozdělit na podlaží nebo moduly, které znovu využijete. Samostatné díly lze také exportovat pro 3D tisk.",
             "Stavbu lze vyexportovat pro Godot, volitelně přímo do složky hry."
           ],
-          "image": [
-            "assets/engine/stavby.webp",
-            "Editor staveb s mřížkou přízemí a seznamem modulů",
-            "Stavby: mřížka po patrech a kontrola stavby",
-            1600,
-            1000
-          ]
+          "build_demo": {
+            "video": "/assets/engine/stavba-z-modulu.mp4",
+            "poster": "/assets/engine/stavba-poster.webp",
+            "steps": [
+              [
+                "/assets/engine/stavba-floor.webp",
+                "Podlaha",
+                "Samostatný díl dřevěné podlahy"
+              ],
+              [
+                "/assets/engine/stavba-frame.webp",
+                "Hrázděné rohy",
+                "Čtyři rohové moduly kolem podlahy"
+              ],
+              [
+                "/assets/engine/stavba-walls.webp",
+                "Stěny a okna",
+                "Složené stěny domu s okenními otvory"
+              ],
+              [
+                "/assets/engine/stavba-door.webp",
+                "Dveře",
+                "Doplněný vstupní díl se dveřmi"
+              ],
+              [
+                "/assets/engine/stavba-roof.webp",
+                "Střešní díly",
+                "Nasazení dílů sedlové střechy"
+              ],
+              [
+                "/assets/engine/stavba-finish.webp",
+                "Hotový dům",
+                "Složený hrázděný dům se střechou"
+              ]
+            ]
+          }
         },
         {
           "title": "Scénář, dialogy a hudba",
@@ -358,25 +387,7 @@
     },
     "showcase": {
       "label": "Lokální vývojová verze",
-      "intro": "Scénář, postavy, stavby, herní svět i zvuk mají ve studiu vlastní pracovní plochy. Na jednom projektu je můžete propojit a pokračovat exportem do hry.",
-      "now": [
-        [
-          "Knihovna a Character Creator",
-          "Roztřiďte si assety, prohlédněte model v 3D a sestavte vzhled postavy z dostupných vlasů, oblečení a doplňků."
-        ],
-        [
-          "Rig, póza a animace",
-          "Přidejte postavě kostru, ověřte ji v póze, přeneste pohyb a přehrajte ho v náhledu. Výsledek můžete uložit jako GLB."
-        ],
-        [
-          "2D, 3D a scény",
-          "Studio má pracovní nástroje pro 2D assety, generování 3D, kontrolu textur a sestavování prostředí včetně World Labu. Dostupnost generátorů závisí na nastavení."
-        ],
-        [
-          "Psaní, zvuk a interiéry",
-          "Scény a repliky napište sami nebo s pomocí AI. V hudebním studiu připravte zvuk a ve stavbách zařiďte místnosti."
-        ]
-      ],
+      "intro": "Zpřesňujeme automatické rigování složitějších postav a zjednodušujeme práci od zadání po export.",
       "next": [
         [
           "Složitější postavy",

@@ -60,3 +60,12 @@
 @media(min-width:1024px){.engine-private .engine-points{columns:2;column-gap:3rem}}
 
 @media(prefers-reduced-motion:reduce){.engine-shot,.engine-toc a{transition:none}}
+
+.engine-build-demo{min-width:0}
+.engine-build-demo video{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#0e181f}
+.engine-build-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;padding:0;list-style:none;background:var(--border)}
+.engine-build-steps li{min-width:0;background:var(--card)}
+.engine-build-steps img{background:#122229;aspect-ratio:560/398}
+.engine-build-steps span{display:block;padding:.45rem .65rem;font-size:.81rem;line-height:1.35;color:var(--foreground)}
+
+.project-status-grid.project-status-grid--single{grid-template-columns:minmax(0,1fr)}

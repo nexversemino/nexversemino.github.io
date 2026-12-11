@@ -100,7 +100,18 @@ def presentation(p):
               '<p class="engine-mod-lead">%s</p><ul class="engine-points">%s</ul>%s'
               %(color,i+1,color,escape(m['title'],quote=True),escape(m['title']),escape(m['lead']),points,note))
         media=''
-        if m.get('image'):
+        if m.get('build_demo'):
+            b=m['build_demo']
+            v=escape(b['video'],quote=True)
+            steps_html=''.join('<li><img src="%s" alt="%s" loading="lazy" decoding="async" width="560" height="398"/><span>%s</span></li>'
+                               %(escape(src,quote=True),escape(alt,quote=True),escape(label)) for src,label,alt in b['steps'])
+            media=('<figure class="engine-shot engine-build-demo">'
+                   '<video controls playsinline preload="none" width="960" height="600" poster="%s" aria-label="Jak vzniká hrázděný dům z modulů">'
+                   '<source src="%s" type="video/mp4"/><p><a href="%s">Otevřít video stavby</a></p></video>'
+                   '<figcaption>Ukázka přímo z Asset Enginu: od dřevěné podlahy po hotový dům.</figcaption>'
+                   '<ul class="engine-build-steps" aria-label="Skutečné díly a fáze stavby">%s</ul></figure>'
+                   %(escape(b['poster'],quote=True),v,v,steps_html))
+        elif m.get('image'):
             src,alt,caption,w,h=m['image']
             media=('<figure class="engine-shot"><img src="%s" alt="%s" loading="lazy" decoding="async" width="%d" height="%d"/>'
                    '<figcaption>%s</figcaption></figure>'%(escape(src,quote=True),escape(alt,quote=True),w,h,escape(caption)))
@@ -175,11 +186,16 @@ def project_showcase(p):
     if p.get('link'):
         href,label=p['link']
         link+='<a class="project-showcase-link" href="'+escape(href,quote=True)+'">'+escape(label)+' <span aria-hidden="true">→</span></a>'
+    current=p.get('now')
+    heading=('Co už funguje <em class="text-neon-gradient">a co chystáme</em>' if current
+             else '<em class="text-neon-gradient">Co dolaďujeme</em>')
+    groups=('<div class="project-status-grid">'+group('V současné verzi',current)+group('V plánu',p['next'])+'</div>'
+            if current else '<div class="project-status-grid project-status-grid--single">'+group('Právě ve vývoji',p['next'])+'</div>')
     return ('<section id="stav-projektu" class="project-showcase relative z-10 mx-auto max-w-7xl px-6" aria-labelledby="stav-projektu-title">'
             '<p class="project-showcase-status">'+escape(p['label'])+'</p>'
-            '<h2 id="stav-projektu-title">Co už funguje <em class="text-neon-gradient">a co chystáme</em></h2>'
+            '<h2 id="stav-projektu-title">'+heading+'</h2>'
             '<p class="project-showcase-intro">'+escape(p['intro'])+'</p>'
-            '<div class="project-status-grid">'+group('V současné verzi',p['now'])+group('V plánu',p['next'])+'</div>'
+            ''+groups+''
             '<h3 class="project-showcase-gallery-title">Přímo z projektu</h3><div class="project-showcase-gallery">'+''.join(shots)+'</div>'+link+'</section>')
 
 
@@ -261,7 +277,7 @@ def render(slug,page):
         dl=downloads(page['downloads'])
     pres=''
     if page.get('presentation'):
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/engine-presentation.css?v=1"/></head>')
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/engine-presentation.css?v=2"/></head>')
         pres=presentation(page['presentation'])
     showcase=''
     if page.get('showcase'):

@@ -2,7 +2,7 @@ import {attachDownloads} from './animation-downloads.js?v=3';
 import {bindFace} from './facial-controls.js?v=7';
 import {attachValkyraFx} from './valkyra-fx.js?v=3';
 import {characters,labels} from './character-data.js?v=16';
-import {attachSpeech} from './speech-controls.js?v=7';
+import {attachSpeech} from './speech-controls.js?v=8';
 import {attachCharacterCamera} from './character-camera.js?v=2';
 let viewerRuntime;
 function runtime(){

@@ -18,32 +18,86 @@ export function textSpeechFrame(text,elapsed){
  return {group:'REST',weights:{},jaw:0};
 }
 
+const GREETING='Ahoj, jsem Vaelith. Vítej ve světě MORFIAI.';
+const GREETING_AUDIO='/assets/valkyra/pozdrav-vaelith-cs.mp3?v=1';
+
+export function pickFemaleCzechVoice(voices){
+ const czech=voices.filter(v=>/^cs(?:[-_]|$)/i.test(v.lang||'')&&v.localService===true);
+ // Web Speech has no standardized gender field. Use only a known Czech voice
+ // identity or explicit metadata, never infer it from pitch or a default voice.
+ return czech.find(v=>/\bVlasta(?:Neural)?\b/i.test(v.name||''))||
+        czech.find(v=>/\bZuzana\b/i.test(v.name||''))||
+        czech.find(v=>v.gender?.toLowerCase()==='female')||null;
+}
+
 export function attachSpeech(wrap,talkInput){
  const panel=document.createElement('div');panel.className='nex-speech-controls';
- panel.innerHTML='<label>Text k vyslovení <input type="text" maxlength="280" aria-label="Text k vyslovení" value="Ahoj, jsem Vaelith. Vítej ve světě MORFIAI."></label><button type="button">Promluvit</button><span role="status" aria-live="polite"></span>';
+ panel.innerHTML='<label>Text k vyslovení <input type="text" maxlength="280" aria-label="Text k vyslovení" value="'+GREETING+'"></label><button type="button">Promluvit</button><span role="status" aria-live="polite"></span>';
  wrap.appendChild(panel);
  const text=panel.querySelector('input'),button=panel.querySelector('button'),status=panel.querySelector('[role="status"]');
- const supported='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
- let active=false,disposed=false,utterance,word='',started=0,previousTalk=false,token=0;
- if(!supported){button.disabled=true;status.textContent='Hlas není v tomto prohlížeči dostupný. Pohyb úst můžeš zapnout ovladačem Mluva.'}
- function finish(message=''){
-  active=false;button.textContent='Promluvit';status.textContent=message;
-  talkInput.checked=previousTalk;talkInput.dispatchEvent(new Event('change'));wrap.dataset.speechState='idle';
+ const synth=window.speechSynthesis;
+ const supported=synth&&typeof window.SpeechSynthesisUtterance==='function';
+ let active=false,disposed=false,utterance,audio,word='',started=0,previousTalk=false,token=0;
+ const chooseVoice=()=>supported?pickFemaleCzechVoice(synth.getVoices()):null;
+ const syncVoiceHint=()=>{
+  if(active||disposed)return;
+  status.textContent=chooseVoice()?'Dočasný ženský hlas · čeština':
+   'Dočasný český pozdrav. Pro vlastní text je potřeba ženský český hlas v zařízení.';
+ };
+ text.addEventListener('input',syncVoiceHint);
+ synth?.addEventListener?.('voiceschanged',syncVoiceHint);
+ syncVoiceHint();
+ function begin(value){
+  const current=++token;
+  previousTalk=talkInput.checked;talkInput.checked=true;talkInput.dispatchEvent(new Event('change'));
+  active=true;word=value;started=performance.now()/1000;button.textContent='Zastavit';wrap.dataset.speechState='speaking';
+  return current;
  }
- function stop(){token++;if(active){window.speechSynthesis.cancel();finish()}}
+ function finish(message=''){
+  active=false;utterance=null;
+  if(audio){audio.onended=null;audio.onerror=null;audio.pause();audio=null}
+  button.textContent='Promluvit';
+  talkInput.checked=previousTalk;talkInput.dispatchEvent(new Event('change'));wrap.dataset.speechState='idle';
+  if(message)status.textContent=message;
+  else syncVoiceHint();
+ }
+ function stop(){
+  token++;
+  if(!active)return;
+  if(utterance){utterance.onend=null;utterance.onerror=null;synth?.cancel()}
+  finish();
+ }
  button.addEventListener('click',()=>{
   if(active){stop();return}
-  if(talkInput.disabled||!text.value.trim())return;
-  previousTalk=talkInput.checked;talkInput.checked=true;talkInput.dispatchEvent(new Event('change'));
-  utterance=new SpeechSynthesisUtterance(text.value.trim());utterance.lang='cs-CZ';utterance.rate=.92;
-  const voice=window.speechSynthesis.getVoices().find(v=>/^cs(-|_)/i.test(v.lang));if(voice)utterance.voice=voice;
-  const current=++token;active=true;word=utterance.text;started=performance.now()/1000;
-  button.textContent='Zastavit';status.textContent=(voice?'Český hlas':'Hlas prohlížeče')+' · přibližná artikulace podle textu';wrap.dataset.speechState='speaking';
-  utterance.onstart=()=>{if(current===token)started=performance.now()/1000};
-  utterance.onboundary=e=>{if(current!==token||e.name!=='word')return;word=utterance.text.slice(e.charIndex).split(/\s/)[0];started=performance.now()/1000};
-  utterance.onend=()=>{if(current===token&&!disposed)finish()};
-  utterance.onerror=e=>{if(current===token&&!disposed)finish(e.error==='not-allowed'?'Prohlížeč nepovolil přehrát hlas. Zkus tlačítko znovu.':'Hlas se nepodařilo přehrát. Zkus jiný prohlížeč nebo nainstalovaný český hlas.')};
-  window.speechSynthesis.speak(utterance);
+  const value=text.value.trim();
+  if(talkInput.disabled||!value)return;
+  const voice=chooseVoice();
+  const greeting=value===GREETING;
+  if(!voice&&!greeting){
+   status.textContent='Vlastní text tu nemá dostupný ženský český hlas. Původní pozdrav funguje dál.';
+   return;
+  }
+  const current=begin(value),valid=()=>current===token&&!disposed;
+  function playGreeting(){
+   if(!valid())return;
+   if(utterance){utterance.onstart=null;utterance.onboundary=null;utterance.onend=null;utterance.onerror=null}
+   utterance=null;word=GREETING;audio=new Audio(GREETING_AUDIO);
+   audio.onended=()=>{if(valid())finish()};
+   audio.onerror=()=>{if(valid())finish('Pozdrav se nepodařilo načíst. Zkus to znovu.')};
+   status.textContent='Dočasný ženský český hlas · nahraný pozdrav';
+   audio.play().catch(()=>{if(valid())finish('Prohlížeč nepovolil přehrát pozdrav. Zkus kliknout znovu.')});
+  }
+  if(!voice){playGreeting();return}
+  utterance=new window.SpeechSynthesisUtterance(value);
+  utterance.lang='cs-CZ';utterance.rate=.92;utterance.voice=voice;
+  status.textContent='Dočasný ženský český hlas · přibližná artikulace';
+  utterance.onstart=()=>{if(valid())started=performance.now()/1000};
+  utterance.onboundary=e=>{if(!valid()||e.name!=='word')return;word=value.slice(e.charIndex).split(/\s/)[0];started=performance.now()/1000};
+  utterance.onend=()=>{if(valid())finish()};
+  utterance.onerror=()=>{if(valid()){if(greeting)playGreeting();else finish('Hlas se nepodařilo přehrát. Zkus ženský český hlas v nastavení zařízení.')}};
+  try{synth.speak(utterance)}catch{if(greeting)playGreeting();else finish('Hlas se nepodařilo přehrát.')}
  });
- return {sample:()=>active?textSpeechFrame(word,performance.now()/1000-started):null,dispose(){disposed=true;stop();panel.remove()}};
+ return {sample:()=>active?textSpeechFrame(word,audio?audio.currentTime:performance.now()/1000-started):null,dispose(){
+  disposed=true;stop();text.removeEventListener('input',syncVoiceHint);synth?.removeEventListener?.('voiceschanged',syncVoiceHint);panel.remove();
+ }};
 }

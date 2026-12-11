@@ -81,7 +81,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(100)
     page.locator('.nex-model-slot').screenshot(path=str(out/'face-talk.png'))
     voices=page.evaluate('speechSynthesis.getVoices().map(v=>({name:v.name,lang:v.lang}))')
-    page.evaluate("""()=>{speechSynthesis.speak=u=>{window.qaUtterance=u;u.onstart()};speechSynthesis.cancel=()=>{};}""")
+    page.evaluate("""()=>{speechSynthesis.speak=u=>{window.qaUtterance=u;u.onstart()};speechSynthesis.cancel=()=>{};speechSynthesis.getVoices=()=>[{name:'Microsoft Vlasta',lang:'cs-CZ',localService:true}];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};}""")
     page.locator('[aria-label="Text k vyslovení"]').fill('Ahoj. Mám ráda kouzla a nové světy.')
     page.get_by_role('button',name='Promluvit',exact=True).click()
     page.wait_for_timeout(160)

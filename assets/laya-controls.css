@@ -59,6 +59,7 @@
 .nex-speech-controls{order:3;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0 12px;color:var(--neon-cyan);font:12px JetBrains Mono,monospace}
 .nex-speech-controls label{display:flex;align-items:center;gap:10px;max-width:100%}
 .nex-speech-controls input{width:clamp(200px,32vw,440px);max-width:100%;min-height:44px;padding:8px;background:#080c10;color:var(--neon-cyan);border:1px solid currentColor;font:inherit}
+.nex-speech-controls select{max-width:100%;min-height:44px;padding:8px;background:#080c10;color:var(--neon-cyan);border:1px solid currentColor;font:inherit}
 .nex-speech-controls [role="status"]{width:100%;text-align:center;font-size:11px}
 .nex-speech-controls [role="status"]:empty{display:none}
 #nex-glb-viewer:has(.nex-speech-controls) .nex-fx-controls{order:4}

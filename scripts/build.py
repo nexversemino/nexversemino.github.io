@@ -189,8 +189,8 @@ def render(slug,page):
     if slug:
         # The GLB character preview belongs to the homepage only.
         for tag in ('<link rel="stylesheet" href="assets/dragon-viewer.css?v=6"/>',
-                    '<link rel="stylesheet" href="assets/laya-controls.css?v=9"/>',
-                    '<script type="module" src="assets/dragon-viewer.js?v=39"></script>',
+                    '<link rel="stylesheet" href="assets/laya-controls.css?v=10"/>',
+                    '<script type="module" src="assets/dragon-viewer.js?v=40"></script>',
                     '<link rel="stylesheet" href="assets/dragon-loading.css?v=1"/>'):
             assert tag in head, tag
             head=head.replace(tag,'')

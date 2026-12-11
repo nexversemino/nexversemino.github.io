@@ -21,6 +21,20 @@ export function textSpeechFrame(text,elapsed){
 const GREETING='Ahoj. Jmenuju se Vaelith.';
 const GREETING_AUDIO='/assets/valkyra/pozdrav-vaelith-autorka-cs.mp3?v=1';
 
+
+const PRESETS=[
+ {id:'pozdrav',label:'Pozdrav · hlas autorky',text:GREETING,audio:GREETING_AUDIO,author:true},
+ {id:'zvedava',label:'Zvědavá',text:'Počkej. Vidíš to světlo mezi stromy?',audio:'/assets/valkyra/replika-zvedava-cs.mp3'},
+ {id:'pobavena',label:'Pobavená',text:'A ne, ta husa rozhodně nebyla součástí plánu.',audio:'/assets/valkyra/replika-pobavena-cs.mp3'},
+ {id:'rozhodna',label:'Rozhodná',text:'Zůstaň chvíli tady. Půjdu první.',audio:'/assets/valkyra/replika-rozhodna-cs.mp3'},
+ {id:'radostna',label:'Radostná',text:'Mám to! Vážně, podívej se.',audio:'/assets/valkyra/replika-radostna-cs.mp3'}
+];
+const presetById=new Map(PRESETS.map(p=>[p.id,p]));
+const presetOptions=
+ '<option value="pozdrav">'+PRESETS[0].label+'</option>'+
+ '<optgroup label="Syntetický český hlas">'+PRESETS.slice(1).map(p=>'<option value="'+p.id+'">'+p.label+'</option>').join('')+'</optgroup>'+
+ '<option value="custom">Vlastní text</option>';
+
 export function pickFemaleCzechVoice(voices){
  const czech=voices.filter(v=>/^cs(?:[-_]|$)/i.test(v.lang||'')&&v.localService===true);
  // Web Speech has no standardized gender field. Use only a known Czech voice
@@ -32,19 +46,35 @@ export function pickFemaleCzechVoice(voices){
 
 export function attachSpeech(wrap,talkInput){
  const panel=document.createElement('div');panel.className='nex-speech-controls';
- panel.innerHTML='<label>Text k vyslovení <input type="text" maxlength="280" aria-label="Text k vyslovení" value="'+GREETING+'"></label><button type="button">Promluvit</button><span role="status" aria-live="polite"></span>';
+ panel.innerHTML='<label>Replika <select aria-label="Replika Vaelith">'+presetOptions+'</select></label><label>Text k vyslovení <input type="text" maxlength="280" aria-label="Text k vyslovení" value="'+GREETING+'"></label><button type="button">Promluvit</button><span role="status" aria-live="polite"></span>';
  wrap.appendChild(panel);
- const text=panel.querySelector('input'),button=panel.querySelector('button'),status=panel.querySelector('[role="status"]');
+ const presetInput=panel.querySelector('select'),text=panel.querySelector('input'),button=panel.querySelector('button'),status=panel.querySelector('[role="status"]');
  const synth=window.speechSynthesis;
  const supported=synth&&typeof window.SpeechSynthesisUtterance==='function';
  let active=false,disposed=false,utterance,audio,word='',started=0,previousTalk=false,token=0;
  const chooseVoice=()=>supported?pickFemaleCzechVoice(synth.getVoices()):null;
+ const selectedPreset=()=>{
+  const preset=presetById.get(presetInput.value);
+  return preset?.text===text.value.trim()?preset:null;
+ };
+ const presetCredit=p=>p.author?'Pozdrav hlasem autorky':'Replika · syntetický český hlas';
  const syncVoiceHint=()=>{
   if(active||disposed)return;
-  status.textContent=text.value.trim()===GREETING?'Pozdrav hlasem autorky':chooseVoice()?'Vlastní text čte ženský český hlas prohlížeče':
-   'Pro vlastní text je potřeba ženský český hlas v zařízení. Nahraný pozdrav funguje dál.';
+  const preset=selectedPreset();
+  status.textContent=preset?presetCredit(preset):chooseVoice()?'Vlastní text čte ženský český hlas zařízení.':
+   'Pro vlastní text je potřeba ženský český hlas v zařízení. Hotové repliky fungují dál.';
  };
- text.addEventListener('input',syncVoiceHint);
+ const choosePreset=()=>{
+  if(active)stop();
+  text.value=presetById.get(presetInput.value)?.text||'';
+  syncVoiceHint();
+ };
+ const editText=()=>{
+  if(!selectedPreset())presetInput.value='custom';
+  syncVoiceHint();
+ };
+ presetInput.addEventListener('change',choosePreset);
+ text.addEventListener('input',editText);
  synth?.addEventListener?.('voiceschanged',syncVoiceHint);
  syncVoiceHint();
  function begin(value){
@@ -72,24 +102,22 @@ export function attachSpeech(wrap,talkInput){
   const value=text.value.trim();
   if(talkInput.disabled||!value)return;
   const voice=chooseVoice();
-  const greeting=value===GREETING;
-  if(!voice&&!greeting){
-   status.textContent='Vlastní text tu nemá dostupný ženský český hlas. Původní pozdrav funguje dál.';
+  const preset=selectedPreset();
+  if(!voice&&!preset){
+   status.textContent='Vlastní text tu nemá dostupný ženský český hlas. Hotové repliky fungují dál.';
    return;
   }
   const current=begin(value),valid=()=>current===token&&!disposed;
-  function playGreeting(){
-   if(!valid())return;
-   if(utterance){utterance.onstart=null;utterance.onboundary=null;utterance.onend=null;utterance.onerror=null}
-   utterance=null;word=GREETING;audio=new Audio(GREETING_AUDIO);
+  if(preset){
+   audio=new Audio(preset.audio);
    audio.onended=()=>{if(valid())finish()};
-   audio.onerror=()=>{if(valid())finish('Pozdrav se nepodařilo načíst. Zkus to znovu.')};
-   status.textContent='Vaelith · nahraný pozdrav hlasem autorky';
-   audio.play().catch(()=>{if(valid())finish('Prohlížeč nepovolil přehrát pozdrav. Zkus kliknout znovu.')});
+   audio.onerror=()=>{if(valid())finish('Repliku se nepodařilo načíst. Zkus to znovu.')};
+   status.textContent=presetCredit(preset);
+   audio.play().catch(()=>{if(valid())finish('Prohlížeč nepovolil přehrát repliku. Zkus kliknout znovu.')});
+   return;
   }
-  if(greeting){playGreeting();return}
   utterance=new window.SpeechSynthesisUtterance(value);
-  utterance.lang='cs-CZ';utterance.rate=.92;utterance.voice=voice;
+  utterance.lang='cs-CZ';utterance.rate=.92;utterance.pitch=1.15;utterance.voice=voice;
   status.textContent='Dočasný ženský český hlas · přibližná artikulace';
   utterance.onstart=()=>{if(valid())started=performance.now()/1000};
   utterance.onboundary=e=>{if(!valid()||e.name!=='word')return;word=value.slice(e.charIndex).split(/\s/)[0];started=performance.now()/1000};
@@ -98,6 +126,7 @@ export function attachSpeech(wrap,talkInput){
   try{synth.speak(utterance)}catch{finish('Hlas se nepodařilo přehrát.')}
  });
  return {sample:()=>active?textSpeechFrame(word,audio?audio.currentTime:performance.now()/1000-started):null,dispose(){
-  disposed=true;stop();text.removeEventListener('input',syncVoiceHint);synth?.removeEventListener?.('voiceschanged',syncVoiceHint);panel.remove();
+  disposed=true;stop();text.removeEventListener('input',editText);presetInput.removeEventListener('change',choosePreset);
+  synth?.removeEventListener?.('voiceschanged',syncVoiceHint);panel.remove();
  }};
 }

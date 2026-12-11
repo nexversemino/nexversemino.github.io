@@ -264,7 +264,7 @@
           "points": [
             "Čtení morph targetů, ruční hodnoty a předvolby: úsměv, otevřená ústa, mrknutí.",
             "Chybějící mimické klíče jde dopočítat po označení obličeje, i pro tvory s více hlavami nebo očima.",
-            "Živá kamera (MediaPipe): kalibrace, záznam a přenos výrazu na postavu.",
+            "Živá kamera (MediaPipe): kalibrace, záznam a přenos výrazu na postavu. Už dolaďujeme synchronizaci s webkamerou, aby mimika postavy co nejvěrněji odpovídala vašemu výrazu.",
             "Vybavení: meč, sekera, štít nebo přilba na pojmenovanou kost, s úchyty pro polohu a velikost v živém náhledu.",
             "Výsledek se ukládá jako nová kopie GLB a původní animace zůstávají zachované."
           ]

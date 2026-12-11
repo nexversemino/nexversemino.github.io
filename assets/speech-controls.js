@@ -19,11 +19,11 @@ export function textSpeechFrame(text,elapsed){
 }
 
 const GREETING='Ahoj. Jmenuju se Vaelith.';
-const GREETING_AUDIO='/assets/valkyra/pozdrav-vaelith-autorka-cs.mp3?v=1';
+const GREETING_AUDIO='/assets/valkyra/pozdrav-vaelith-cs.mp3';
 
 
 const PRESETS=[
- {id:'pozdrav',label:'Pozdrav · hlas autorky',text:GREETING,audio:GREETING_AUDIO,author:true},
+ {id:'pozdrav',label:'Pozdrav · syntetický hlas',text:GREETING,audio:GREETING_AUDIO},
  {id:'zvedava',label:'Zvědavá',text:'Počkej. Vidíš to světlo mezi stromy?',audio:'/assets/valkyra/replika-zvedava-cs.mp3'},
  {id:'pobavena',label:'Pobavená',text:'A ne, ta husa rozhodně nebyla součástí plánu.',audio:'/assets/valkyra/replika-pobavena-cs.mp3'},
  {id:'rozhodna',label:'Rozhodná',text:'Zůstaň chvíli tady. Půjdu první.',audio:'/assets/valkyra/replika-rozhodna-cs.mp3'},
@@ -74,7 +74,7 @@ export function attachSpeech(wrap,talkInput){
   const preset=presetById.get(presetInput.value);
   return preset?.text===text.value.trim()?preset:null;
  };
- const presetCredit=p=>p.author?'Pozdrav hlasem autorky':'Replika · syntetický český hlas';
+ const presetCredit=()=>'Replika · syntetický český hlas';
  const syncVoiceHint=()=>{
   if(active||disposed)return;
   const preset=selectedPreset();

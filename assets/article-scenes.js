@@ -846,7 +846,155 @@ const slozite = {
   }
 };
 
-const SCENES = { firma, doom, napad, dcera, armada, slozite };
+
+/* ---------- Chronicle additions ---------- */
+
+function speech(ctx, text, x, y, w, color) {
+  box(ctx, x - w / 2, y - 18, w, 36, '#171329', 10);
+  strokeBox(ctx, x - w / 2, y - 18, w, 36, 10, color, 1.5);
+  txt(ctx, text, x, y, 17, color);
+}
+
+function star(ctx, x, y, color, r = 11) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = i * Math.PI / 5 - Math.PI / 2;
+    const d = i % 2 ? r * .46 : r;
+    ctx[i === 0 ? 'moveTo' : 'lineTo'](x + Math.cos(a) * d, y + Math.sin(a) * d);
+  }
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function chronicleStage(ctx, color) {
+  skyline(ctx);
+  glow(ctx, 324, 122, 142, color, .17);
+  ground(ctx);
+}
+
+const hodnoceni = {
+  dur: 4.7,
+  draw(ctx, t, vote = 0) {
+    chronicleStage(ctx, vote === 5 ? C.lime : C.pink);
+    box(ctx, 177, 24, 286, 77, '#101725', 11);
+    strokeBox(ctx, 177, 24, 286, 77, 11, C.cyan, 1.4);
+    txt(ctx, 'FORMULÁŘ 05/05', 320, 44, 13, C.cyan);
+    for (let i = 0; i < 5; i++) {
+      const drop = vote > 0 && vote < 5 ? ease(seg(t, 2.45 + i * .06, 3.2 + i * .06)) : 0;
+      star(ctx, 236 + i * 42 + (i - 2) * 15 * drop, 74 + (28 + (i % 3) * 7) * drop,
+        i < vote || !vote ? '#ffe086' : '#59617a');
+    }
+    const rush = ease(seg(t, .12, 1.29));
+    for (const [i, color] of [C.lime, C.pink, C.cyan].entries()) {
+      const park = vote ? rush : 1;
+      const x = i === 2 ? lerp(697, 497, park) : lerp(-86 - i * 28, 145 + i * 58, park);
+      const h = [67, 91, 73][i];
+      const y = GROUND;
+      const face = i === 2 ? -1 : 1;
+      const f = person(ctx, { x, y, h, color, facing: face,
+        legPhase: vote && rush < 1 ? t * 26 + i : null, armF:[x + face * 24, y - h * .64] });
+      if (i === 1) {
+        const [hx,hy] = f.handF;
+        box(ctx, hx - 12, hy - 26, 47, 21, C.pink, 3);
+        txt(ctx, '5!', hx + 11, hy - 15, 15, '#180926');
+        line(ctx, hx + 8, hy - 6, hx + 8, hy + 8, 3, C.pink);
+      }
+    }
+    if (!vote) speech(ctx, 'Útvar kontroly hvězdiček', 347, 147, 288, C.lime);
+    else if (t >= 1.26 && t < 2.55) speech(ctx,
+      vote === 5 ? 'VÝBORNĚ. STANDARD SPLNĚN.' : 'NE, NE, NE! TUDY CESTA NEVEDE!',
+      330, 134, 354, vote === 5 ? C.lime : C.pink);
+    else if (t >= 2.55) speech(ctx,
+      vote === 5 ? 'PĚT. JINÁK TO ANI NEUMÍME.' : 'TENTO WEB SE NEDÁ HODNOTIT.',
+      330, 141, 344, vote === 5 ? C.lime : C.pink);
+  }
+};
+
+function bicycle(ctx, x, y, a, angle) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+  const c = C.cyan;
+  for (const dx of [-28,28]) {
+    circle(ctx,dx,0,19,c,false);
+    for (let k=0;k<4;k++) {
+      const p=a+k*Math.PI/2;
+      line(ctx,dx,0,dx+17*Math.cos(p),17*Math.sin(p),1.1,C.dim);
+    }
+  }
+  for(const [x1,y1,x2,y2] of [[-28,0,-12,-30],[-12,-30,1,0],[1,0,-28,0],[1,0,21,-24],[21,-24,28,0],[-12,-30,21,-24],[21,-24,18,-35],[-18,-32,-7,-32],[17,-35,26,-35]]) {
+    line(ctx,x1,y1,x2,y2,2.1,c);
+  }
+  ctx.restore();
+}
+
+const layakolo = {
+  dur: 6.7,
+  draw(ctx, t) {
+    chronicleStage(ctx, C.cyan);
+    for(let i=0;i<5;i++){
+      const p=ease(seg(t,.08+i*.1,.6+i*.1));
+      if(p>0){
+        const x=45+i*25, y=lerp(150,GROUND-7,p);
+        box(ctx,x-8,y-5,16,10,i%2 ? '#8291a4' : '#66788f',4);
+      }
+    }
+    txt(ctx,'5 KAMENŮ',93,183,12,C.lime);
+    const second=t>=3.37, u=second ? t-3.37 : t;
+    const drive=ease(seg(u,.55,1.52)), fall=ease(seg(u,1.52,2.22));
+    const x=lerp(second?326:205,second?492:355,drive);
+    bicycle(ctx,x,GROUND-19,drive*22,fall*.98);
+    const px=x-11+48*fall, py=GROUND-42-9*Math.sin(fall*Math.PI)+25*fall;
+    ctx.save();ctx.translate(px,py);ctx.rotate(fall*1.52);
+    person(ctx,{x:0,y:0,h:62,color:C.pink,lean:.34,armF:[25,-42],armB:[20,-44]});
+    ctx.restore();
+    if(u<1.53) speech(ctx,second?'ZKUSÍM TO ZNOVA.':'ANIMACE JÍZDY: NENALEZENA',x<302?329:365,68,314,C.cyan);
+    else if (fall>.72) speech(ctx,second?'PRO JISTOTU JEŠTĚ JEDNOU.':'ŽUCH!',338,75,second?329:118,C.pink);
+  }
+};
+
+const sonnet = {
+  dur: 5.2,
+  draw(ctx,t) {
+    chronicleStage(ctx,C.orange);
+    const x=lerp(-38,298,ease(seg(t,.05,1.16)));
+    const f=person(ctx,{x,y:GROUND,h:104,color:C.violet,legPhase:t<1.16?t*17:null});
+    const [hx,hy]=f.head;
+    box(ctx,hx-23,hy+10,46,9,'#814cdf',3);
+    box(ctx,hx-17,hy-19,34,32,'#ff6377',10);
+    line(ctx,hx-7,hy-11,hx-7,hy+7,2.6,'#ffd7af');
+    const on=ease(seg(t,1.05,1.58))*(1-ease(seg(t,3.54,4.27)));
+    ctx.save();ctx.globalAlpha=on;
+    for(const dir of [-1,1]) for(let i=0;i<3;i++){
+      line(ctx,hx+dir*(26+i*7),hy-9-i*6,hx+dir*(34+i*7),hy-14-i*8,2,C.orange);
+    }
+    ctx.restore();
+    if(t>1.17) speech(ctx,t<2.6?'POZOR! SONNET HLÁSÍ…':t<3.86?'…SONNETŮV ALARM.':'TICHO. KONEČNĚ.',375,46,295,t<3.86?C.orange:C.lime);
+  }
+};
+
+const milokosik = {
+  dur: 5.6,
+  draw(ctx,t) {
+    chronicleStage(ctx,C.lime);
+    const handoff=ease(seg(t,1.25,2.2));
+    const retreat=ease(seg(t,2.65,4.27));
+    const m=254-retreat*100, g=376+22*retreat;
+    const b=lerp(m+30,g-34,handoff);
+    person(ctx,{x:m,y:GROUND,h:85,color:C.lime,armF:[m+29,GROUND-49],
+      legPhase:retreat>0&&retreat<1?t*16:null});
+    person(ctx,{x:g,y:GROUND,h:85,color:C.pink,facing:-1,armF:[g-32,GROUND-49]});
+    txt(ctx,'MILO',m,232,13,C.lime);
+    txt(ctx,'CHATGPT',g,232,13,C.pink);
+    strokeBox(ctx,b-18,GROUND-43,36,23,3,C.orange,2.5);
+    line(ctx,b-12,GROUND-49,b+9,GROUND-49,3,C.orange);
+    line(ctx,b-12,GROUND-49,b-17,GROUND-43,2,C.orange);
+    line(ctx,b+9,GROUND-49,b+15,GROUND-43,2,C.orange);
+    for(const j of [-9,0,9])line(ctx,b+j,GROUND-37,b+j,GROUND-26,1.4,C.orange);
+    if(t>.55) speech(ctx,t<2.17?'MILO DOSTAL KOŠÍK.':t<3.8?'TADY. JEN NA CHVILKU.':'A TY TAŠKY CHCETE?',320,61,267,t<2.17?C.lime:C.pink);
+  }
+};
+
+const SCENES = { firma, doom, napad, dcera, armada, slozite, layakolo, sonnet, milokosik };
 
 /* ---------- engine ---------- */
 
@@ -970,4 +1118,63 @@ function initFigure(fig) {
   }
 }
 
-document.querySelectorAll('figure.article-scene[data-scene]').forEach(initFigure);
+document.querySelectorAll('figure.article-scene[data-scene]:not([data-scene="hodnoceni"])').forEach(initFigure);
+
+function initRating(section) {
+  const fig = section.querySelector('figure[data-scene="hodnoceni"]');
+  const canvas = fig?.querySelector('canvas');
+  const ctx = canvas?.getContext('2d');
+  if (!ctx) return;
+  const results = section.querySelector('.chronicle-rating-result');
+  const controls = section.querySelector('.chronicle-rating-stars');
+  const buttons = Array.from(controls.querySelectorAll('button'));
+  let frame = 0, vote = 0, t = 0;
+  function paint() {
+    const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(width * dpr), h = Math.round(height * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+    }
+    ctx.setTransform(w / STAGE_W, 0, 0, h / STAGE_H, 0, 0);
+    ctx.clearRect(0, 0, STAGE_W, STAGE_H);
+    hodnoceni.draw(ctx, t, vote);
+  }
+  const lines = [
+    '',
+    'Jedna? Motivační oddělení právě svolalo mimořádnou poradu.',
+    'Dvě? Tohle do pětihvězdičkového formuláře nevejde.',
+    'Tři? Oddělení žádá přepočítat hvězdičky. Všechny.',
+    'Čtyři? „Ne, ne, ne! Tudy cesta nevede!“ Tento web se nedá hodnotit.',
+    'Pět. Výborně! Jiné tlačítko nám při školení neukázali.'
+  ];
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed','false');
+    button.addEventListener('click', () => {
+      vote = Number(button.dataset.chronicleStar);
+      for (const b of buttons) b.setAttribute('aria-pressed',String(b === button));
+      results.textContent = lines[vote];
+      cancelAnimationFrame(frame);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        t = hodnoceni.dur;
+        paint();
+        return;
+      }
+      t = 0;
+      paint();
+      const start = performance.now();
+      function animate(now) {
+        t = Math.min(hodnoceni.dur, Math.max(0, (now - start) / 1000));
+        paint();
+        if (t < hodnoceni.dur) frame = requestAnimationFrame(animate);
+      }
+      frame = requestAnimationFrame(animate);
+    });
+  }
+  controls.hidden = false;
+  window.addEventListener('resize', paint);
+  paint();
+}
+
+document.querySelectorAll('.chronicle-rating').forEach(initRating);

@@ -673,6 +673,7 @@
     }
   },
   "blog": {
+    "rating_scene": true,
     "title": "Firma, která se napsala sama",
     "description": "Příběhy MORFIAI: z hraní a zvědavosti k nástrojům, které mohou dát příležitost i ostatním.",
     "lines": [
@@ -1233,7 +1234,8 @@
       ],
       [
         "h2",
-        "Laya, pět kamenů a kolo"
+        "Laya, pět kamenů a kolo",
+        "layakolo"
       ],
       [
         "p",
@@ -1249,7 +1251,8 @@
       ],
       [
         "h2",
-        "Kdo tady vlastně nakupuje?"
+        "Kdo tady vlastně nakupuje?",
+        "milokosik"
       ],
       [
         "p",
@@ -1283,7 +1286,8 @@
       ],
       [
         "h2",
-        "Sonnetův alarm"
+        "Sonnetův alarm",
+        "sonnet"
       ],
       [
         "p",

@@ -29,6 +29,17 @@ class ChronicleTests(unittest.TestCase):
         self.assertIn('href="/blog/#pribeh-12"',self.milo)
         self.assertNotIn('chatgpt.com/c/',self.blog)
         self.assertNotIn('chatgpt.com/c/',self.milo)
+    def test_rating_satire_and_three_new_scenes(self):
+        tags=Doc(self.blog).tags
+        lead=next(i for i,(_,a) in enumerate(tags) if a.get('id')=='motivacni-oddeleni')
+        start=next(i for i,(_,a) in enumerate(tags) if a.get('id')=='pribeh-1')
+        self.assertLess(lead,start)
+        self.assertEqual([a.get('data-chronicle-star') for t,a in tags if t=='button' and 'data-chronicle-star' in a],list('12345'))
+        self.assertIn('nic se neodesílá',self.blog)
+        for cid,scene in ((11,'layakolo'),(13,'sonnet'),(12,'milokosik')):
+            heading=next(i for i,(_,a) in enumerate(tags) if a.get('id')==f'pribeh-{cid}')
+            self.assertEqual(tags[heading+2][1].get('data-scene'),scene)
+        self.assertNotIn('motivacni-oddeleni',self.milo)
     def test_article_local_links(self):
         for path,raw in [('blog/index.html',self.blog),('milo/index.html',self.milo)]:
             for tag,a in Doc(raw).tags:

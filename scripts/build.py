@@ -46,6 +46,9 @@ SCENE_LABELS={
     'dcera':'Dcera má taky nápad',
     'armada':'Armáda hotových assetů',
     'slozite':'Složité na výstup, jednoduché na vstup',
+    'layakolo':'Laya a její druhý první pokus na kole',
+    'sonnet':'Sonnet hlásí Sonnetův alarm',
+    'milokosik':'MILO posílá košík dál',
 }
 
 def scene_figure(scene):
@@ -53,6 +56,20 @@ def scene_figure(scene):
     return ('<figure class="article-scene" data-scene="%s" tabindex="0" role="button" '
             'aria-label="Přehrát animaci: %s"><canvas aria-hidden="true"></canvas>'
             '<figcaption>%s</figcaption></figure>')%(escape(scene,quote=True),label,label)
+
+
+def rating_scene():
+    stars=''.join(f'<button type="button" data-chronicle-star="{i}" aria-label="{label}"><span aria-hidden="true">★</span></button>'
+                  for i,label in enumerate(('1 hvězdička','2 hvězdičky','3 hvězdičky','4 hvězdičky','5 hvězdiček'),1))
+    return ('<aside id="motivacni-oddeleni" class="chronicle-rating" aria-labelledby="chronicle-rating-title">'
+            '<span class="article-ad-label">Krátká scénka z kroniky</span>'
+            '<h3 id="chronicle-rating-title">Motivační oddělení MORFIAI</h3>'
+            '<p>Jak se vám líbil příběh, který jste ještě nezačali číst?</p>'
+            '<figure class="article-scene is-in" data-scene="hodnoceni"><canvas aria-hidden="true"></canvas></figure>'
+            '<div class="chronicle-rating-stars" role="group" aria-label="Hvězdičky pro scénku" hidden>'+stars+'</div>'
+            '<p class="chronicle-rating-result" aria-live="polite"></p>'
+            '<p class="chronicle-rating-note">Satira. Hvězdičky spouštějí scénku, nic se neodesílá.</p>'
+            '<noscript><p>Čtyři hvězdičky? „Ne, ne, ne! Tudy cesta nevede!“</p></noscript></aside>')
 
 REVEAL='transition-all duration-700 ease-out translate-y-8 opacity-0'
 COLORS=['cyan','pink','lime','orange','violet']
@@ -227,7 +244,7 @@ def render(slug,page):
         showcase=project_showcase(page['showcase'])
     article=''
     if page.get('article'):
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=3"/><script type="module" src="assets/article-story.js?v=2"></script><script type="module" src="assets/article-scenes.js?v=1"></script></head>')
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=4"/><script type="module" src="assets/article-story.js?v=2"></script><script type="module" src="assets/article-scenes.js?v=2"></script></head>')
         parts=[]
         section=0
         for i,item in enumerate(page['article']):
@@ -279,7 +296,7 @@ def render(slug,page):
                               +''.join(body)+'</section>')
             assert sorted(included)==list(range(1,len(chapter_names)+1)), included
             parts=[split_chapters[0],'<nav class="chronicle-toc" aria-label="Obsah kroniky">'+''.join(toc)+'</nav>',*blocks]
-        article='<section id="pribeh" class="site-article relative z-10 mx-auto max-w-3xl px-6 py-28">'+intro+''.join(parts)+'</section>'
+        article='<section id="pribeh" class="site-article relative z-10 mx-auto max-w-3xl px-6 py-28">'+intro+(rating_scene() if page.get('rating_scene') else '')+''.join(parts)+'</section>'
     contact=template('contact',heading=page.get('contact_heading','Máte nápad? <em class="text-neon-gradient">Ozvěte se.</em>'),text=escape(page.get('contact_text','Zajímá vás některý z projektů nebo spolupráce? Napište nám.')))
     out=head+'<body><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+'<div class="h-px bg-neon-gradient"></div>'+features+dl+live+pres+showcase+split+article+contact+template('foot')
     # Content must remain available if JS is disabled. Reveal animation is progressive.

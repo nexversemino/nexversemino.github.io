@@ -93,3 +93,16 @@
 .site-article .article-ad h3{margin-top:.65rem;color:var(--foreground)}
 .site-article .article-ad p{margin-top:.85rem;line-height:1.65}
 @media(max-width:680px){.chronicle-toc{grid-template-columns:1fr}.chronicle-card-group+.chronicle-card-group{margin-top:2.75rem}}
+
+/* An opt-in satire, separate from any real review or rating. */
+.chronicle-rating{scroll-margin-top:6rem;margin:1.75rem 0 2.25rem;padding:clamp(.85rem,3vw,1.55rem);border:1px solid #55436c;border-radius:16px;background:linear-gradient(145deg,#191323,#101621);color:#eaf7ff}
+.chronicle-rating h3{margin:.35rem 0 .45rem;font-size:clamp(1.35rem,4vw,2rem);letter-spacing:-.02em;color:#eaf7ff}
+.chronicle-rating p{margin:.5rem 0}
+.chronicle-rating .article-scene{margin:.8rem 0;padding:5px;border-color:#514164;cursor:default}
+.chronicle-rating-stars{display:flex;justify-content:center;gap:clamp(.28rem,2vw,.65rem);margin:.8rem 0}
+.chronicle-rating-stars[hidden]{display:none}
+.chronicle-rating-stars button{width:clamp(38px,12vw,55px);min-height:44px;padding:.18rem;border:1px solid #776143;border-radius:9px;color:#ffe08b;background:#242031;font-size:clamp(1.35rem,5vw,1.85rem);line-height:1;cursor:pointer!important}
+.chronicle-rating-stars button:hover,.chronicle-rating-stars button[aria-pressed=true]{color:#fff3bd;background:#5c4531;border-color:#ffe08b}
+.chronicle-rating-stars button:focus-visible{outline:2px solid #6ff8ff;outline-offset:3px}
+.chronicle-rating .chronicle-rating-result{min-height:2.55em;color:#ffe08b;font-weight:700}
+.chronicle-rating .chronicle-rating-note{color:#c2b9d1;font-size:.82rem}

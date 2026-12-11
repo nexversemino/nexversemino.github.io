@@ -47,7 +47,7 @@ SCENE_LABELS={
     'armada':'Armáda hotových assetů',
     'slozite':'Složité na výstup, jednoduché na vstup',
     'layakolo':'Laya a její druhý první pokus na kole',
-    'sonnet':'Sonnet hlásí Sonnetův alarm',
+    'sonnet':'Sonnetův alarm na druhý pokus',
     'milokosik':'MILO posílá košík dál',
 }
 
@@ -295,7 +295,7 @@ def render(slug,page):
         showcase=project_showcase(page['showcase'])
     article=''
     if page.get('article'):
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=4"/><script type="module" src="assets/article-story.js?v=2"></script><script type="module" src="assets/article-scenes.js?v=2"></script></head>')
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=4"/><script type="module" src="assets/article-story.js?v=2"></script><script type="module" src="assets/article-scenes.js?v=3"></script></head>')
         parts=[]
         section=0
         for i,item in enumerate(page['article']):

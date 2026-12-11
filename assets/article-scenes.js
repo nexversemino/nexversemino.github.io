@@ -245,7 +245,7 @@ function person(ctx, o) {
   // head
   if (o.head === 'house') {
     buildingHead(ctx, head[0], head[1] + headR, headR * 2.6, col, C.lime, o.front);
-  } else {
+  } else if (o.head !== 'none') {
     blonde(ctx, ...head, headR, f, Math.sin(o.legPhase || 0) * 3);
     circle(ctx, head[0], head[1], headR * .83, col, true);
     // visor / eye on the facing side
@@ -952,23 +952,172 @@ const layakolo = {
   }
 };
 
+function sonnetSoundIcon(ctx,x,y,off) {
+  const col=off?C.pink:C.cyan;
+  box(ctx,x-12,y-5,6,10,col,1);
+  ctx.beginPath();ctx.moveTo(x-7,y-5);ctx.lineTo(x,y-11);
+  ctx.lineTo(x,y+11);ctx.lineTo(x-7,y+5);ctx.closePath();
+  ctx.fillStyle=col;ctx.fill();
+  if(off){
+    line(ctx,x+6,y-5,x+15,y+5,2.4,col);
+    line(ctx,x+15,y-5,x+6,y+5,2.4,col);
+  } else {
+    ctx.strokeStyle=col;ctx.lineWidth=2;ctx.lineCap='round';
+    for(const r of [7,12]){ctx.beginPath();ctx.arc(x+2,y,r,-.72,.72);ctx.stroke()}
+  }
+}
+
+function sonnetWorkstation(ctx,t,off) {
+  const click=ease(seg(t,3.55,3.96))*(1-ease(seg(t,4.12,4.53)));
+  // Chair and a seated figure. The head never turns towards the alarm.
+  box(ctx,375,130,13,53,'#262447',4);
+  line(ctx,384,145,395,179,5,'#43386a');
+  box(ctx,383,174,59,9,'#4e417c',4);
+  line(ctx,411,181,411,208,3,'#55447e');
+  line(ctx,400,210,424,210,3,'#55447e');
+
+  const figure='#c0a3ff', shade='#6956a2';
+  line(ctx,414,174,443,176,10,shade);
+  line(ctx,443,176,439,201,8,shade);
+  line(ctx,439,201,450,201,5,shade);
+  line(ctx,414,177,433,180,10,figure);
+  line(ctx,433,180,436,209,8,figure);
+  line(ctx,436,209,447,209,5,figure);
+  line(ctx,414,173,415,141,16,figure);
+  blonde(ctx,416,123,12,1,1);
+  circle(ctx,416,123,10,'#dabff8',true);
+  circle(ctx,421,122,1.8,'#251636',true);
+  line(ctx,421,128,425,127,1.1,'#624377');
+
+  // Monitor and desk, plus a physical mouse under her hand.
+  const screen=ctx.createLinearGradient(497,80,571,150);
+  screen.addColorStop(0,'#1b4755');screen.addColorStop(1,'#101929');
+  box(ctx,490,77,91,65,'#251e39',8);
+  strokeBox(ctx,490,77,91,65,8,'#627397',1.8);
+  box(ctx,496,83,79,51,screen,5);
+  for(const [j,w] of [23,45,33,54].entries()){
+    line(ctx,505,94+j*9,505+w,94+j*9,2,j%2?'#8a6fc9':'#5bcfd1');
+  }
+  if(Math.sin(t*5)>-.3)box(ctx,560,119,4,7,'#acf8f1',1);
+  line(ctx,534,144,534,157,5,'#627397');
+  box(ctx,518,155,33,5,'#627397',3);
+  box(ctx,455,155,46,5,'#454e75',2);
+  box(ctx,439,151,15,9,'#233c55',4);
+  box(ctx,433,160,169,8,'#534976',3);
+  line(ctx,448,168,448,208,6,'#332747');
+  line(ctx,586,168,586,208,6,'#332747');
+
+  line(ctx,420,145,426,154,7,figure);
+  line(ctx,426,154,446,153+click*3,6,figure);
+  circle(ctx,447,153+click*3,3.5,'#e1c4ff',true);
+  const pulse=seg(t,4.03,4.52);
+  if(pulse>0&&pulse<1){
+    ctx.save();ctx.globalAlpha=1-pulse;
+    circle(ctx,447,155,5+18*pulse,C.cyan,false);ctx.restore();
+  }
+
+  box(ctx,379,22,223,42,'#171829',8);
+  strokeBox(ctx,379,22,223,42,8,off?'#a44781':'#366473',1.5);
+  sonnetSoundIcon(ctx,402,43,off);
+  txt(ctx,off?'VŠE ZTIŠENO':'ZVUK ZAPNUTÝ',424,43,17,off?C.pink:C.cyan,'left');
+  txt(ctx,'STELLA',488,232,15,'#c9b0ff');
+}
+
 const sonnet = {
-  dur: 5.2,
+  dur: 15,
   draw(ctx,t) {
-    chronicleStage(ctx,C.orange);
-    const x=lerp(-38,298,ease(seg(t,.05,1.16)));
-    const f=person(ctx,{x,y:GROUND,h:104,color:C.violet,legPhase:t<1.16?t*17:null});
-    const [hx,hy]=f.head;
-    box(ctx,hx-23,hy+10,46,9,'#814cdf',3);
-    box(ctx,hx-17,hy-19,34,32,'#ff6377',10);
-    line(ctx,hx-7,hy-11,hx-7,hy+7,2.6,'#ffd7af');
-    const on=ease(seg(t,1.05,1.58))*(1-ease(seg(t,3.54,4.27)));
-    ctx.save();ctx.globalAlpha=on;
-    for(const dir of [-1,1]) for(let i=0;i<3;i++){
-      line(ctx,hx+dir*(26+i*7),hy-9-i*6,hx+dir*(34+i*7),hy-14-i*8,2,C.orange);
+    // All ringing is visible, not audible. Nothing touches system volume.
+    const muted=t>=4.03;
+    const second=t>=7.25;
+    const tussle=ease(seg(t,1.04,1.53))*(1-ease(seg(t,4.72,5.17)));
+    const into=easeOut(seg(t,0,.92));
+    const retreat=ease(seg(t,5.32,6.65));
+    const returnIn=ease(seg(t,6.85,8.38));
+    const land=ease(seg(t,11.06,11.84));
+    const base=lerp(lerp(lerp(32,217,into),-44,retreat),282,returnIn);
+    const waving=ease(seg(t,8.37,8.91))*(1-land);
+    const hop=Math.max(0,Math.sin((t-8.72)*8))*10*waving;
+    const shiver=Math.sin(t*21)*4*tussle;
+    const x=base+shiver;
+    const active=(t>.62&&t<4.87)||(second&&t<11.38);
+    const hue=active?'#ff8b67':'#a44f76';
+    const y=GROUND-hop-tussle*2;
+    const lean=-.13*tussle+.22*waving;
+    const hx=x+Math.sin(lean)*53;
+    const hy=y-(.44+.51*Math.cos(lean))*105;
+    const front=tussle>.01?[hx+9+Math.sin(t*14)*5,hy-24+Math.cos(t*14)*5]:
+      waving>.01?[x+31+Math.sin(t*12)*8, y-74-waving*(28+Math.sin(t*12)*8)]:
+      land>.01?[x+12,y-103]:[x+20,y-45-Math.sin(t*17)*11*(1-into+returnIn*(1-returnIn))];
+    const rear=tussle>.01?[hx-27+Math.cos(t*15)*3,hy-6+Math.sin(t*15)*6]:
+      waving>.01?[x-27,y-75-waving*(19-Math.sin(t*12)*11)]:
+      land>.01?[x-64,y-91]:[x-12,y-48];
+
+    box(ctx,0,0,640,260,'#0c0d19',0);
+    chronicleStage(ctx,muted?C.violet:C.orange);
+    line(ctx,346,75,346,200,1,'#33304b');
+    sonnetWorkstation(ctx,t,muted);
+    const w=active?Math.sin(t*6)*.5+.5:0;
+    ctx.save();
+    const walk=(t<.92 || (t>5.32&&t<6.65) || (t>6.85&&t<8.38));
+    person(ctx,{x,y,h:105,color:'#ab87ff',head:'none',lean,limbW:6,stance:17,
+      legPhase:walk?t*21:null,armF:front,armB:rear});
+    if(tussle>.06){
+      const shake=4*Math.sin(t*14);
+      line(ctx,hx-31+shake,hy+20,hx-1,hy+22,5,'#8e72cd');
+      line(ctx,hx-31+shake,hy+20,rear[0],rear[1],5,'#8e72cd');
+      line(ctx,hx+31+shake,hy+23,hx+2,hy+22,5.5,'#ab87ff');
+      line(ctx,hx+31+shake,hy+23,front[0],front[1],5.5,'#ab87ff');
+    }
+    ctx.translate(hx,hy);ctx.rotate(shiver*.026+.11*waving*Math.sin(t*8));
+    if(active) glow(ctx,0,-8,56,C.orange,.08+w*.13);
+    const lens=ctx.createLinearGradient(-24,-23,18,14);
+    lens.addColorStop(0,active?'#ffbe8e':'#995b87');
+    lens.addColorStop(.5,hue);lens.addColorStop(1,'#73264f');
+    box(ctx,-22,-23,44,37,lens,13);
+    strokeBox(ctx,-22,-23,44,37,13,active?'#ffac80':'#96638e',1.45);
+    line(ctx,-13,-13,-15,2,3.2,active?'#ffe9c1':'#d99caa');
+    box(ctx,-27,10,54,10,'#3b295e',3);
+    strokeBox(ctx,-27,10,54,10,3,'#9b6fc5',1.4);
+    box(ctx,-9,-28,18,6,'#74509f',3);
+    circle(ctx,13,15,2,active?C.orange:'#655273',true);
+    if(active){
+      ctx.save();ctx.globalAlpha=.48+w*.35;
+      for(const d of [-1,1]) for(let i=0;i<3;i++){
+        line(ctx,d*(31+i*7),-23-i*4,d*(40+i*7),-30-i*6,2.3,C.orange);
+      }
+      ctx.restore();
     }
     ctx.restore();
-    if(t>1.17) speech(ctx,t<2.6?'POZOR! SONNET HLÁSÍ…':t<3.86?'…SONNETŮV ALARM.':'TICHO. KONEČNĚ.',375,46,295,t<3.86?C.orange:C.lime);
+    // Draw the gloves over the beacon so the frantic button presses read on a phone.
+    if(tussle>.06||waving>.15){
+      circle(ctx,rear[0],rear[1],3.7,'#c7a6fa',true);
+      circle(ctx,front[0],front[1],4.7,'#dac2ff',true);
+    }
+
+    if (t>6.65) {
+      txt(ctx,'SONNET',clamp(x,50,304),232,15,'#c4a4fd');
+    } else {
+      txt(ctx,'SONNET',217,232,15,'#c4a4fd');
+    }
+
+    if(land>.01) {
+      ctx.save();ctx.globalAlpha=land;
+      const sx=x-185,sy=y-129;
+      box(ctx,sx,sy,140,51,'#2d1f38',7);
+      strokeBox(ctx,sx,sy,140,51,7,C.pink,1.7);
+      txt(ctx,'STELLO!',sx+70,sy+15,19,'#ffb3e4');
+      txt(ctx,'TADY JSEM.',sx+70,sy+35,15,'#fff0fa');
+      ctx.restore();
+    }
+
+    const captions=t<.95?['MÁM ALARM.','']:
+      t<4.03?['JAK SE TO VYPÍNÁ?!','']:
+      t<6.65?['JEDNO KLIKNUTÍ.','A klid.']:
+      t<8.38?['SONNET SE VRACÍ.','']:
+      t<11.84?['POŘÁD NIC.','']:
+      ['ZKUSIL I CEDULI.','Stella pořád pracuje.'];
+    txt(ctx,captions[0],26,31,20,C.orange,'left');
+    if(captions[1])txt(ctx,captions[1],26,53,16,C.white,'left');
   }
 };
 

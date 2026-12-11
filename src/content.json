@@ -292,14 +292,15 @@
           "lead": "Začněte jediným domem. Ze stejných typů dílů můžete postupně postavit vesnici, město nebo hrad.",
           "points": [
             "V editoru skládáte zdi, okna, dveře, podlahy a další díly po patrech. Použít můžete šablonu, vlastní moduly nebo začít na prázdném pozemku.",
+            "Vlastní stavební moduly si můžete také nechat vygenerovat podle zadání: třeba atypická okna, zdobené dveře nebo nový typ střechy. Hotový 3D díl pak přidáte do stavebnice.",
             "Editor zkouší najít běžné problémy, třeba dveře bez zdi, neuzavřený dům nebo patro bez podlahy.",
             "V režimu Interiéry otevřete hotovou stavbu, vyberete místnost či patro a rozmístíte nábytek i vybavení. Uloží se přímo do stavby.",
             "Větší model lze rozdělit na podlaží nebo moduly, které znovu využijete. Samostatné díly lze také exportovat pro 3D tisk.",
             "Stavbu lze vyexportovat pro Godot, volitelně přímo do složky hry."
           ],
           "build_demo": {
-            "video": "/assets/engine/stavba-z-modulu.mp4",
-            "poster": "/assets/engine/stavba-poster.webp",
+            "video": "/assets/engine/stavba-z-modulu.mp4?v=stity-2",
+            "poster": "/assets/engine/stavba-poster.webp?v=stity-2",
             "steps": [
               [
                 "/assets/engine/stavba-floor.webp",
@@ -322,12 +323,12 @@
                 "Doplněný vstupní díl se dveřmi"
               ],
               [
-                "/assets/engine/stavba-roof.webp",
+                "/assets/engine/stavba-roof.webp?v=stity-2",
                 "Střešní díly",
                 "Nasazení dílů sedlové střechy"
               ],
               [
-                "/assets/engine/stavba-finish.webp",
+                "/assets/engine/stavba-finish.webp?v=stity-2",
                 "Hotový dům",
                 "Složený hrázděný dům se střechou"
               ]

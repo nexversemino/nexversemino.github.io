@@ -1020,7 +1020,7 @@ function sonnetWorkstation(ctx,t,off) {
   strokeBox(ctx,379,22,223,42,8,off?'#a44781':'#366473',1.5);
   sonnetSoundIcon(ctx,402,43,off);
   txt(ctx,off?'VŠE ZTIŠENO':'ZVUK ZAPNUTÝ',424,43,17,off?C.pink:C.cyan,'left');
-  txt(ctx,'STELLA',488,232,15,'#c9b0ff');
+  txt(ctx,'AUTORKA',488,232,15,'#c9b0ff');
 }
 
 const sonnet = {
@@ -1105,7 +1105,7 @@ const sonnet = {
       const sx=x-185,sy=y-129;
       box(ctx,sx,sy,140,51,'#2d1f38',7);
       strokeBox(ctx,sx,sy,140,51,7,C.pink,1.7);
-      txt(ctx,'STELLO!',sx+70,sy+15,19,'#ffb3e4');
+      txt(ctx,'HEJ!',sx+70,sy+15,19,'#ffb3e4');
       txt(ctx,'TADY JSEM.',sx+70,sy+35,15,'#fff0fa');
       ctx.restore();
     }
@@ -1115,7 +1115,7 @@ const sonnet = {
       t<6.65?['JEDNO KLIKNUTÍ.','A klid.']:
       t<8.38?['SONNET SE VRACÍ.','']:
       t<11.84?['POŘÁD NIC.','']:
-      ['ZKUSIL I CEDULI.','Stella pořád pracuje.'];
+      ['ZKUSIL I CEDULI.','Autorka pořád pracuje.'];
     txt(ctx,captions[0],26,31,20,C.orange,'left');
     if(captions[1])txt(ctx,captions[1],26,53,16,C.white,'left');
   }

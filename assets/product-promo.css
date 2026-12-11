@@ -1,0 +1,12 @@
+.product-promo{padding-top:clamp(2rem,4vw,4.5rem);padding-bottom:clamp(1.25rem,3vw,2.5rem);scroll-margin-top:5rem}
+.product-promo-inner{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.35fr);gap:clamp(1rem,3vw,2.4rem);align-items:center;padding:clamp(1.15rem,3vw,2.4rem);border:1px solid #3c3650;border-radius:20px;background:radial-gradient(ellipse at 2% 12%,#21152f 0,transparent 58%),linear-gradient(145deg,#14121e,#090d15);box-shadow:0 12px 64px #010309a0}
+.product-promo-copy{min-width:0;padding-block:.3rem;color:#c5cbdb}
+.product-promo-copy .product-promo-kicker{color:#65f4eb;font-family:ui-monospace,monospace;font-size:.73rem;font-weight:650;letter-spacing:.13em}
+.product-promo-copy h2{color:#f2f6ff;font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.04em;margin:.55em 0 .4em}
+.product-promo-copy p{margin:0 0 .8rem;line-height:1.55}
+.product-promo-copy .product-promo-caption{color:#a7afc1;font-size:.83rem}
+.product-promo-direct{display:inline-flex;gap:.45rem;align-items:center;min-height:44px;color:#8efdf1;font-weight:650;text-decoration:underline;text-underline-offset:.25em}
+.product-promo-direct:focus-visible,.product-promo-media video:focus-visible{outline:2px solid #8efdf1;outline-offset:3px}
+.product-promo-media{min-width:0;aspect-ratio:16/9}
+.product-promo-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid #52476d;border-radius:12px;background:#0b0d13}
+@media (max-width:780px){.product-promo-inner{grid-template-columns:minmax(0,1fr)}}

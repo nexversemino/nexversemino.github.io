@@ -183,6 +183,22 @@ def project_showcase(p):
             '<h3 class="project-showcase-gallery-title">Přímo z projektu</h3><div class="project-showcase-gallery">'+''.join(shots)+'</div>'+link+'</section>')
 
 
+
+def product_promo(p):
+    title=escape(p['title'])
+    path=escape(p['video'],quote=True)
+    poster=escape(p['poster'],quote=True)
+    return ('<section id="video-ukazka" class="product-promo relative z-10 mx-auto max-w-7xl px-6" aria-labelledby="product-promo-title">'
+            '<div class="product-promo-inner"><div class="product-promo-copy">'
+            '<p class="product-promo-kicker">// UKÁZKA Z APLIKACE · '+escape(p['duration'])+'</p>'
+            '<h2 id="product-promo-title">'+title+'</h2>'
+            '<p>'+escape(p['intro'])+'</p><p class="product-promo-caption">Titulky jsou součástí videa. Přehrávání spustíte sami.</p>'
+            '<a class="product-promo-direct" href="'+path+'">Otevřít video samostatně <span aria-hidden="true">→</span></a>'
+            '</div><div class="product-promo-media"><video controls playsinline preload="none" width="1280" height="720" poster="'+poster+'" aria-label="'+escape(p['title']+' – video',quote=True)+'">'
+            '<source src="'+path+'" type="video/mp4"/><p>Prohlížeč video nepřehraje. <a href="'+path+'">Otevřít MP4</a>.</p>'
+            '</video></div></div></section>')
+
+
 def render(slug,page):
     title=page['title']+' — MORFIAI' if slug else 'MORFIAI — české projekty pro 3D tvorbu, AI a hry'
     head=template('head')
@@ -204,6 +220,10 @@ def render(slug,page):
         seo+='<script type="application/ld+json">'+json.dumps(website,ensure_ascii=False,separators=(',',':'))+'</script>'
         seo+='<meta name="google-site-verification" content="pFOgoUUxXpVIQScUc7Yyd4X-kJipDjxIxF2wGQvLwmE"/>'
     head=head.replace('</head>',seo+'</head>')
+    promo=''
+    if page.get('promo'):
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/product-promo.css?v=1"/></head>')
+        promo=product_promo(page['promo'])
     hero=template('hero')
     hero=hero.replace('<section ',f'<section data-title-line1="{escape(page["lines"][0],quote=True)}" data-title-line2="{escape(page["lines"][1],quote=True)}" ',1)
     hero=hero.replace('system.init(nexverse)','system.init('+('morfiai' if not slug else slug)+')')
@@ -303,7 +323,7 @@ def render(slug,page):
             parts=[split_chapters[0],'<nav class="chronicle-toc" aria-label="Obsah kroniky">'+''.join(toc)+'</nav>',*blocks]
         article='<section id="pribeh" class="site-article relative z-10 mx-auto max-w-3xl px-6 py-28">'+intro+(rating_scene() if page.get('rating_scene') else '')+''.join(parts)+'</section>'
     contact=template('contact',heading=page.get('contact_heading','Máte nápad? <em class="text-neon-gradient">Ozvěte se.</em>'),text=escape(page.get('contact_text','Zajímá vás některý z projektů nebo spolupráce? Napište nám.')))
-    out=head+'<body><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+'<div class="h-px bg-neon-gradient"></div>'+features+dl+live+pres+showcase+split+article+contact+template('foot')
+    out=head+'<body><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+'<div class="h-px bg-neon-gradient"></div>'+promo+features+dl+live+pres+showcase+split+article+contact+template('foot')
     # Content must remain available if JS is disabled. Reveal animation is progressive.
     out=out.replace('</head>','<noscript><style>.opacity-0{opacity:1!important}.translate-y-8{transform:none!important}</style></noscript></head>')
     path=ROOT/slug/'index.html' if slug else ROOT/'index.html'

@@ -86,7 +86,7 @@
       ],
       [
         "Animace a retargeting",
-        "Vyberte pohyb z knihovny, přeneste ho na vlastní kostru a upravte ho v ProPoseru nebo na vícestopé časové ose."
+        "Připravené pohyby pro postavy, draky, pavouky a chobotnice. Zvlášť animace prostředí: smrk a keř se hýbou ve větru, vlajka vlaje. Knihovna se dál rozrůstá."
       ],
       [
         "Mimika a vybavení",
@@ -251,6 +251,7 @@
           "lead": "Rozpohybujte postavu za pár minut. Z knihovny, z jiného souboru nebo vlastní rukou.",
           "points": [
             "Vyhledávání a třídění pohybů v knihovně s více než 50 000 animačními klipy.",
+            "Klipy jsou připravené k použití s odpovídající kostrou nebo k přenosu na vlastní rig. V knihovně najdete pohyby pro postavy i tvory od draků a pavouků po chobotnice, a knihovna se průběžně rozrůstá. Animace prostředí rozhýbou i smrk a keř ve větru nebo vlající vlajku.",
             "Přenos pohybu z libovolného animačního souboru na vlastní kostru, s ručním přiřazením kostí.",
             "ProPoser 3D a 2D: rychlé pózy, otáčení kloubů a nahrávání pohybů.",
             "Vícestopá časová osa: synchronizace, řazení, rychlost, smyčka a uložení jako nová animace.",
@@ -417,54 +418,76 @@
         "/#funkce",
         "Vyzkoušet veřejnou galerii animací"
       ]
+    },
+    "promo": {
+      "title": "Postava, pohyb, svět. V jednom studiu.",
+      "intro": "Podívejte se, jak v Asset Enginu vzniká postava, dostane kostru a pohyb a zapadne do prostředí složeného z vlastních staveb.",
+      "duration": "21 s",
+      "video": "/assets/promo/asset-engine.mp4",
+      "poster": "/assets/promo/asset-engine-poster.webp"
     }
   },
   "command-center": {
     "title": "NexVerse AI Command Center",
-    "description": "Desktopová aplikace pro lokální AI modely, agenty, nástroje a projekty. Vlastní prostředí pro práci s AI.",
+    "description": "NexVerse AI Command Center je pracovní centrum pro místní AI modely, projekty, agenty a frontu úloh. Rozdělte zadání, sledujte průběh a schvalte výsledek.",
     "lines": [
       "AI po tvém.",
       "Na tvém PC."
     ],
     "eyebrow": "AI Command Center",
-    "heading": "Modely a projekty <em class=\"text-neon-gradient\">na jednom místě</em>",
+    "heading": "Zadejte práci. <em class=\"text-neon-gradient\">Mějte výsledek pod kontrolou.</em>",
     "cards": [
       [
-        "Lokální modely",
-        "Připojování vlastních kompatibilních lokálních modelů. Dostupnost závisí na jejich rozhraní a konfiguraci."
+        "Vyberte model",
+        "Připojte kompatibilní lokální model, například přes Ollamu. V přehledu modelů najdete místní soubory a dostupná rozhraní."
       ],
       [
-        "Agenti a nástroje",
-        "Správa nástrojů a agentů pro konkrétní práci. Oprávnění a dostupné akce je potřeba nastavit pro daný projekt."
+        "Dejte AI kontext",
+        "Každý projekt může mít vlastní chat, nastavení a historii. Soubory a obrázky přiložíte jen k práci, kde mají smysl."
       ],
       [
-        "Základ zdarma",
-        "Základní verze bude dostupná zdarma. Veřejné stažení a podmínky zveřejníme, až budou připravené."
+        "Rozdělte práci",
+        "Z většího zadání vznikne plán s kroky a rolemi. Ve frontě vidíte, co běží, co čeká a co vyžaduje vaši pozornost."
+      ],
+      [
+        "Zapojte druhý počítač",
+        "Podporované úlohy lze předat připojenému pracovnímu počítači. Commander ukáže, co je dostupné, a umožní zkontrolovat výsledek."
+      ],
+      [
+        "Nejdřív náhled změn",
+        "Projektový agent může připravit úpravy v oddělené pracovní kopii. Rozdíly a výsledky testů si prohlédnete před použitím změn."
+      ],
+      [
+        "Navazujte v Asset Enginu",
+        "Ve frontě Studio uvidíte zadané úlohy z Asset Enginu a u hotových položek můžete otevřít výsledek."
       ]
     ],
     "split": [
       "Samostatná desktopová aplikace",
-      "Vlastní prostředí. <em data-orb=\"drop\" data-orb-color=\"var(--neon-lime)\" class=\"text-neon-gradient\">Vlastní volba.</em>",
-      "Command Center je samostatný projekt MORFIAI. Kompatibilní model si volíte sami podle svého hardwaru a potřeb."
+      "AI pracuje. <em data-orb=\"drop\" data-orb-color=\"var(--neon-lime)\" class=\"text-neon-gradient\">Vy rozhodujete.</em>",
+      "Command Center organizuje modely, projekty a úlohy. Modely, agenty a oprávnění volíte podle projektu. Co se spustí na druhém počítači, záleží na dostupných nástrojích a konfiguraci. Veřejná základní verze je plánovaná zdarma."
     ],
     "workflow": [
-      "počítač → kompatibilní místní model",
-      "projekt → nástroje → agenti",
-      "nastavení → kontrola výsledku"
+      "projekt → kontext a přílohy",
+      "model → zadání a plán",
+      "agenti → fronta a průběh",
+      "místní nebo připojený pracovní počítač",
+      "testy a náhled změn → schválení",
+      "hotový výstup → otevřít a zkontrolovat"
     ],
     "stats": [
-      "AI",
-      "vlastní nástroje",
-      "PC",
-      "lokální projekty",
-      "Vy",
-      "vlastní nápady"
+      "Lokálně",
+      "kompatibilní AI modely",
+      "Fronta",
+      "výsledky a průběh",
+      "Pod kontrolou",
+      "schvalování změn"
     ],
-    "cta": "Poznat projekt",
+    "cta": "Prozkoumat Commander",
     "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám.",
     "showcase": {
       "label": "Lokální vývojová verze",
-      "intro": "Command Center spojuje modely, nástroje a práci na projektech. Z většího zadání umí připravit plán, rozdělit ho do kroků a ukázat, co už běží a co ještě čeká.",
+      "intro": "Podívejte se do pracovní verze Commanderu. Zachycuje projektový kontext, agenty a průběh práce přímo v desktopové aplikaci.",
       "now": [
         [
           "Vlastní modely a kontexty",
@@ -486,7 +509,7 @@
         ],
         [
           "Záložní model a víc počítačů",
-          "Lépe přepínat při nedostupnosti modelu a ověřit spolehlivější rozdělení úloh mezi počítače."
+          "Dál ladíme volbu záložního modelu a spolehlivost rozdělování podporovaných úloh na připojené počítače."
         ],
         [
           "První veřejná verze",
@@ -506,6 +529,134 @@
         "/engine/",
         "Podívat se na NexVerse Asset Engine"
       ]
+    },
+    "presentation": {
+      "eyebrow": "Jak Commander pracuje",
+      "heading": "Od jednoho zadání <em class=\"text-neon-gradient\">k hotovému výstupu</em>",
+      "intro": "NexVerse AI Command Center je samostatná desktopová aplikace pro Windows. Model, projekt, přidělené úlohy a výsledky drží na jednom místě. Když je práce větší, nerozpustí se v jednom dlouhém chatu: vidíte, kdo má jaký krok na starosti a co potřebuje vaši kontrolu.",
+      "pipeline": [
+        [
+          "01",
+          "Zvolte projekt",
+          "vlastní chat, kontext a přílohy"
+        ],
+        [
+          "02",
+          "Připojte model",
+          "lokální model nebo podporovaný poskytovatel"
+        ],
+        [
+          "03",
+          "Zadejte cíl",
+          "plán a role pro jednotlivé kroky"
+        ],
+        [
+          "04",
+          "Sledujte práci",
+          "fronta a dostupný pracovní počítač"
+        ],
+        [
+          "05",
+          "Zkontrolujte výstup",
+          "rozdíly v souborech a testy"
+        ],
+        [
+          "06",
+          "Převezměte výsledek",
+          "schválení změn nebo otevření hotového souboru"
+        ]
+      ],
+      "stats": [
+        [
+          "Windows",
+          "samostatná desktopová aplikace"
+        ],
+        [
+          "Více PC",
+          "pro podporované úlohy"
+        ],
+        [
+          "Vlastní model",
+          "podle hardwaru a projektu"
+        ]
+      ],
+      "modules": [
+        {
+          "title": "Modely podle vaší práce",
+          "lead": "Jednoduchou úlohu nepřidělujte automaticky tomu samému modelu jako velkou změnu projektu.",
+          "points": [
+            "Připojte místní model přes kompatibilní rozhraní, například Ollamu nebo lokální server s podporovaným API.",
+            "Knihovna modelů pomáhá dohledat používané místní modely a pracovat se soubory GGUF.",
+            "Podle nastavení můžete využít i podporované nástroje nebo cloudového poskytovatele.",
+            "To, co může běžet místně, závisí na velikosti modelu, paměti počítače a dostupném rozhraní."
+          ]
+        },
+        {
+          "title": "Projekty, chat a přílohy",
+          "lead": "Každý projekt má svůj kontext a může pokračovat bez hledání ve starých chatech.",
+          "points": [
+            "Chaty, nastavení a pracovní kontext oddělujete podle projektu.",
+            "K zadání přiložíte soubory nebo obrázky, které opravdu potřebuje. Přílohy jsou vidět u konkrétní práce.",
+            "Pro práci s místními znalostmi může Commander vyhledávat ve vybraných podkladech a ukázat citace."
+          ]
+        },
+        {
+          "title": "Agenti a fronta úloh",
+          "lead": "Ze zadání vytvořte postup, jehož jednotlivé kroky můžete sledovat.",
+          "points": [
+            "Větší úkol rozdělíte na plánování, provedení a kontrolu. U podporovaných integrací můžete pro různé role použít různé agenty.",
+            "Ve frontě vidíte rozpracované, čekající i hotové kroky a dostanete se k výsledku.",
+            "Nastavení nástrojů a kontrol je samostatné pro každý projekt. Úkoly, které čekají na jiné kroky, tak zůstávají dohledatelné."
+          ]
+        },
+        {
+          "title": "Rozdělení práce mezi počítače",
+          "lead": "Podporovanou práci můžete předat připojenému počítači místo hromadění všech úloh v jedné frontě.",
+          "points": [
+            "Pracovní počítač musí být připojený a mít dostupný nástroj, který danou úlohu zvládne.",
+            "U podporovaných úloh lze sledovat průběh a po dokončení převzít výsledek z fronty."
+          ],
+          "note": "Některé integrace a úlohy stále vyžadují konkrétní počítač. Nejde o univerzální automatické rozdělování libovolné práce."
+        },
+        {
+          "title": "Úpravy projektů s kontrolou",
+          "lead": "Než se změny dostanou do projektu, můžete si je prohlédnout.",
+          "points": [
+            "Projektový agent umí připravit úpravy několika souborů v pracovní kopii. Výchozí postup ponechá originál beze změny do schválení.",
+            "Náhled rozdílů ukazuje, které řádky se změnily. Podle nastavení lze ověřit výsledek testy a nepovedenou změnu vrátit."
+          ]
+        },
+        {
+          "title": "Propojení s NexVerse Asset Enginem",
+          "lead": "Výsledek tvůrčí úlohy nezůstane schovaný v chatu.",
+          "points": [
+            "Přehled Studio zobrazuje úlohy z Asset Enginu od čekání až po dokončení.",
+            "U hotového záznamu lze otevřít výstup. V Asset Enginu pak pokračujete třeba kontrolou animace nebo exportem."
+          ],
+          "note": "Dokončený stav potvrzuje zpracování úlohy, ne bezchybnou kvalitu modelu nebo kostry."
+        },
+        {
+          "title": "Datasety a místní trénování",
+          "lead": "Připravte podklady, oddělte tréninkovou a ověřovací sadu a sledujte výsledky jednotlivých pokusů.",
+          "points": [
+            "Training Center pomáhá spravovat verze datasetů a kandidátní běhy LoRA/QLoRA.",
+            "Podporované konfigurace průběžně ukládají stav, aby se dalo navázat po přerušení a novou verzi nejdřív porovnat s původní."
+          ],
+          "note": "Trénování potřebuje vlastní prostředí a dost paměti. Uložený kandidát není automaticky nasazený model."
+        }
+      ],
+      "private": [
+        "Místní model používáte na svém počítači; cloud je samostatně zvolená možnost.",
+        "K projektu přiložte jen potřebné podklady a před použitím si prohlédněte změny.",
+        "Limitům aktuální vývojové verze se věnuje část Co už funguje a co chystáme."
+      ]
+    },
+    "promo": {
+      "title": "Od zadání k výsledku pod kontrolou.",
+      "intro": "Vyberete model, zadáte práci a sledujete kroky ve frontě. V ukázce uvidíte, kde najdete výsledek a co ještě čeká na kontrolu.",
+      "duration": "22 s",
+      "video": "/assets/promo/commander.mp4",
+      "poster": "/assets/promo/commander-poster.jpg"
     }
   },
   "milo": {

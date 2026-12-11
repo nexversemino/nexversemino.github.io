@@ -9,7 +9,7 @@
 <meta property="og:description" content="Živý svět, ve kterém rozhoduje AI Laya. Sleduj ho v přímém přenosu.">
 <meta property="og:url" content="https://morfiai.eu/svet/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=laya-weather-1">
+<link rel="stylesheet" href="style.css?v=laya-smooth-1">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -19,7 +19,7 @@
 </head>
 <body>
 <canvas id="scene"></canvas>
-<div id="game-picture" hidden><img id="game-frame" alt="Živý pohled přímo ze hry Korálkový lov"></div>
+<div id="game-picture" hidden><canvas id="game-frame" width="640" height="360" role="img" aria-label="Živý pohled přímo ze hry Korálkový lov"></canvas></div>
 <div id="picture-controls" role="group" aria-label="Pohled do světa" hidden>
   <span id="picture-label">Původní obraz hry · živě</span>
   <button type="button" id="picture-mode" aria-pressed="false">Zobrazit 3D mapu</button>
@@ -78,7 +78,7 @@
   </div>
 </div>
 
-<script type="module" src="viewer.js?v=laya-weather-1"></script>
+<script type="module" src="viewer.js?v=laya-smooth-1"></script>
 <details id="laya-task-dock" class="task-dock">
   <summary>Dát Laye úkol</summary>
   <div class="task-sheet">

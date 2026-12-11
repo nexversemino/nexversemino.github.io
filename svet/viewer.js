@@ -1,4 +1,4 @@
-import {livePicture} from '../assets/laya-picture-feed.js?v=1';
+import {livePicture, paintPicture} from '../assets/laya-picture-feed.js?v=smooth-1';
 import {localWeatherSummary, weatherName} from './live-weather.js?v=1';
 // Laya World · živý svět – prohlížeč pro diváky.
 // Veřejně: stránka na morfiai.eu/svet stahuje stav světa z live.morfiai.eu (Hostinger), kam ho posílá herní PC.
@@ -313,17 +313,18 @@ const OFFLINE_AGE = 8;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function pollLoop() {
   const sid = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
-  let lastServerTime = 0, rosterAt = 0, pingAt = 0;
+  let lastServerTime = 0, rosterAt = 0, pingAt = 0, lastOnlineAt = -Infinity;
   setStatus('Připojuji…', false);
   for (;;) {
     let online = false, reachable = true;
     try {
-      const r = await fetch(`${API}/state/state.json?_=${Date.now()}`, { cache: 'no-store' });
+      const r = await fetch(`${API}/state/state.json?_=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(6000) });
       if (r.ok) {
         const s = await r.json();
         const serverNow = Date.parse(r.headers.get('Date') || '') / 1000;
-        const age = Number.isFinite(serverNow) && s.server_time ? serverNow - s.server_time : Infinity;
-        online = !!s.core && age < OFFLINE_AGE;
+        const age = s.server_time ? (Number.isFinite(serverNow) ? serverNow : Date.now()/1000) - s.server_time : Infinity;
+        online = !!s.core && age < OFFLINE_AGE && age > -10;
+        if (online) lastOnlineAt = performance.now() - Math.max(age, 0) * 1000;
         state.viewers = s.viewers || state.viewers;
         if (online && s.server_time !== lastServerTime) {
           lastServerTime = s.server_time;
@@ -346,7 +347,9 @@ async function pollLoop() {
       fetch(`${API}/api/ping.php?s=${sid}`, { cache: 'no-store' }).then((r) => r.ok && r.json())
         .then((p) => { if (p) state.viewers = p.viewers; }).catch(() => {});
     }
-    if (!online || !player.fresh()) player.clear();
+    online ||= performance.now() - lastOnlineAt < OFFLINE_AGE * 1000;
+    if (!online) player.clear();
+    else if (player.shown()) applyPictureView();
     if (online !== state.online || !reachable) { state.online = online; renderStatus(!reachable); }
     else if (online) renderStatus();
     await sleep(document.hidden ? 3000 : online ? 440 : 3000);
@@ -367,15 +370,14 @@ function applyPictureView() {
   document.body.classList.toggle('original-picture', available && preferOriginal);
   pictureToggle.textContent = preferOriginal ? 'Zobrazit 3D mapu' : 'Zobrazit původní hru';
   pictureToggle.setAttribute('aria-pressed', String(!preferOriginal));
-  $('picture-label').textContent = preferOriginal ? 'Původní obraz hry · živě' : '3D mapa světa · živě';
+  $('picture-label').textContent = preferOriginal ? (player.fresh() ? 'Původní obraz hry · živě' : 'Obnovuji živý obraz…') : '3D mapa světa · živě';
   fullscreen.hidden = !available || !preferOriginal || !document.fullscreenEnabled;
 }
 const player = livePicture({
-  paint: src => { pictureFrame.src = src; },
+  paint: image => paintPicture(pictureFrame, image),
   availability: show => {
     available = show;
     if (!show) {
-      pictureFrame.removeAttribute('src');
       if (document.fullscreenElement === pictureView) document.exitFullscreen().catch(() => {});
     }
     applyPictureView();

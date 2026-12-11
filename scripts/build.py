@@ -222,7 +222,7 @@ def render(slug,page):
     split=template('split',eyebrow=page['split'][0],heading=page['split'][1],text=escape(page['split'][2]),workflow=escape('\n'.join(page['workflow'])))
     live=''
     if page.get('live'):
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/laya-live.css?v=small-3"/><script type="module" src="assets/laya-live.js?v=small-2"></script></head>')
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/laya-live.css?v=smooth-1"/><script type="module" src="assets/laya-live.js?v=smooth-1"></script></head>')
         live=live_preview(page['live'])
         if slug == 'laya':
             head=re.sub(r'<link[^>]*href="assets/hero-(?:CWIhvXXv[.]png|video[.]css[^"]*)"[^>]*>', '', head)

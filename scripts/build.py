@@ -94,7 +94,7 @@ def presentation(p):
     for i,m in enumerate(p['modules']):
         color=COLORS[i%len(COLORS)]
         points=''.join('<li>'+escape(x)+'</li>' for x in m['points'])
-        note='<p class="engine-note"><span>poctivě</span>'+escape(m['note'])+'</p>' if m.get('note') else ''
+        note='<p class="engine-note"><span>Dolaďujeme</span>'+escape(m['note'])+'</p>' if m.get('note') else ''
         text=('<span class="font-mono text-sm text-neon-%s">[%02d]</span>'
               '<h3 class="engine-mod-title text-neon-%s"><span data-typed-title="%s">%s</span></h3>'
               '<p class="engine-mod-lead">%s</p><ul class="engine-points">%s</ul>%s'

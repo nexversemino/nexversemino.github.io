@@ -60,13 +60,13 @@
   },
   "engine": {
     "title": "NexVerse Asset Engine",
-    "description": "Desktopová aplikace, která provede herní asset od nápadu až do enginu: knihovna, generování 2D/3D, kostra, animace, mimika, stavba světa a export pro Godot, Unity a Unreal.",
+    "description": "NexVerse Asset Engine spojuje scénáře, hudbu, dialogy, tvorbu postav, 3D assety, stavby a návrh herního světa. Obsah přenesete do Godotu, Unity nebo Unrealu.",
     "lines": [
       "Tvoř světy.",
       "Dej jim život."
     ],
     "eyebrow": "NexVerse Asset Engine",
-    "heading": "Celá produkční linka v <em class=\"text-neon-gradient\">jednom nástroji</em>",
+    "heading": "Od scénáře po herní svět v <em class=\"text-neon-gradient\">jednom studiu</em>",
     "cards": [
       [
         "Soukromá knihovna",
@@ -86,37 +86,49 @@
       ],
       [
         "Animace a retargeting",
-        "Knihovna 512 pohybů, přenos animace na vlastní kostru, ProPoser pro pózy a vícestopá časová osa."
+        "Vyberte pohyb z knihovny, přeneste ho na vlastní kostru a upravte ho v ProPoseru nebo na vícestopé časové ose."
       ],
       [
         "Mimika a vybavení",
         "Výrazy, mrkání a úsměv přes morph targety, chybějící klíče lze dopočítat. Meč, štít nebo přilba na kost ruky či hlavy."
       ],
       [
+        "Character Creator",
+        "Sestavte postavu ručně z dostupných základů, vlasů, oblečení a doplňků. Díl po dílu ji upravte, aniž byste museli cokoli generovat."
+      ],
+      [
+        "Scénář a dialogy",
+        "Sepište příběh, scény, události a repliky. AI pomůže rozpracovat vaše nápady nebo navrhne scénu i s dialogem od nuly."
+      ],
+      [
+        "Hudba a zvuk",
+        "Vytvořte vlastní skladbu, nastavte její charakter nebo ji vygenerujte z námětu. Repliky můžete nadabovat a vyexportovat se zvukem pro hru."
+      ],
+      [
         "World Lab a stavby",
-        "Terén, voda, biomy, počasí a čtyři roční období. Domy z modulů po patrech s kontrolou, jestli stavba dává smysl."
+        "Vytvořte mapu, nastavte terén, biome, počasí a denní dobu. Z modulů stavte domy, vesnice, města i hrady a zařiďte jejich interiéry."
       ],
       [
         "Orchestrátor a NEX",
         "Napíšete, co potřebujete, a místní model (Ollama, Strata) nebo vybraný cloud připraví plán. Nic placeného nespustí bez potvrzení."
       ],
       [
-        "Export do hry",
-        "Godot (GLB beze změny), Unity a Unreal (FBX přes Blender s texturami), Blender .blend. ZIP s původem, licencí a návodem."
+        "Z dílny do herního světa",
+        "AI pomůže s přípravou a zapojením obsahu do herního projektu. Scény a stavby vyexportujete do Godotu, assety také do Unity a Unrealu."
       ]
     ],
     "split": [
       "Poctivě",
       "Nástroj, ne <em data-orb=\"drop\" data-orb-color=\"var(--neon-lime)\" class=\"text-neon-gradient\">kouzlo</em>",
-      "Asset Engine není herní engine. Pomáhá připravovat obsah pro hru: model, textury, kostru a animace. Jednotlivé nástroje se průběžně ověřují a dolaďují; stránka neslibuje bezchybný automatický výsledek. Kvalita auto-rigu není zaručená pro každou postavu a import do cílového enginu se vždy ověřuje zvlášť."
+      "NexVerse Asset Engine není herní engine. Je to kompletní dílna pro přípravu obsahu: od scénáře, postav a lokací po zvuk, animace a export. AI umí pomoct u vybraných kroků, ale hratelnost, pravidla a výsledek importu se ověřují v cílovém herním projektu."
     ],
     "workflow": [
-      "předloha → 2D / 3D model",
-      "model → textury → kontrola UV",
-      "kostra → váhy → kontrola",
-      "animace → retargeting → úpravy",
-      "výrazy → vybavení",
-      "export → ověření v cílovém enginu"
+      "námět → scénář → scény a události",
+      "postavy → vzhled → kostra a animace",
+      "moduly → stavby → interiéry",
+      "mapa → terén → biomy, počasí a denní doba",
+      "hudba → dialogy → dabing",
+      "export → zapojení do hry s pomocí AI → kontrola"
     ],
     "stats": [
       "2D/3D",
@@ -130,48 +142,48 @@
     "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám.",
     "presentation": {
       "eyebrow": "Prezentace",
-      "heading": "Od nápadu <em class=\"text-neon-gradient\">po export</em>",
-      "intro": "NexVerse Asset Engine je desktopová aplikace pro Windows. Spojuje nástroje, které by jinak byly rozházené po mnoha programech: knihovnu assetů, AI generátory, rigování, animace, mimiku, stavbu světa a export. Běží na vašem počítači a vaše data zůstávají u vás.",
+      "heading": "Od prvního nápadu <em class=\"text-neon-gradient\">po obsah ve hře</em>",
+      "intro": "NexVerse Asset Engine je desktopové studio pro Windows. Na jednom místě napíšete scénář, sestavíte postavy, postavíte lokace a připravíte zvuk. Dílčí úkoly můžete dělat ručně, svěřit je AI nebo na jejím návrhu dál stavět. Hotový obsah pak přenesete do herního enginu.",
       "pipeline": [
         [
           "01",
-          "Předloha",
-          "obrázek, náčrt nebo zadání"
+          "Scénář",
+          "příběh, události a dialogy"
         ],
         [
           "02",
-          "3D model",
-          "TRELLIS.2 · Pixal3D · Meshy"
+          "Postavy",
+          "ruční tvorba nebo AI, kostra a pohyb"
         ],
         [
           "03",
-          "Kostra",
-          "auto-rig nebo ruční klouby"
+          "Stavby",
+          "dům, vesnice, město, hrad a interiér"
         ],
         [
           "04",
-          "Pohyb",
-          "512 klipů a vlastní pózy"
+          "Herní svět",
+          "mapa, terén, biomy, počasí a čas"
         ],
         [
           "05",
-          "Výraz",
-          "mrkání, úsměv, vybavení"
+          "Zvuk",
+          "hudba, efekty a dabing"
         ],
         [
           "06",
-          "Export",
-          "Godot · Unity · Unreal · Blender"
+          "Zkouška ve hře",
+          "export, zapojení a kontrola"
         ]
       ],
       "stats": [
         [
-          "512",
-          "pohybů ve společné knihovně"
+          "50 000+",
+          "animačních klipů v knihovně"
         ],
         [
-          "80k",
-          "trojúhelníků v podrobném 3D režimu"
+          "Miliony",
+          "trojúhelníků u importovaných modelů"
         ],
         [
           "4K",
@@ -195,6 +207,7 @@
           "title": "Soukromá knihovna",
           "lead": "Všechno, co vytvoříte nebo stáhnete, má jedno místo. Na vašem disku, ne v cizím cloudu.",
           "points": [
+            "V současné knihovně je přes 50 000 animačních klipů. Jednotlivé modely mohou mít více klipů.",
             "Import tlačítkem nebo přetažením kamkoli do okna: obrázky, GLB, FBX, OBJ, BLEND a zvuky.",
             "ZIP balíčky se rozbalí s kontrolou cest. Poškozený archiv aplikace zkusí opravit a složit model, materiály i animace dohromady.",
             "Duplicity se poznají podle SHA-256, originály se nikdy nepřepisují.",
@@ -237,7 +250,7 @@
           "title": "Animace",
           "lead": "Rozpohybujte postavu za pár minut. Z knihovny, z jiného souboru nebo vlastní rukou.",
           "points": [
-            "Společná knihovna 512 pohybů s kategoriemi a hledáním.",
+            "Vyhledávání a třídění pohybů v knihovně s více než 50 000 animačními klipy.",
             "Přenos pohybu z libovolného animačního souboru na vlastní kostru, s ručním přiřazením kostí.",
             "ProPoser 3D a 2D: rychlé pózy, otáčení kloubů a nahrávání pohybů.",
             "Vícestopá časová osa: synchronizace, řazení, rychlost, smyčka a uložení jako nová animace.",
@@ -257,12 +270,12 @@
         },
         {
           "title": "World Lab",
-          "lead": "Svět pro hru nebo animaci, bez ručního ladění fyziky a počasí.",
+          "lead": "Postavte vlastní mapu a rozhodněte, jak vypadá svět za dne, v noci a v různých ročních obdobích.",
           "points": [
-            "Terén ze šumu s hřebeny, vodou a hranicí lesa. Biomy: pláň, poušť, sníh, les, bažina, hory a pobřeží.",
-            "Osm předvoleb počasí a čtyři roční období, která se plynule prolínají. Počasí se odvozuje z data a semínka scény.",
+            "Nastavte tvar mapy a terénu, převýšení, vodu a vegetaci. Biomy zahrnují pláň, poušť, sníh, les, bažinu, hory a pobřeží.",
+            "Zvolte denní dobu, roční období a předvolbu počasí, nebo použijte automatické počasí podle data a nastavení scény.",
             "Fyzika připravená v metrech: gravitace, výška postavy, sklon, tření a kolizní vrstvy.",
-            "Ruční stavba ve 3D: vkládání klikem, posun, otočení a měřítko (W/E/R), rozsévání stromů, skal i celých měst.",
+            "Usaďte do mapy stavby, stromy, skály a další objekty. Jednotlivé prvky lze posouvat, otáčet, měnit jejich velikost nebo je rozmisťovat hromadně.",
             "Export scény pro Godot včetně prostředí, fyziky a objektů."
           ],
           "image": [
@@ -275,13 +288,13 @@
         },
         {
           "title": "Stavby z modulů",
-          "lead": "Dům se skládá z dílů po patrech jako stavebnice a aplikace hlídá, aby dával smysl.",
+          "lead": "Začněte jediným domem. Ze stejných typů dílů můžete postupně postavit vesnici, město nebo hrad.",
           "points": [
-            "Mřížka po patrech, moduly z vlastní knihovny a vkládání kliknutím.",
-            "Kontrola stavby: dveře mimo zeď, patro bez podlahy, neuzavřený dům.",
-            "Export pro Godot, volitelně rovnou do složky hry.",
-            "Dělení slepeného modelu na moduly: velký dům se rozřízne po podlažích na díly, které jde znovu skládat.",
-            "Díly a 3D tisk: oddělení částí, záplata řezu, export STL/3MF."
+            "V editoru skládáte zdi, okna, dveře, podlahy a další díly po patrech. Použít můžete šablonu, vlastní moduly nebo začít na prázdném pozemku.",
+            "Editor zkouší najít běžné problémy, třeba dveře bez zdi, neuzavřený dům nebo patro bez podlahy.",
+            "V režimu Interiéry otevřete hotovou stavbu, vyberete místnost či patro a rozmístíte nábytek i vybavení. Uloží se přímo do stavby.",
+            "Větší model lze rozdělit na podlaží nebo moduly, které znovu využijete. Samostatné díly lze také exportovat pro 3D tisk.",
+            "Stavbu lze vyexportovat pro Godot, volitelně přímo do složky hry."
           ],
           "image": [
             "assets/engine/stavby.webp",
@@ -292,13 +305,13 @@
           ]
         },
         {
-          "title": "Zvuk a dialogy",
-          "lead": "Postava, která mluví, a svět, který zní.",
+          "title": "Scénář, dialogy a hudba",
+          "lead": "Napřed si ujasněte, co se ve hře stane. Pak napište, co postavy řeknou a co má hráč slyšet.",
           "points": [
-            "Hudba: návrh skladby přes místní model a zvuk z ACE-Step na vlastním počítači (WAV 44,1 kHz).",
-            "Scénáře a dialogy: postavy, scény a repliky, návrh scény přes místní AI.",
-            "Dabing do WAV (Piper, Pocket, volitelně ElevenLabs) a hlasové efekty přes FFmpeg.",
-            "Export dialogů do JSON pro hru."
+            "Scénář můžete začít vlastní osnovou: postavy, scény, poznámky k ději a jednotlivé repliky. AI pomůže nápad rozepsat nebo připraví novou scénu i s dialogem od nuly.",
+            "Repliky, emoce a pořadí měníte ručně i po vytvoření AI návrhu. Vlastní text můžete rozpracovat pomocí AI a hotový scénář zůstává upravitelný.",
+            "V hudebním studiu si vytvoříte vlastní zvuk nebo skladbu. Váš hudební nápad může AI rozpracovat; skladbu lze také vygenerovat od začátku zadáním pro lokální ACE-Step.",
+            "Dabing replik nebo scén lze uložit jako WAV a doplnit zvukovými efekty. Dialogy se dají vyexportovat také do JSON pro hru."
           ]
         },
         {
@@ -309,19 +322,30 @@
             "Osm poskytovatelů: Google Gemini, OpenAI, Anthropic, OpenRouter, DeepSeek, Mistral, Groq a xAI. Klíče chrání Windows DPAPI a do rozhraní se nikdy nevrací.",
             "Plán a průběh přežijí zavření okna. Orchestrátor nikdy nespouští shell příkazy ani instalace.",
             "Asistent NEX v samostatném okně umí sám spustit nástroje, třeba rozpohybovat draka nebo rozdělit dům na moduly.",
-            "AI myšlení do hry: místní model vybere reakci postavy a přehraje k ní pohyb i mimiku."
+            "AI myšlení do hry: místní model vybere reakci postavy a přehraje k ní pohyb i mimiku.",
+            "AI můžete požádat o plán, jak postavy, stavby, zvuk a dialogy zapojit do vybrané herní scény. Dostupné kroky se liší podle propojených nástrojů a cílového projektu."
           ]
         },
         {
           "title": "Export do enginu",
-          "lead": "Hotový asset odchází v balíčku, který cílový engine přijme.",
+          "lead": "Přeneste hotový obsah do hry a na konkrétní scéně ověřte, že do sebe jednotlivé díly zapadly.",
           "points": [
-            "Godot: původní GLB beze změny, scény z World Labu a stavby z Building Labu.",
+            "Godot: původní GLB, celé scény z World Labu a stavby z Building Labu včetně vybavení.",
             "Unity a Unreal: převod do FBX přes místní Blender s vloženými texturami a kontrolním importem.",
             "Blender: nativní .blend, ověřený zpětným načtením.",
-            "ZIP balíček obsahuje model, původ, licenci a návod."
+            "ZIP balíček obsahuje model, původ, licenci a návod.",
+            "AI pomáhá připravit a zapojit jednotlivé součásti: umístění postav a objektů, napojení animací, dialogů a zvuku. Výsledek zkontrolujte ve spuštěném projektu."
           ],
-          "note": "Import v cílovém enginu je potřeba ověřit v konkrétním projektu."
+          "note": "Export scén a staveb míří primárně do Godotu. Podpora Unity a Unrealu se týká exportu assetů; herní logika a fungování scény se ověřují v cílovém enginu."
+        },
+        {
+          "title": "Character Creator",
+          "lead": "Vlastní postavu sestavíte i úplně bez generování.",
+          "points": [
+            "Vyberte základ postavy a dostupné díly z knihovny místo vytváření modelu pomocí AI.",
+            "Přidejte účes, oblečení a doplňky. Vzhled i sestavu dál ručně dolaďte a vyměňujte jednotlivé části.",
+            "Sestavenou postavu uložte a pokračujte s ní na rigování, animace nebo export."
+          ]
         }
       ],
       "private": [
@@ -333,7 +357,7 @@
     },
     "showcase": {
       "label": "Lokální vývojová verze",
-      "intro": "Otevřete model z knihovny, připravte ho pro pohyb a vyexportujte ho do hry. Ukázky jsou přímo z pracovní verze NexVerse.",
+      "intro": "Scénář, postavy, stavby, herní svět i zvuk mají ve studiu vlastní pracovní plochy. Na jednom projektu je můžete propojit a pokračovat exportem do hry.",
       "now": [
         [
           "Knihovna a Character Creator",
@@ -346,6 +370,10 @@
         [
           "2D, 3D a scény",
           "Studio má pracovní nástroje pro 2D assety, generování 3D, kontrolu textur a sestavování prostředí včetně World Labu. Dostupnost generátorů závisí na nastavení."
+        ],
+        [
+          "Psaní, zvuk a interiéry",
+          "Scény a repliky napište sami nebo s pomocí AI. V hudebním studiu připravte zvuk a ve stavbách zařiďte místnosti."
         ]
       ],
       "next": [

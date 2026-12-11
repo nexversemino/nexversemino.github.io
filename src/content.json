@@ -418,13 +418,6 @@
         "/#funkce",
         "Vyzkoušet veřejnou galerii animací"
       ]
-    },
-    "promo": {
-      "title": "Postava, pohyb, svět. V jednom studiu.",
-      "intro": "Podívejte se, jak v Asset Enginu vzniká postava, dostane kostru a pohyb a zapadne do prostředí složeného z vlastních staveb.",
-      "duration": "21 s",
-      "video": "/assets/promo/asset-engine.mp4",
-      "poster": "/assets/promo/asset-engine-poster.webp"
     }
   },
   "command-center": {

@@ -108,3 +108,18 @@ body.original-picture .panel, body.original-picture .panel-toggle, body.original
 .embed .task-dock{display:none}
 @media(min-width:721px){body:not(.original-picture) .panel{bottom:62px}body:not(.original-picture) .task-dock[open]{bottom:64px}}
 @media(max-width:720px){body.original-picture #picture-controls{bottom:66px}.panel{bottom:65px}}
+
+
+.local-weather {
+  position: fixed; z-index: 2; top: 50px; left: 12px; max-width: calc(100vw - 24px);
+  padding: 5px 9px; background: #10191eee; border: 1px solid var(--line); border-radius: 8px;
+  color: var(--text); font-size: 13px;
+}
+.local-weather[hidden], .embed .local-weather { display: none; }
+#local-weather-source { color: var(--muted); font-size: 11px; }
+#local-weather-source a { color: var(--muted); text-underline-offset: 2px; }
+#local-weather-source a:hover, #local-weather-source a:focus-visible { color: var(--accent); }
+@media (max-width: 720px) {
+  .local-weather { top: 62px; }
+  body:not(.embed):not(.original-picture):has(.local-weather:not([hidden])) #picture-controls { top: 124px; }
+}

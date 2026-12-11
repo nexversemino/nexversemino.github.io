@@ -9,7 +9,7 @@
 <meta property="og:description" content="Živý svět, ve kterém rozhoduje AI Laya. Sleduj ho v přímém přenosu.">
 <meta property="og:url" content="https://morfiai.eu/svet/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=laya-tasks-1">
+<link rel="stylesheet" href="style.css?v=laya-weather-1">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -32,6 +32,14 @@
   <div id="viewers" class="viewers"></div>
 </header>
 
+<section id="local-weather" class="local-weather" aria-label="Skutečné počasí" hidden>
+  <div id="local-weather-line"></div>
+  <div id="local-weather-source" hidden>
+    <a href="https://data.gov.cz/dataset?iri=https%3A%2F%2Fdata.gov.cz%2Fzdroj%2Fdatov%C3%A9-sady%2F00020699%2F2f5c5838ee15a8a7264a04d2b1687ef0">ČHMÚ · Varnsdorf</a>
+    · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+    · <span id="local-weather-stamp"></span> · herní úprava
+  </div>
+</section>
 <aside class="panel" id="panel">
   <section>
     <h2>Sleduješ</h2>
@@ -70,7 +78,7 @@
   </div>
 </div>
 
-<script type="module" src="viewer.js?v=spectator-1"></script>
+<script type="module" src="viewer.js?v=laya-weather-1"></script>
 <details id="laya-task-dock" class="task-dock">
   <summary>Dát Laye úkol</summary>
   <div class="task-sheet">

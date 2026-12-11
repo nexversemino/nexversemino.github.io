@@ -1,4 +1,5 @@
 import {livePicture} from '../assets/laya-picture-feed.js?v=1';
+import {localWeatherSummary, weatherName} from './live-weather.js?v=1';
 // Laya World · živý svět – prohlížeč pro diváky.
 // Veřejně: stránka na morfiai.eu/svet stahuje stav světa z live.morfiai.eu (Hostinger), kam ho posílá herní PC.
 // Místně: připojí se přes WebSocket přímo k python/live_relay.py. Stránka jen zobrazuje, nic neovládá.
@@ -387,6 +388,7 @@ function setStatus(text, online) { $('status').className = 'status ' + (online ?
 function renderStatus(disconnected = false) {
   setStatus(state.online ? 'Laya je vzhůru · živě' : disconnected ? 'Nedostupné' : 'Laya spí', state.online);
   $('sleeping').hidden = state.online;
+  renderLocalWeather();
   $('viewers').textContent = state.online ? `${state.viewers} ${state.viewers === 1 ? 'divák' : state.viewers < 5 ? 'diváci' : 'diváků'}` : '';
 }
 // Názvy taktik stejně jako v python/directives.py (LABELS) + pár dalších, které hra posílá.
@@ -406,6 +408,16 @@ const providerNames = {
   laya: 'Rozhoduje Laya (místní model)', loading: 'Laya se probouzí…', rules: 'Záložní pravidla',
   heuristic_fallback: 'Záložní pravidla – Laya právě nestíhá', 'čekám': 'Laya se probouzí…',
 };
+function renderLocalWeather() {
+  const box = $('local-weather');
+  const weather = state.online ? localWeatherSummary(state.core?.world?.weather) : null;
+  box.hidden = !weather;
+  if (!weather) return;
+  const line = $('local-weather-line'), source = $('local-weather-source'), stamp = $('local-weather-stamp');
+  if (line.textContent !== weather.line) line.textContent = weather.line;
+  if (stamp.textContent !== weather.stamp) stamp.textContent = weather.stamp;
+  source.hidden = !weather.source;
+}
 function renderInfo() {
   const c = state.core; if (!c) return;
   const laya = c.laya || {};
@@ -414,11 +426,11 @@ function renderInfo() {
   for (const [role, text] of Object.entries(laya.observations || {})) rows.push([`Vnímá (${roleNames[role] || role})`, fmt(text)]);
   $('laya').replaceChildren(...rows.flatMap(([k, v]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; return [dt, dd]; }));
   $('provider').textContent = providerNames[laya.provider] || (laya.provider ? `Zdroj: ${laya.provider}` : '');
-  const weatherNames = { auto: 'proměnlivé počasí', clear: 'jasno', rain: 'déšť', fog: 'mlha', storm: 'bouřka' };
+
   const w = c.world || {};
   const hh = Math.floor(w.hour ?? 0), mm = Math.floor(((w.hour ?? 0) % 1) * 60);
-  const weather = w.weather?.mode || w.weather?.kind || w.weather?.name || '';
-  $('world').textContent = `Čas ve světě ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}${weather ? ' · ' + (weatherNames[weather] || weather) : ''}${w.paused ? ' · pozastaveno' : ''}`;
+  const weather = localWeatherSummary(w.weather) ? "" : weatherName(w.weather);
+  $('world').textContent = `Čas ve světě ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}${weather ? ' · ' + weather : ''}${w.paused ? ' · pozastaveno' : ''}`;
   $('follow-buttons').querySelector('[data-follow=snake]').hidden = !(c.snake && c.snake.length);
   $('follow-buttons').querySelector('[data-follow=villain]').hidden = !c.villain;
   renderFollow();

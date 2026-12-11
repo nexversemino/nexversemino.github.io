@@ -431,13 +431,6 @@
         "/#funkce",
         "Vyzkoušet veřejnou galerii animací"
       ]
-    },
-    "promo": {
-      "title": "Od pohybu postavy k vlastnímu světu.",
-      "intro": "Vaelith ukáže kostru, let nad runou i dopad s prachem. Pak se v desktopovém Asset Enginu podíváte na skutečné modulární stavby.",
-      "duration": "30 s",
-      "video": "/assets/promo/asset-engine-vaelith.mp4",
-      "poster": "/assets/promo/asset-engine-vaelith-poster.webp"
     }
   },
   "command-center": {
@@ -663,13 +656,6 @@
         "K projektu přiložte jen potřebné podklady a před použitím si prohlédněte změny.",
         "Limitům aktuální vývojové verze se věnuje část Co už funguje a co chystáme."
       ]
-    },
-    "promo": {
-      "title": "Od zadání k výsledku pod kontrolou.",
-      "intro": "Vyberete model, zadáte práci a sledujete kroky ve frontě. V ukázce uvidíte, kde najdete výsledek a co ještě čeká na kontrolu.",
-      "duration": "22 s",
-      "video": "/assets/promo/commander.mp4",
-      "poster": "/assets/promo/commander-poster.jpg"
     }
   },
   "milo": {

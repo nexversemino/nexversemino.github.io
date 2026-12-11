@@ -418,6 +418,13 @@
         "/#funkce",
         "Vyzkoušet veřejnou galerii animací"
       ]
+    },
+    "promo": {
+      "title": "Od pohybu postavy k vlastnímu světu.",
+      "intro": "Vaelith ukáže kostru, let nad runou i dopad s prachem. Pak se v desktopovém Asset Enginu podíváte na skutečné modulární stavby.",
+      "duration": "30 s",
+      "video": "/assets/promo/asset-engine-vaelith.mp4",
+      "poster": "/assets/promo/asset-engine-vaelith-poster.webp"
     }
   },
   "command-center": {

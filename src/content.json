@@ -70,11 +70,11 @@
     "cards": [
       [
         "Soukromá knihovna",
-        "Import obrázků, GLB, FBX, OBJ, BLEND, zvuků i celých ZIP balíčků. Duplicity podle SHA-256, štítky, licence a náhledy."
+        "Přes 50 000 animačních klipů v knihovně. Import obrázků, GLB, FBX, OBJ, BLEND, zvuků i ZIP balíčků. Vyhledávání duplicit, štítky, licence a náhledy."
       ],
       [
         "Generování 2D/3D",
-        "Obrázky přes SDXL a Qwen Image Edit, 3D z předlohy přes TripoSR, TRELLIS.2, Pixal3D nebo Meshy. Detailní režim až ~80 tis. trojúhelníků."
+        "Obrázky přes SDXL a Qwen Image Edit, 3D z předlohy přes TripoSR, TRELLIS.2, Pixal3D nebo Meshy. Engine zvládá také importované modely s několika miliony trojúhelníků."
       ],
       [
         "Textury a kontrola",
@@ -204,7 +204,7 @@
           "image": [
             "assets/engine/knihovna.webp",
             "Soukromá knihovna NexVerse s přehledem assetů a kategoriemi",
-            "Knihovna: tisíce assetů, kategorie a rychlé hledání",
+            "Knihovna: přes 50 000 animačních klipů, kategorie a rychlé hledání",
             1400,
             900
           ]
@@ -215,7 +215,7 @@
           "points": [
             "Obrázky přes SDXL v místní frontě ComfyUI. Zadání může být česky, přeloží se lokálně.",
             "Úprava vlastní předlohy přes Qwen Image Edit se srovnáním původního obrázku a varianty.",
-            "3D z předlohy: TripoSR pro rychlý náhled, TRELLIS.2 a Pixal3D pro podrobný režim (až ~80 tisíc trojúhelníků a PBR textury 2K).",
+            "3D z předlohy: TripoSR pro rychlý náhled, TRELLIS.2 a Pixal3D pro podrobný režim. Počet trojúhelníků ve výstupu záleží na generátoru a nastavení. Do knihovny lze importovat i podrobné sítě s několika miliony trojúhelníků.",
             "Meshy v cloudu s PBR texturami 2K/4K: text, obrázek nebo postava z knihovny, auto-rig a animace z katalogu Meshy.",
             "Galerie 3D drží všechny vytvořené modely na jednom místě a z každého jde pokračovat na kostru, animaci a export."
           ],

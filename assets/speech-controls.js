@@ -18,8 +18,8 @@ export function textSpeechFrame(text,elapsed){
  return {group:'REST',weights:{},jaw:0};
 }
 
-const GREETING='Ahoj, jsem Vaelith. Vítej ve světě MORFIAI.';
-const GREETING_AUDIO='/assets/valkyra/pozdrav-vaelith-cs.mp3?v=1';
+const GREETING='Ahoj. Jmenuju se Vaelith.';
+const GREETING_AUDIO='/assets/valkyra/pozdrav-vaelith-autorka-cs.mp3?v=1';
 
 export function pickFemaleCzechVoice(voices){
  const czech=voices.filter(v=>/^cs(?:[-_]|$)/i.test(v.lang||'')&&v.localService===true);
@@ -41,8 +41,8 @@ export function attachSpeech(wrap,talkInput){
  const chooseVoice=()=>supported?pickFemaleCzechVoice(synth.getVoices()):null;
  const syncVoiceHint=()=>{
   if(active||disposed)return;
-  status.textContent=chooseVoice()?'Dočasný ženský hlas · čeština':
-   'Dočasný český pozdrav. Pro vlastní text je potřeba ženský český hlas v zařízení.';
+  status.textContent=text.value.trim()===GREETING?'Pozdrav hlasem autorky':chooseVoice()?'Vlastní text čte ženský český hlas prohlížeče':
+   'Pro vlastní text je potřeba ženský český hlas v zařízení. Nahraný pozdrav funguje dál.';
  };
  text.addEventListener('input',syncVoiceHint);
  synth?.addEventListener?.('voiceschanged',syncVoiceHint);
@@ -84,18 +84,18 @@ export function attachSpeech(wrap,talkInput){
    utterance=null;word=GREETING;audio=new Audio(GREETING_AUDIO);
    audio.onended=()=>{if(valid())finish()};
    audio.onerror=()=>{if(valid())finish('Pozdrav se nepodařilo načíst. Zkus to znovu.')};
-   status.textContent='Dočasný ženský český hlas · nahraný pozdrav';
+   status.textContent='Vaelith · nahraný pozdrav hlasem autorky';
    audio.play().catch(()=>{if(valid())finish('Prohlížeč nepovolil přehrát pozdrav. Zkus kliknout znovu.')});
   }
-  if(!voice){playGreeting();return}
+  if(greeting){playGreeting();return}
   utterance=new window.SpeechSynthesisUtterance(value);
   utterance.lang='cs-CZ';utterance.rate=.92;utterance.voice=voice;
   status.textContent='Dočasný ženský český hlas · přibližná artikulace';
   utterance.onstart=()=>{if(valid())started=performance.now()/1000};
   utterance.onboundary=e=>{if(!valid()||e.name!=='word')return;word=value.slice(e.charIndex).split(/\s/)[0];started=performance.now()/1000};
   utterance.onend=()=>{if(valid())finish()};
-  utterance.onerror=()=>{if(valid()){if(greeting)playGreeting();else finish('Hlas se nepodařilo přehrát. Zkus ženský český hlas v nastavení zařízení.')}};
-  try{synth.speak(utterance)}catch{if(greeting)playGreeting();else finish('Hlas se nepodařilo přehrát.')}
+  utterance.onerror=()=>{if(valid())finish('Hlas se nepodařilo přehrát. Zkus ženský český hlas v nastavení zařízení.')};
+  try{synth.speak(utterance)}catch{finish('Hlas se nepodařilo přehrát.')}
  });
  return {sample:()=>active?textSpeechFrame(word,audio?audio.currentTime:performance.now()/1000-started):null,dispose(){
   disposed=true;stop();text.removeEventListener('input',syncVoiceHint);synth?.removeEventListener?.('voiceschanged',syncVoiceHint);panel.remove();

@@ -114,7 +114,7 @@
       ],
       [
         "Z dílny do herního světa",
-        "AI pomůže s přípravou a zapojením obsahu do herního projektu. Scény a stavby vyexportujete do Godotu, assety také do Unity a Unrealu."
+        "AI pomůže s přípravou a zapojením obsahu do herního projektu. Celé scény dnes vyexportujete do Godotu, jednotlivé assety také do Unity a Unreal Enginu. Už brzy přibude podpora celých scén i pro Unity a Unreal Engine."
       ]
     ],
     "split": [
@@ -337,7 +337,7 @@
             "ZIP balíček obsahuje model, původ, licenci a návod.",
             "AI pomáhá připravit a zapojit jednotlivé součásti: umístění postav a objektů, napojení animací, dialogů a zvuku. Výsledek zkontrolujte ve spuštěném projektu."
           ],
-          "note": "Export scén a staveb míří primárně do Godotu. Podpora Unity a Unrealu se týká exportu assetů; herní logika a fungování scény se ověřují v cílovém enginu."
+          "note": "Celé scény a stavby dnes exportujeme do Godotu. Pro Unity a Unreal Engine už můžete exportovat jednotlivé assety. Na exportu celých scén pro oba enginy pracujeme a podporu chystáme už brzy. Herní logiku a fungování scény ověřte v cílovém enginu."
         },
         {
           "title": "Character Creator",

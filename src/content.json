@@ -1390,6 +1390,31 @@
     "heading": "Modely, které <em class=\"text-neon-gradient\">si vytiskneš doma</em>",
     "cards": [
       [
+        "Vaječníky na 32 vajec",
+        "Tři výšky korpusu a nová samostatně navržená zásuvka MORFIAI. Vyber jeden korpus a vytiskni dvě zásuvky, každou pro 16 vajec.",
+        "/3d-tisky/#vajecniky"
+      ],
+      [
+        "Svačinobox na dva rohlíky",
+        "Tenký box tvarovaný podle dvou rohlíků, s odděleným prostorem pro každý a samostatným víkem.",
+        "/3d-tisky/#box-rohliky"
+      ],
+      [
+        "Svačinobox na dvě kaiserky",
+        "Kompaktní box na dvě kaiserky vedle sebe. Kulaté komory drží pečivo odděleně.",
+        "/3d-tisky/#box-kaiserky"
+      ],
+      [
+        "Modulární svačinobox se sponami",
+        "Univerzální obdélníkový box. Přidej tolik pater, kolik právě potřebuješ, a každý spoj zajisti dvěma bočními sponami.",
+        "/3d-tisky/#box-modularni"
+      ],
+      [
+        "Paletkové prsteny: čtyři varianty",
+        "Miniaturní paletka na prst pro drobné malování: rovná, s okrajem, knížka nebo výsuvná.",
+        "/3d-tisky/#paletkove-prsteny"
+      ],
+      [
         "Dráček nádherný",
         "Barevný projekt 3MF z Bambu Studia: dráček s rozepjatými křídly, připravený rovnou k tisku.",
         "/3d-tisky/#dracek"
@@ -1408,8 +1433,146 @@
     "downloads": {
       "eyebrow": "Ke stažení",
       "heading": "Vyber si <em class=\"text-neon-gradient\">model</em>",
-      "intro": "Každý balíček obsahuje soubory pro slicer a vlastní návod s rozměry a doporučeným nastavením. Stáhneš ho jedním kliknutím, bez registrace.",
+      "intro": "Modely stáhneš zdarma bez registrace. U každé položky najdeš formát, rozměry a poznámku k ověření. Balíčky s 3MF si před tiskem znovu připrav pro svou tiskárnu.",
       "items": [
+        {
+          "id": "vajecniky",
+          "title": "Vaječníky na 32 vajec",
+          "image": "3d-tisky/img/vajecniky.jpg",
+          "alt": "Náhled vlastního korpusu a nově navržené zásuvky se šestnácti lůžky",
+          "text": "Tři výšky korpusu a nová samostatně navržená zásuvka MORFIAI. Vyber jeden korpus a vytiskni dvě zásuvky, každou pro 16 vajec.",
+          "specs": [
+            "Tři výšky: 108,4 / 140,4 / 156,4 mm",
+            "STL i 3MF bez profilu tiskárny",
+            "Český návod s rozměry a doporučením, kterou výšku vybrat"
+          ],
+          "note": "Digitálně bez kolizí, fyzicky zatím nevytištěno. Vysunutou plnou zásuvku podepři; nemá pojistku proti úplnému vytažení.",
+          "file": "/3d-tisky/modely/morfiai-vajecniky.zip",
+          "button": "Stáhnout ZIP",
+          "size": "279 kB"
+        },
+        {
+          "id": "box-rohliky",
+          "title": "Svačinobox na dva rohlíky",
+          "image": "3d-tisky/img/box-rohliky.jpg",
+          "alt": "Náhled 3D modelu spodní části se dvěma prostory pro rohlíky",
+          "text": "Tenký box tvarovaný podle dvou rohlíků, s odděleným prostorem pro každý a samostatným víkem.",
+          "specs": [
+            "Výška s víkem přibližně 53,4 mm",
+            "3MF pro Anycubic Kobra X, PETG + dvě STL"
+          ],
+          "note": "Pro přepravu se sponami zvol modulární verzi. Pečivo vlož zabalené; přímý styk s jídlem jsme netestovali.",
+          "file": "/3d-tisky/modely/morfiai-box-rohliky.zip",
+          "button": "Stáhnout ZIP",
+          "size": "131 kB"
+        },
+        {
+          "id": "box-kaiserky",
+          "title": "Svačinobox na dvě kaiserky",
+          "image": "3d-tisky/img/box-kaiserky.jpg",
+          "alt": "Náhled spodního dílu 3D boxu se dvěma kulatými komorami",
+          "text": "Kompaktní box na dvě kaiserky vedle sebe. Kulaté komory drží pečivo odděleně.",
+          "specs": [
+            "Výška s víkem přibližně 57,4 mm",
+            "3MF pro Anycubic Kobra X, PETG + dvě STL"
+          ],
+          "note": "Pro vyšší svačinu nebo pojistné spony zvol modulární verzi. Pečivo vlož zabalené.",
+          "file": "/3d-tisky/modely/morfiai-box-kaiserky.zip",
+          "button": "Stáhnout ZIP",
+          "size": "162 kB"
+        },
+        {
+          "id": "box-modularni",
+          "title": "Modulární svačinobox se sponami",
+          "image": "3d-tisky/img/box-modularni.jpg",
+          "alt": "Návrhový náhled modulárního boxu, víka, pater a bočních spon",
+          "text": "Univerzální obdélníkový box. Přidej tolik pater, kolik právě potřebuješ, a každý spoj zajisti dvěma bočními sponami.",
+          "specs": [
+            "Vnitřní půdorys 178 × 104 mm",
+            "Přídavné patro 52 mm; návrh až na pět pater",
+            "Tři 3MF pro Kobra X + STL, včetně zkoušky zámku"
+          ],
+          "note": "Nejdřív vytiskni zkušební spoj a vyber vůli. Vysoký stoh jsme fyzicky netestovali. Pečivo vlož zabalené.",
+          "file": "/3d-tisky/modely/morfiai-box-modularni.zip",
+          "button": "Stáhnout ZIP",
+          "size": "181 kB"
+        },
+        {
+          "id": "paletkove-prsteny",
+          "title": "Paletkové prsteny: čtyři varianty",
+          "image": "3d-tisky/img/paletkove-prsteny.jpg",
+          "alt": "Náhledy 3D dílů paletek s okrajem, knížkou a šesti přihrádkami",
+          "text": "Miniaturní paletka na prst pro drobné malování: rovná, s okrajem, knížka nebo výsuvná.",
+          "specs": [
+            "Otevřený prsten s průměrem 18 nebo 20 mm",
+            "Knížka: 12 přihrádek; výsuvná: 6 přihrádek",
+            "9 STL a český návod"
+          ],
+          "note": "Nejdřív vyzkoušej velikost samotného prstenu.",
+          "file": "/3d-tisky/modely/morfiai-paletkove-prsteny.zip",
+          "button": "Stáhnout ZIP",
+          "size": "462 kB"
+        },
+        {
+          "id": "schranky-klic-kod",
+          "title": "Dvě schránky MORFIAI: klíč a kód",
+          "image": "3d-tisky/img/schranky-klic-kod.jpg",
+          "alt": "Náhled 3D těl schránky na klíč a schránky na kód",
+          "text": "Dvě mechanické schránky: jednu otevře klíč, druhou zámek na kód.",
+          "specs": [
+            "6 projektů 3MF pro Anycubic Kobra X",
+            "Český návod k sestavení"
+          ],
+          "note": "Prototypy. Nejsou to trezory ani zabezpečení cenností.",
+          "file": "/3d-tisky/modely/morfiai-schranky-klic-kod.zip",
+          "button": "Stáhnout ZIP",
+          "size": "1,3 MB"
+        },
+        {
+          "id": "splash-lockbox",
+          "title": "Splash Lockbox",
+          "image": "3d-tisky/img/splash-lockbox.jpg",
+          "alt": "Náhled otevřené a zavřené schránky Splash",
+          "text": "Barevná schránka s odklápěcím víkem a kódovým mechanismem. Návod i samostatná zkouška zámku jsou v balíčku.",
+          "specs": [
+            "Jednotlivá STL i projekty 3MF",
+            "Zkušební sestava zámku, český návod"
+          ],
+          "note": "Mechanismus byl ověřený digitálně, bez potvrzené zkoušky výtisku. Začni zkušebním dílem.",
+          "file": "/3d-tisky/modely/morfiai-splash-lockbox.zip",
+          "button": "Stáhnout ZIP",
+          "size": "4,2 MB"
+        },
+        {
+          "id": "secret-box-runic",
+          "title": "Secret Box: Runic Edition",
+          "image": "3d-tisky/img/secret-box-runic.jpg",
+          "alt": "Náhled 3D modelu pláště a výsuvného dílu runové krabičky",
+          "text": "Válcová krabička s runovými kroužky a výsuvným úložným prostorem. Součástí je verze s modrým logem MORFIAI.",
+          "specs": [
+            "2 projekty 3MF, jednotlivé STL a návod",
+            "Bez hotového G-code: řež pro svou tiskárnu"
+          ],
+          "note": "Prototyp. Před finálním tiskem zkontroluj vůle pohyblivých dílů.",
+          "file": "/3d-tisky/modely/morfiai-secret-box-runic.zip",
+          "button": "Stáhnout ZIP",
+          "size": "1,5 MB"
+        },
+        {
+          "id": "kytarove-drzaky",
+          "title": "Kytarové držáky a stojan: prototypy",
+          "image": "3d-tisky/img/kytarove-drzaky.jpg",
+          "alt": "Náhled tří 3D dílů držáků a podlahového stojanu",
+          "text": "Tři návrhy: nástěnný držák, držák ke skříňce a sestavitelný stojan na zem.",
+          "specs": [
+            "4 STL a český návod",
+            "Varianty na zeď, skříňku a podlahu"
+          ],
+          "note": "Nosnost nebyla ověřena. Nástroj do výtisku nedávej, dokud bezpečně neověříš materiál, uchycení a nosnost mimo kytaru.",
+          "file": "/3d-tisky/modely/morfiai-kytarove-drzaky.zip",
+          "button": "Stáhnout ZIP",
+          "size": "27 kB"
+        },
         {
           "id": "dracek",
           "title": "Dráček nádherný",

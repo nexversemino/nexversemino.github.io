@@ -184,7 +184,7 @@ def project_showcase(p):
 
 
 def render(slug,page):
-    title=page['title']+' — MORFIAI' if slug else 'MORFIAI — každý nápad je začátek nového světa'
+    title=page['title']+' — MORFIAI' if slug else 'MORFIAI — české projekty pro 3D tvorbu, AI a hry'
     head=template('head')
     if slug:
         # The GLB character preview belongs to the homepage only.
@@ -198,7 +198,12 @@ def render(slug,page):
     for attr,key,value in [('name','description',page['description']),('property','og:title',title),('property','og:description',page['description']),('name','twitter:title',title),('name','twitter:description',page['description'])]:
         head=re.sub(r'(<meta\s+'+attr+'="'+re.escape(key)+r'"\s+content=")[^"]*',lambda m:m[1]+escape(value,quote=True),head)
     canonical='https://morfiai.eu/'+(slug+'/' if slug else '')
-    head=head.replace('</head>','<link rel="canonical" href="'+canonical+'"/></head>')
+    seo='<link rel="canonical" href="'+canonical+'"/><meta property="og:url" content="'+canonical+'"/><meta property="og:site_name" content="MORFIAI"/>'
+    if not slug:
+        website={"@context":"https://schema.org","@type":"WebSite","name":"MORFIAI","url":canonical,"inLanguage":"cs"}
+        seo+='<script type="application/ld+json">'+json.dumps(website,ensure_ascii=False,separators=(',',':'))+'</script>'
+        seo+='<meta name="google-site-verification" content="pFOgoUUxXpVIQScUc7Yyd4X-kJipDjxIxF2wGQvLwmE"/>'
+    head=head.replace('</head>',seo+'</head>')
     hero=template('hero')
     hero=hero.replace('<section ',f'<section data-title-line1="{escape(page["lines"][0],quote=True)}" data-title-line2="{escape(page["lines"][1],quote=True)}" ',1)
     hero=hero.replace('system.init(nexverse)','system.init('+('morfiai' if not slug else slug)+')')

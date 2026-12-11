@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://morfiai.eu/sitemap.xml

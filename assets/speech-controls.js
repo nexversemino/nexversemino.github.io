@@ -46,13 +46,30 @@ export function pickFemaleCzechVoice(voices){
 
 export function attachSpeech(wrap,talkInput){
  const panel=document.createElement('div');panel.className='nex-speech-controls';
- panel.innerHTML='<label>Replika <select aria-label="Replika Vaelith">'+presetOptions+'</select></label><label>Text k vyslovení <input type="text" maxlength="280" aria-label="Text k vyslovení" value="'+GREETING+'"></label><button type="button">Promluvit</button><span role="status" aria-live="polite"></span>';
+ panel.innerHTML='<label>Replika <select aria-label="Replika Vaelith">'+presetOptions+'</select></label><label data-voice-picker hidden>Český hlas pro vlastní text <select aria-label="Český hlas pro vlastní text"></select></label><label>Text k vyslovení <input type="text" maxlength="280" aria-label="Text k vyslovení" value="'+GREETING+'"></label><button type="button">Promluvit</button><span role="status" aria-live="polite"></span>';
  wrap.appendChild(panel);
  const presetInput=panel.querySelector('select'),text=panel.querySelector('input'),button=panel.querySelector('button'),status=panel.querySelector('[role="status"]');
+ const voiceWrap=panel.querySelector('[data-voice-picker]'),voiceInput=voiceWrap?.querySelector('select');
  const synth=window.speechSynthesis;
  const supported=synth&&typeof window.SpeechSynthesisUtterance==='function';
  let active=false,disposed=false,utterance,audio,word='',started=0,previousTalk=false,token=0;
- const chooseVoice=()=>supported?pickFemaleCzechVoice(synth.getVoices()):null;
+ let voiceChoices=[];
+ const czechVoices=()=>supported?synth.getVoices().filter(v=>/^cs(?:[-_]|$)/i.test(v.lang||'')):[];
+ const chooseVoice=()=>{
+  const selected=voiceChoices[Number(voiceInput?.value)];
+  return voiceInput?.value&&selected?selected:pickFemaleCzechVoice(voiceChoices)||voiceChoices.find(v=>v.localService===true)||null;
+ };
+ const refreshVoices=()=>{
+  const prev=voiceInput?.value?voiceChoices[Number(voiceInput.value)]:null;
+  voiceChoices=czechVoices();
+  if(!voiceInput)return;
+  voiceInput.replaceChildren();
+  const add=(id,label)=>{const o=document.createElement('option');o.value=id;o.textContent=label;voiceInput.appendChild(o);};
+  add('', 'Automaticky: nejlepší místní hlas');
+  voiceChoices.forEach((v,i)=>add(String(i),(v.name||'Čeština')+(v.localService===true?' · místní':' · online')));
+  const found=prev?voiceChoices.findIndex(v=>v.voiceURI===prev.voiceURI&&v.name===prev.name&&v.localService===prev.localService):-1;
+  voiceInput.value=found<0?'':String(found);
+ };
  const selectedPreset=()=>{
   const preset=presetById.get(presetInput.value);
   return preset?.text===text.value.trim()?preset:null;
@@ -61,8 +78,11 @@ export function attachSpeech(wrap,talkInput){
  const syncVoiceHint=()=>{
   if(active||disposed)return;
   const preset=selectedPreset();
-  status.textContent=preset?presetCredit(preset):chooseVoice()?'Vlastní text čte ženský český hlas zařízení.':
-   'Pro vlastní text je potřeba ženský český hlas v zařízení. Hotové repliky fungují dál.';
+  const voice=chooseVoice();
+  if(voiceWrap)voiceWrap.hidden=!!preset||voiceChoices.length===0;
+  status.textContent=preset?presetCredit(preset):voice?(voice.localService===true?'Vlastní text čte místní český hlas.':'Online hlas: text zpracuje poskytovatel hlasu ve tvém zařízení.'):
+   voiceChoices.length?'Vyber online český hlas. Text pak zpracuje jeho poskytovatel.':
+   'Zařízení nenabízí český hlas. Přidej si češtinu v nastavení mluveného projevu, nebo zkus hotové repliky.';
  };
  const choosePreset=()=>{
   if(active)stop();
@@ -75,8 +95,10 @@ export function attachSpeech(wrap,talkInput){
  };
  presetInput.addEventListener('change',choosePreset);
  text.addEventListener('input',editText);
- synth?.addEventListener?.('voiceschanged',syncVoiceHint);
- syncVoiceHint();
+ const onVoices=()=>{refreshVoices();syncVoiceHint();};
+ voiceInput?.addEventListener('change',syncVoiceHint);
+ synth?.addEventListener?.('voiceschanged',onVoices);
+ onVoices();
  function begin(value){
   const current=++token;
   previousTalk=talkInput.checked;talkInput.checked=true;talkInput.dispatchEvent(new Event('change'));
@@ -104,7 +126,7 @@ export function attachSpeech(wrap,talkInput){
   const voice=chooseVoice();
   const preset=selectedPreset();
   if(!voice&&!preset){
-   status.textContent='Vlastní text tu nemá dostupný ženský český hlas. Hotové repliky fungují dál.';
+   syncVoiceHint();
    return;
   }
   const current=begin(value),valid=()=>current===token&&!disposed;
@@ -118,15 +140,15 @@ export function attachSpeech(wrap,talkInput){
   }
   utterance=new window.SpeechSynthesisUtterance(value);
   utterance.lang='cs-CZ';utterance.rate=.92;utterance.pitch=1.15;utterance.voice=voice;
-  status.textContent='Dočasný ženský český hlas · přibližná artikulace';
+  status.textContent=voice.localService===true?'Český hlas zařízení · zvýšený tón':'Online český hlas · zvýšený tón';
   utterance.onstart=()=>{if(valid())started=performance.now()/1000};
   utterance.onboundary=e=>{if(!valid()||e.name!=='word')return;word=value.slice(e.charIndex).split(/\s/)[0];started=performance.now()/1000};
   utterance.onend=()=>{if(valid())finish()};
-  utterance.onerror=()=>{if(valid())finish('Hlas se nepodařilo přehrát. Zkus ženský český hlas v nastavení zařízení.')};
+  utterance.onerror=()=>{if(valid())finish('Hlas se nepodařilo přehrát. Zkus jiný český hlas nebo hotovou repliku.')};
   try{synth.speak(utterance)}catch{finish('Hlas se nepodařilo přehrát.')}
  });
  return {sample:()=>active?textSpeechFrame(word,audio?audio.currentTime:performance.now()/1000-started):null,dispose(){
   disposed=true;stop();text.removeEventListener('input',editText);presetInput.removeEventListener('change',choosePreset);
-  synth?.removeEventListener?.('voiceschanged',syncVoiceHint);panel.remove();
+  voiceInput?.removeEventListener('change',syncVoiceHint);synth?.removeEventListener?.('voiceschanged',onVoices);panel.remove();
  }};
 }

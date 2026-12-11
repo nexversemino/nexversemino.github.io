@@ -73,3 +73,4 @@
  .nex-speech-controls input{width:100%;min-width:0}
  #nex-glb-viewer .nex-glb-hint{top:54px;text-align:center;left:0;right:0;font-size:9px!important}
 }
+.nex-speech-controls [data-voice-picker][hidden]{display:none}

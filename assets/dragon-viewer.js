@@ -1,9 +1,9 @@
 import {attachDownloads} from './animation-downloads.js?v=3';
-import {bindFace} from './facial-controls.js?v=6';
+import {bindFace} from './facial-controls.js?v=7';
 import {attachValkyraFx} from './valkyra-fx.js?v=3';
-import {characters,labels} from './character-data.js?v=15';
-import {attachSpeech} from './speech-controls.js?v=1';
-import {attachCharacterCamera} from './character-camera.js?v=1';
+import {characters,labels} from './character-data.js?v=16';
+import {attachSpeech} from './speech-controls.js?v=2';
+import {attachCharacterCamera} from './character-camera.js?v=2';
 let viewerRuntime;
 function runtime(){
  if(!viewerRuntime)viewerRuntime=import('/assets/vendor/model-viewer-3.5.0.min.js?face=1').catch(error=>{viewerRuntime=null;throw error});

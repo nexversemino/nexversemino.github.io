@@ -1,4 +1,4 @@
-import {speechPhonemeGroups} from './facial-controls.js?v=6';
+import {speechPhonemeGroups} from './facial-controls.js?v=7';
 
 const jaw={A:.8,E:.48,I:.26,O:.65,U:.32,MBP:.015,FV:.1,L:.4,TDN:.23,SZ:.15,SH:.22,KG:.34,R:.25,REST:0};
 

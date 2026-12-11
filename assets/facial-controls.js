@@ -62,7 +62,14 @@ export function bindFace(scene,character,blinkInput,talkInput,wrap,emotionInput,
  const blinkCount=bindings.reduce((n,b)=>n+b.blink.length,0),talkCount=bindings.reduce((n,b)=>n+b.talk.length+Object.keys(b.visemes).length,0);
  blinkInput.disabled=!blinkCount;talkInput.disabled=!talkCount;wrap.dataset.faceBlinkTargets=String(blinkCount);wrap.dataset.faceTalkTargets=String(talkCount);wrap.dataset.faceVisemeTargets=String(bindings.reduce((n,b)=>n+Object.keys(b.visemes).length,0));
  if(emotionInput){for(const option of emotionInput.options)if(option.value!=='none')option.disabled=!(bindings.some(b=>b.emotions[option.value]?.length)||(option.value==='angry'&&eyeBindings.length));if(!(bindings.some(b=>b.emotions[emotionInput.value]?.length)||(emotionInput.value==='angry'&&eyeBindings.length)))emotionInput.value='none';emotionInput.disabled=![...emotionInput.options].some(o=>o.value!=='none'&&!o.disabled)}
- function amounts(t){const phase=t%4.3;return {blink:phase<.22?Math.sin(Math.PI*phase/.22)**.65:0,speech:speechSample()||speechFrame(t)}}
+ function amounts(t){
+  const phase=t%4.3;
+  // Vaelith closes briskly, holds full contact long enough for a low-FPS frame,
+  // then opens more slowly. Other character blink curves are unchanged.
+  const ease=x=>x*x*(3-2*x);
+  const blink=character==='valkyra'?(phase<.065?ease(phase/.065):phase<.120?1:phase<.238?1-ease((phase-.120)/.118):0):phase<.22?Math.sin(Math.PI*phase/.22)**.65:0;
+  return {blink,speech:speechSample()||speechFrame(t)}
+ }
  function apply(b,t){
   const a=amounts(t),hasVisemes=Object.keys(b.visemes).length>0;
   if(emotionInput?.value!=='none')for(const i of b.emotions[emotionInput?.value]||[])b.mesh.morphTargetInfluences[i]=.8*(talkInput.checked&&hasVisemes? .25:1);

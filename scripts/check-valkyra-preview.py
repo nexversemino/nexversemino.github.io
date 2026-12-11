@@ -58,7 +58,17 @@ with sync_playwright() as p:
         }""")
         samples.append(sample)
     assert all(max(abs(x) for x in s['min']+s['max'])<.98 for s in samples), 'body clipped during showcase clip'
-    page.get_by_role('button',name='Detail tváře',exact=True).click()
+    assert page.get_by_role('button',name='Detail tváře',exact=True).count()==0
+    assert page.locator('#nex-glb-viewer').get_attribute('data-camera-view')=='body'
+    page.evaluate("""async()=>{
+      const m=document.querySelector('model-viewer'), s=qaScene;
+      let p=s.model.getObjectByName('head').position.clone();
+      s.model.updateWorldMatrix(true,true);
+      s.model.getObjectByName('head').getWorldPosition(p);s.model.worldToLocal(p);p.y+=.16;
+      // QA-only framing, independent of the public full-body model-viewer.
+      m.setAttribute('camera-target',[p.x,p.y,p.z].map(n=>n+'m').join(' '));
+      m.cameraOrbit='0deg 80deg 1.15m';m.jumpCameraToGoal();
+    }""")
     page.locator('[aria-label="Animace postavy"]').select_option(label='Klidový postoj') if page.locator('[aria-label="Animace postavy"] option',has_text='Klidový postoj').count()==1 else page.evaluate("""()=>{const select=document.querySelector('[aria-label="Animace postavy"]');const option=[...select.options].find(o=>o.textContent==='Klidový postoj');if(option){select.value=option.value;select.dispatchEvent(new Event('change'))}else {const m=document.querySelector('model-viewer');m.animationName='__idle'}}""")
     page.evaluate("""()=>{const m=document.querySelector('model-viewer');m.pause();m.currentTime=0;document.querySelector('[aria-label="Mrkání"]').checked=false;}""")
     page.wait_for_timeout(1000)

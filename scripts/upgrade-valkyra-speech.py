@@ -72,7 +72,7 @@ def upgrade(source,destination):
     lp['attributes']['COLOR_0']=append(color,'VEC4')
     for name in ['eyeBlinkLeft','eyeBlinkRight']:
         index=lids['extras']['targetNames'].index(name);delta=array(lp['targets'][index]['POSITION']);mask=np.linalg.norm(delta,axis=1)>0;delta[mask,2]+=.004*alpha[mask];lp['targets'][index]={'POSITION':append(delta)}
-    d['materials'][1]['pbrMetallicRoughness']['baseColorFactor']=[.80,.65,.56,1]
+    d['materials'][1]['pbrMetallicRoughness']['baseColorFactor']=[.33,.195,.145,1]
     d['materials'][1]['alphaMode']='BLEND'
     d['materials'][1]['extras']={'purpose':'Skin-toned upper and lower eyelids for full blink closure'}
     d['asset'].setdefault('extras',{})['characterName']='Vaelith'

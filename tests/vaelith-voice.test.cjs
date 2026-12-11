@@ -23,25 +23,25 @@ assert.equal(scope.pickFemaleCzechVoice([male,remote]),null,'no male or cloud fa
 assert.equal(scope.pickFemaleCzechVoice([male,remote,female]),female);
 c.synth.voices=[male,remote,female];
 c.button.events.click();
-assert.equal(c.utterance,undefined,'author greeting takes priority even when a local voice is available');
-assert.match(c.audio.src,/\/assets\/valkyra\/pozdrav-vaelith-autorka-cs\.mp3/);
+assert.equal(c.utterance,undefined,'the synthetic greeting takes priority even when a local voice is available');
+assert.match(c.audio.src,/\/assets\/valkyra\/pozdrav-vaelith-cs-kasandra-mlada\.mp3/);
 assert.equal(wrap.dataset.speechState,'speaking');assert.equal(talk.checked,true);assert.ok(player.sample());
 c.audio.onended();assert.equal(talk.checked,false);assert.equal(wrap.dataset.speechState,'idle');assert.equal(c.audio.paused,true);
 c.synth.voices=[];
 for(const [id,mood,text] of [['zvedava','Zvědavá','Počkej.'],['pobavena','Pobavená','A ne,'],['rozhodna','Rozhodná','Zůstaň'],['radostna','Radostná','Mám to!']]){
  c.select.value=id;c.select.events.change();
  assert.ok(c.panel.innerHTML.includes(mood));assert.ok(c.input.value.startsWith(text));
- c.button.events.click();assert.equal(c.audio.src,'/assets/valkyra/replika-'+id+'-cs.mp3');
+ c.button.events.click();assert.equal(c.audio.src,'/assets/valkyra/replika-'+id+'-cs-kasandra-mlada.mp3');
  assert.match(c.status.textContent,/syntetický český hlas/);assert.equal(c.utterance,undefined);
  assert.ok(fs.statSync('.'+c.audio.src).size>5000);c.audio.onended();
 }
 c.select.value='pobavena';c.select.events.change();c.button.events.click();
 const oldAudio=c.audio;c.select.value='pozdrav';c.select.events.change();assert.equal(oldAudio.paused,true);
-assert.match(c.status.textContent,/hlasem autorky/);
+assert.match(c.status.textContent,/syntetický český hlas/);
 c.input.value='Ahoj, Mino!';c.input.events.input();assert.equal(c.select.value,'custom');c.button.events.click();
 assert.equal(c.utterance,undefined);assert.match(c.status.textContent,/nenabízí český hlas/);
 c.synth.voices=[male,remote,female];c.synth.events.voiceschanged();
-c.button.events.click();assert.equal(c.utterance.text,'Ahoj, Mino!');assert.equal(c.utterance.voice,female);assert.equal(c.utterance.lang,'cs-CZ');assert.equal(c.utterance.pitch,1.15);
+c.button.events.click();assert.equal(c.utterance.text,'Ahoj, Mino!');assert.equal(c.utterance.voice,female);assert.equal(c.utterance.lang,'cs-CZ');assert.equal(c.utterance.pitch,1.23);
 c.button.events.click();assert.equal(c.cancelled,true);assert.equal(wrap.dataset.speechState,'idle');
 c.synth.voices=[male];c.synth.events.voiceschanged();
 c.button.events.click();assert.equal(c.utterance.voice,male,'any local Czech voice is available as fallback');c.button.events.click();
@@ -50,6 +50,6 @@ assert.equal(c.utterance,undefined,'never use an online voice without explicit s
 c.voice.value='0';c.voice.events.change();assert.match(c.status.textContent,/text zpracuje poskytovatel/);
 c.button.events.click();assert.equal(c.utterance.voice,remote,'visitors can explicitly select a labeled online voice');c.button.events.click();
 player.dispose();assert.equal(c.synth.events.voiceschanged,undefined);
-assert(fs.statSync('assets/valkyra/pozdrav-vaelith-autorka-cs.mp3').size>4000);
+assert(fs.statSync('assets/valkyra/pozdrav-vaelith-cs-kasandra-mlada.mp3').size>4000);
 console.log('PASS: Czech female voice preference, portable greeting, speech state, no unselected online fallback, and cleanup');
 

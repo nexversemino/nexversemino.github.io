@@ -19,15 +19,15 @@ export function textSpeechFrame(text,elapsed){
 }
 
 const GREETING='Ahoj. Jmenuju se Vaelith.';
-const GREETING_AUDIO='/assets/valkyra/pozdrav-vaelith-cs-kasandra.mp3';
+const GREETING_AUDIO='/assets/valkyra/pozdrav-vaelith-cs-kasandra-mlada.mp3';
 
 
 const PRESETS=[
  {id:'pozdrav',label:'Pozdrav · syntetický hlas',text:GREETING,audio:GREETING_AUDIO},
- {id:'zvedava',label:'Zvědavá',text:'Počkej. Vidíš to světlo mezi stromy?',audio:'/assets/valkyra/replika-zvedava-cs-kasandra.mp3'},
- {id:'pobavena',label:'Pobavená',text:'A ne, ta husa rozhodně nebyla součástí plánu.',audio:'/assets/valkyra/replika-pobavena-cs-kasandra.mp3'},
- {id:'rozhodna',label:'Rozhodná',text:'Zůstaň chvíli tady. Půjdu první.',audio:'/assets/valkyra/replika-rozhodna-cs-kasandra.mp3'},
- {id:'radostna',label:'Radostná',text:'Mám to! Vážně, podívej se.',audio:'/assets/valkyra/replika-radostna-cs-kasandra.mp3'}
+ {id:'zvedava',label:'Zvědavá',text:'Počkej. Vidíš to světlo mezi stromy?',audio:'/assets/valkyra/replika-zvedava-cs-kasandra-mlada.mp3'},
+ {id:'pobavena',label:'Pobavená',text:'A ne, ta husa rozhodně nebyla součástí plánu.',audio:'/assets/valkyra/replika-pobavena-cs-kasandra-mlada.mp3'},
+ {id:'rozhodna',label:'Rozhodná',text:'Zůstaň chvíli tady. Půjdu první.',audio:'/assets/valkyra/replika-rozhodna-cs-kasandra-mlada.mp3'},
+ {id:'radostna',label:'Radostná',text:'Mám to! Vážně, podívej se.',audio:'/assets/valkyra/replika-radostna-cs-kasandra-mlada.mp3'}
 ];
 const presetById=new Map(PRESETS.map(p=>[p.id,p]));
 const presetOptions=
@@ -46,7 +46,7 @@ export function pickFemaleCzechVoice(voices){
 
 export function attachSpeech(wrap,talkInput){
  const panel=document.createElement('div');panel.className='nex-speech-controls';
- panel.innerHTML='<label>Replika <select aria-label="Replika Vaelith">'+presetOptions+'</select></label><label data-voice-picker hidden>Český hlas pro vlastní text <select aria-label="Český hlas pro vlastní text"></select></label><label>Text k vyslovení <input type="text" maxlength="280" aria-label="Text k vyslovení" value="'+GREETING+'"></label><button type="button">Promluvit</button><span role="status" aria-live="polite"></span><small class="nex-speech-credit">Syntetický český hlas: <a href="https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz">Kasandra · Ondřej Šimek</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</small>';
+ panel.innerHTML='<label>Replika <select aria-label="Replika Vaelith">'+presetOptions+'</select></label><label data-voice-picker hidden>Český hlas pro vlastní text <select aria-label="Český hlas pro vlastní text"></select></label><label>Text k vyslovení <input type="text" maxlength="280" aria-label="Text k vyslovení" value="'+GREETING+'"></label><button type="button">Promluvit</button><span role="status" aria-live="polite"></span><small class="nex-speech-credit">Syntetický český hlas: <a href="https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz">Kasandra · Ondřej Šimek</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), s upravenou výškou a tempem.</small>';
  wrap.appendChild(panel);
  const presetInput=panel.querySelector('select'),text=panel.querySelector('input'),button=panel.querySelector('button'),status=panel.querySelector('[role="status"]');
  const voiceWrap=panel.querySelector('[data-voice-picker]'),voiceInput=voiceWrap?.querySelector('select');
@@ -139,7 +139,7 @@ export function attachSpeech(wrap,talkInput){
    return;
   }
   utterance=new window.SpeechSynthesisUtterance(value);
-  utterance.lang='cs-CZ';utterance.rate=.92;utterance.pitch=1.03;utterance.voice=voice;
+  utterance.lang='cs-CZ';utterance.rate=1.00;utterance.pitch=1.23;utterance.voice=voice;
   status.textContent=voice.localService===true?'Český hlas zařízení':'Online český hlas';
   utterance.onstart=()=>{if(valid())started=performance.now()/1000};
   utterance.onboundary=e=>{if(!valid()||e.name!=='word')return;word=value.slice(e.charIndex).split(/\s/)[0];started=performance.now()/1000};

@@ -176,7 +176,17 @@ def project_showcase(p):
         items=''.join('<li><h4>'+escape(t)+'</h4><p>'+escape(x)+'</p></li>' for t,x in rows)
         return '<div class="project-status-col"><h3>'+title+'</h3><ul>'+items+'</ul></div>'
     shots=[]
-    for src, alt, cap, w, h in p['shots']:
+    for shot in p['shots']:
+        if isinstance(shot,dict) and shot.get('video'):
+            video=escape(shot['video'],quote=True)
+            poster=escape(shot['poster'],quote=True)
+            ident=escape(shot['id'],quote=True)
+            label=escape(shot['alt'],quote=True)
+            shots.append('<figure id="%s" style="scroll-margin-top:6rem"><video controls playsinline preload="none" style="display:block;width:100%%;height:auto" width="%d" height="%d" poster="%s" aria-label="%s">'
+                         '<source src="%s" type="video/mp4"/><p><a href="%s">Otevřít video Vaelith</a></p></video><figcaption>%s</figcaption></figure>'
+                         %(ident,shot['width'],shot['height'],poster,label,video,video,escape(shot['caption'])))
+            continue
+        src,alt,cap,w,h=shot
         src=escape(src,quote=True)
         shots.append('<figure><a href="%s" aria-label="%s"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"></a><figcaption>%s</figcaption></figure>'
                      %(src,escape('Zvětšit ukázku: '+alt,quote=True),src,escape(alt,quote=True),w,h,escape(cap)))

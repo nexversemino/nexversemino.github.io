@@ -417,13 +417,15 @@
           948,
           602
         ],
-        [
-          "/assets/presentation/asset-vaelith-clothed.webp",
-          "Oblečená Vaelith v křídlové zbroji nad svítící runou",
-          "Vaelith: hotová postava v Asset Enginu.",
-          1100,
-          774
-        ]
+        {
+          "video": "/assets/presentation/vaelith-runy-ukazka.mp4",
+          "poster": "/assets/presentation/vaelith-runy-ukazka.webp",
+          "alt": "Vaelith levituje nad runovými kruhy se zobrazenou kostrou",
+          "caption": "Vaelith: levitace nad runovými kruhy přímo v Asset Enginu.",
+          "id": "vaelith-runy",
+          "width": 960,
+          "height": 900
+        }
       ],
       "link": [
         "/#funkce",

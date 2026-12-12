@@ -261,7 +261,7 @@ def render_minobuddy(head,page):
         groups.append('<section class="mino-shots" aria-labelledby="'+ident+'"><h3 id="'+ident+'">'+escape(group['title'])+
                       '</h3><div class="mino-shot-grid">'+''.join(cards)+'</div></section>')
     hero=template('minobuddy-project',intro=escape(page['intro']),sample_note=escape(page['sample_note']),screens=''.join(groups))
-    head=head.replace('</head>','<link rel="stylesheet" href="/assets/minobuddy-project.css?v=1"/></head>')
+    head=head.replace('</head>','<link rel="stylesheet" href="/assets/minobuddy-project.css?v=2"/></head>')
     out=head+'<body><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+template('foot')
     dest=ROOT/'minobuddy'/'index.html'
     dest.parent.mkdir(exist_ok=True)

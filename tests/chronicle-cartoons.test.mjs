@@ -48,6 +48,10 @@ const load = (reduced = false) => {
       return {...JSON.parse(trace), tear: calls.some(c => c[0] === 'arc' && c[1] === 147 && c[3] === 3)};
     },
     farewellPoster: () => vm.runInContext('rozlouceni.poster', sandbox),
+    drawLaya(key, t) {
+      calls.length = 0;
+      vm.runInContext('SCENES[' + JSON.stringify(key) + '].draw(ctx,' + Number(t) + ')', sandbox);
+    },
     hasFrame: () => !!frame,
     drawProjects() { calls.length = 0; vm.runInContext('napad.draw(ctx, 8)', sandbox); },
   };
@@ -118,4 +122,30 @@ test('farewell packs two belongings, closes and lifts the suitcase, and waits fo
   assert.equal(leaving.suitcase[0], leaving.robot[0] - 36);
   assert.equal(scene.farewell(9).robot[0], 692);
   assert.ok(scene.farewellPoster() > 5.93 && scene.farewellPoster() < 6.65);
+});
+
+
+test('winged Laya picks up all five stones and retains both bicycle gags', () => {
+  const scene = load();
+  const assertWings = () => {
+    assert.equal(scene.calls.filter(c => c[0] === 'quadraticCurveTo' && c[3] === 45 && c[4] === -40).length, 2);
+  };
+  scene.drawLaya('layastones', .9);
+  assertWings();
+  assert.ok(scene.texts().includes('0 / 5'));
+  for (let n = 1; n <= 5; n++) {
+    scene.drawLaya('layastones', .31 + (n-1) * 1.72 + 1.23);
+    assert.ok(scene.texts().includes(n + ' / 5'));
+  }
+  scene.drawLaya('layakolo', .9);
+  assertWings();
+  assert.ok(scene.texts().includes('ANIMACE JÍZDY: NENALEZENA'));
+  scene.drawLaya('layakolo', 2.45);
+  assert.ok(scene.texts().includes('ŽUCH!'));
+  scene.drawLaya('layakolo', 3.8);
+  assertWings();
+  assert.ok(scene.texts().includes('ZKUSÍM TO ZNOVA.'));
+  scene.drawLaya('layakolo', 6.7);
+  assertWings();
+  assert.ok(scene.texts().includes('PRO JISTOTU JEŠTĚ JEDNOU.'));
 });

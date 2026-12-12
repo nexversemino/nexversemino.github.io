@@ -1008,6 +1008,61 @@ function bicycle(ctx, x, y, a, angle) {
   ctx.restore();
 }
 
+// Laya's silhouette shares Vaelith's tall, pointed wings, not her face or hair.
+function chronicleLaya(ctx, o, t) {
+  const scale = o.h / 82;
+  const lean = o.lean || 0;
+  const x = o.x + Math.sin(lean) * o.h * .34;
+  const y = o.y - o.h * .44 - Math.cos(lean) * o.h * .34 + (o.crouch || 0);
+  const tilt = Math.sin(t * 3.2) * .10 + lean * .18;
+  for (const [i, wing] of [ [0, -1], [1, 1] ]) {
+    ctx.save();
+    ctx.translate(x - 2 * scale, y + 6 * scale);
+    ctx.scale(scale * wing * (i ? .60 : 1), scale);
+    ctx.rotate(tilt - (i ? .27 : 0));
+    ctx.beginPath();
+    ctx.moveTo(1, 6);
+    ctx.quadraticCurveTo(13, -20, 45, -40);
+    ctx.lineTo(39, -15);
+    ctx.quadraticCurveTo(37, -2, 48, 4);
+    ctx.lineTo(34, 3);
+    ctx.quadraticCurveTo(25, 4, 25, 19);
+    ctx.lineTo(16, 11);
+    ctx.quadraticCurveTo(8, 10, 1, 6);
+    ctx.closePath();
+    ctx.fillStyle = i ? '#3d3273' : '#382656';
+    ctx.fill();
+    ctx.strokeStyle = i ? '#a58dfa' : '#9d78ff';
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+    line(ctx, 3, 5, 39, -32, 1.8, '#b8a7ff');
+    line(ctx, 17, -9, 33, 1, 1.25, '#9d78ff');
+    line(ctx, 11, -3, 24, 10, 1.25, '#9d78ff');
+    ctx.restore();
+  }
+
+  const body = person(ctx, { ...o, color: '#b3c9f2', limbColor: '#9aacf0', limbW: 5 * scale, head: 'none' });
+  ctx.save();
+  ctx.translate(...body.sh);
+  ctx.scale(scale, scale);
+  ctx.rotate(lean);
+  projectPolygon(ctx, [[-10,-4],[0,-9],[11,-4],[8,3],[5,4],[4,21],[-5,21],[-9,7]],
+    '#746ec4', '#afb5fa');
+  projectPolygon(ctx, [[0,0],[4,5],[0,10],[-4,5]], '#82f5ed');
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(...body.head);
+  ctx.scale(scale, scale);
+  projectPolygon(ctx, [[-14,-5],[-10,-14],[-1,-16],[10,-12],[14,-3],[6,9],[-8,10],[-14,3]],
+    '#4e4b93', '#b7aaff');
+  projectPolygon(ctx, [[-6,-6],[9,-7],[12,-2],[11,4],[3,9],[-5,7]], '#cadbf4');
+  line(ctx, -8, -8, 7, -13, 2, '#7ce5f1');
+  line(ctx, 4, -1, 8, -2, 2.3, '#34395a');
+  line(ctx, -11, 0, -13, 8, 2, '#80dfe6');
+  ctx.restore();
+}
+
 const layastones = {
   dur: 10.1,
   draw(ctx,t) {
@@ -1052,8 +1107,8 @@ const layastones = {
         pebble(lerp(handX,459+i*28,k),lerp(handY,49,k)-Math.sin(k*Math.PI)*21,i,1-.23*k);
       }
     });
-    person(ctx,{x,y,h:82,color:C.pink,lean,legPhase:walk>0&&walk<1?t*25:null,
-      armF:[lerp(x+14,handX,stop),lerp(y-38,handY,stop)],armB:[x-17,y-37],stance:13,crouch:16*stop});
+    chronicleLaya(ctx,{x,y,h:82,lean,legPhase:walk>0&&walk<1?t*25:null,
+      armF:[lerp(x+14,handX,stop),lerp(y-38,handY,stop)],armB:[x-17,y-37],stance:13,crouch:16*stop},t);
     box(ctx,415,15,184,80,'#142139',9);
     strokeBox(ctx,415,15,184,80,9,'#67558d',1.8);
     txt(ctx,'INVENTÁŘ',430,34,14,C.cyan,'left');
@@ -1086,7 +1141,7 @@ const layakolo = {
     bicycle(ctx,x,GROUND-19,drive*22,fall*.98);
     const px=x-11+48*fall, py=GROUND-42-9*Math.sin(fall*Math.PI)+25*fall;
     ctx.save();ctx.translate(px,py);ctx.rotate(fall*1.52);
-    person(ctx,{x:0,y:0,h:62,color:C.pink,lean:.34,armF:[25,-42],armB:[20,-44]});
+    chronicleLaya(ctx,{x:0,y:0,h:62,lean:.34,armF:[25,-42],armB:[20,-44]},t);
     ctx.restore();
     if(u<1.53) speech(ctx,second?'ZKUSÍM TO ZNOVA.':'ANIMACE JÍZDY: NENALEZENA',x<302?329:365,68,314,C.cyan);
     else if (fall>.72) speech(ctx,second?'PRO JISTOTU JEŠTĚ JEDNOU.':'ŽUCH!',338,75,second?329:118,C.pink);

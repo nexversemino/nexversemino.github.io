@@ -847,7 +847,7 @@
     "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám.",
     "showcase": {
       "label": "Herní prototyp a veřejná ukázka",
-      "intro": "Laya World není běžná hra navržená od začátku kolem hotového příběhu. Začala jsem místem, kam jsem odkládala vlastní i AI generované modely, stavby a animace. Postupně z nich vyrostl svět, ve kterém můžu zkoušet i to, jak se Laya sama rozhoduje. Laya musí najít a porazit záporáka dřív, než zničí svět. Ten musí nejprve zabít všechny starosty. Teprve potom se může pustit do hledání prostředků pro svou ničivou zbraň.",
+      "intro": "Laya World není běžná hra navržená od začátku kolem hotového příběhu. Začala jsem místem, kam jsem odkládala vlastní i AI generované modely, stavby a animace. Postupně z nich vyrostl svět, ve kterém můžu zkoušet i to, jak se Laya sama rozhoduje. Laya musí najít a porazit záporáka dřív, než zničí svět. Ten musí nejprve zabít všechny starosty. Teprve potom se může pustit do hledání prostředků pro svou ničivou zbraň. Požírače hlídá Obsidian, Strážce Hlubin: robot s krychlovou hlavou z NexVerse Arény.",
       "now": [
         [
           "Hratelný základ v Godotu",
@@ -884,10 +884,17 @@
       [
         "/svet/media/hlubinny-pozirac.webp",
         "Hlubinný požírač, hadovitý tvor s ostnatou hlavou a světélkem před čelem",
-        "Hlubinný požírač. Render skutečného herního modelu Laya World mimo živý přenos.",
+        "Hlubinný požírač, hlavní záporák (1 000 životů). Render herního modelu.",
         1440,
         900
       ],
+        [
+          "/svet/media/obsidian-strazce-hlubin.webp",
+          "Obsidian, robot s krychlovou hlavou",
+          "Obsidian, Strážce Hlubin (500 životů). Požíračův pomocník. Záběr původního Robota B přímo z NexVerse Arény.",
+          624,
+          390
+        ],
         [
           "/svet/media/nahled.jpg",
           "Záběr krajiny a postavy ze hry Laya World",

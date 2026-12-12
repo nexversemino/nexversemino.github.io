@@ -44,6 +44,25 @@ const DEFAULT_SHOTS = {
   T10_07_12_2_BD_2: "fireball",
   t10_09_bd_cine03_2: "rune",
 };
+export const VAELITH_FX_CLIP_ORDER = Object.freeze([
+  "Mon_BlackDragon31_Btl_Atk01_2",
+  "Mon_BlackDragon31_Btl_Int01_2",
+  "Mon_BlackDragon31_Btl_Skl01_2",
+  "Mon_BlackDragon31_Btl_Skl02_2",
+  "Mon_BlackDragon31_Btl_Skl03_2",
+  "Mon_BlackDragon31_Btl_Skl04_2",
+  "Mon_BlackDragon31_Btl_Skl05_2",
+  "Mon_BlackDragon31_Btl_Skl06_2",
+  "Mon_BlackDragon31_Btl_Skl07_2",
+  "Mon_BlackDragon31_Btl_Skl08_2",
+  "Mon_BlackDragon31_Dmg_Die01_2",
+  "T10_07_11_BD_2",
+  "T10_07_12_2_BD_2",
+  "T10_07_SKL_BD_2",
+  "t10_09_bd_cine02_2",
+  "t10_09_bd_cine03_2",
+]);
+
 // barvy z asset enginu (paleta w)
 const HEX = {
   crimson: 0xff1e3c,
@@ -431,7 +450,8 @@ class SceneFx {
     this.world = { pelvis: new this.V3(), head: new this.V3(), ground: new this.V3(), handL: new this.V3(), handR: new this.V3() };
     this.clock = 0;
     this.spin = 0;
-    this.groundY = Number.isFinite(groundY) ? groundY : 0;
+    this.baseGroundY = Number.isFinite(groundY) ? groundY : 0;
+    this.groundY = this.baseGroundY;
     this.height = height > 0 ? height : 1.7;
   }
 
@@ -527,6 +547,7 @@ class SceneFx {
     return mesh;
   }
   fade(mesh, target, dt, rate = 3) {
+    this.needsRender ||= Math.abs(target-mesh.material.opacity) > .005;
     mesh.material.opacity += (target - mesh.material.opacity) * Math.min(1, dt * rate);
     mesh.visible = mesh.material.opacity > 0.01;
   }
@@ -582,20 +603,20 @@ class SceneFx {
     world.ground.y = this.groundY;
     return world;
   }
-  update(dt, style, shot) {
-    this.clock += dt;
+  update(dt, style, shot, motionDt) {
+    this.clock += motionDt;
+    this.needsRender = false;
     const pulse = 0.75 + 0.25 * Math.sin(this.clock * 3.1);
     const world = this.world;
     const s = this.height || Math.max(0.2, Math.abs(world.head.y - world.ground.y)) || 1;
     const magic = style === "magic" || style === "epic";
-    const aura = style === "aura";
+    const aura = style === "aura" || style === "epic";
     const dead = style === "death";
 
     const groundY = world.ground.y + s * 0.004;
-    this.ringOuter.position.set(world.ground.x, groundY, world.ground.z);
-    this.ringInner.position.set(world.ground.x, groundY + s * 0.002, world.ground.z);
-    this.ringInner.position.y = groundY + s * 0.002;
-    this.spin += dt;
+    this.ringOuter.position.set(world.pelvis.x, groundY, world.pelvis.z);
+    this.ringInner.position.set(world.pelvis.x, groundY + s * 0.002, world.pelvis.z);
+    this.spin += motionDt;
     this.ringOuter.rotation.set(-Math.PI / 2, 0, this.spin * 0.35);
     this.ringInner.rotation.set(-Math.PI / 2, 0, -this.spin * 0.8);
     this.ringOuter.scale.setScalar(s * 1.25);
@@ -606,7 +627,7 @@ class SceneFx {
     this.groundGlow.position.set(world.pelvis.x, groundY, world.pelvis.z);
     this.groundGlow.scale.setScalar(s * 1.5);
     this.fade(this.groundGlow, (aura ? 0.28 : 0) * pulse + (dead ? 0.18 : 0), dt);
-    if (dead) this.groundGlow.material.emissive.setHex(HEX.shadow);
+    this.groundGlow.material.emissive.setHex(dead ? HEX.shadow : HEX.crimson);
 
     const hands = [world.handL, world.handR];
     this.hands.forEach((mesh, index) => {
@@ -618,7 +639,7 @@ class SceneFx {
     for (const mesh of this.ripples) {
       const data = mesh.userData;
       if (!data.active) continue;
-      data.age += dt;
+      data.age += motionDt;
       const k = data.age / data.life;
       if (k >= 1) {
         data.active = false;
@@ -634,17 +655,19 @@ class SceneFx {
 
     for (let i = this.shots.length - 1; i >= 0; i -= 1) {
       const shot = this.shots[i];
-      shot.age += dt;
+      shot.age += motionDt;
       const k = shot.age / shot.life;
       if (k >= 1) {
         for (const mesh of shot.objs) {
-          mesh.visible = false;
-          mesh.material.opacity = 0;
+          this.scene.remove(mesh);
+          mesh.material.dispose();
+          const idx = this.meshes.indexOf(mesh);
+          if (idx !== -1) this.meshes.splice(idx,1);
         }
         this.shots.splice(i, 1);
         continue;
       }
-      shot.pos.addScaledVector(shot.dir, shot.speed * dt);
+      shot.pos.addScaledVector(shot.dir, shot.speed * motionDt);
       const fade = 1 - k * 0.85;
       for (const mesh of shot.objs) {
         this.billboardTo(mesh, shot.pos);
@@ -660,7 +683,7 @@ class SceneFx {
           mesh.rotateZ((index === 1 ? -1 : 1) * this.clock * 2.2);
         });
       }
-      shot.trail += dt;
+      shot.trail += motionDt;
       if (shot.trail > 0.03) {
         shot.trail = 0;
         shot.emit(shot.pos, k);
@@ -703,6 +726,16 @@ class SceneFx {
       emit,
     });
   }
+  hideContinuous() {
+    for (const mesh of [this.ringOuter, this.ringInner, this.groundGlow, ...this.hands]) {
+      mesh.material.opacity = 0;
+      mesh.visible = false;
+    }
+  }
+  clear() {
+    this.clearShots();
+    for (const mesh of this.ripples) { mesh.userData.active=false; mesh.visible=false; }
+  }
   clearShots() {
     for (const shot of this.shots) {
       for (const mesh of shot.objs) {
@@ -727,6 +760,87 @@ class SceneFx {
     }
     this.unit?.dispose?.();
   }
+}
+
+// Motion event analysis follows apps/desktop/preview-vfx.js from NexVerse Asset Engine.
+const sideOf=name=>/(^|[_.\s-])(l|left)([_.\s-]|\d|$)|[a-z]L$|_L\d*$/i.test(name)?'L':/(^|[_.\s-])(r|right)([_.\s-]|\d|$)|[a-z]R$|_R\d*$/i.test(name)?'R':'';
+function findBones(root){
+ const bones=[];root.traverse(o=>{if(o.isBone)bones.push(o);});
+ const pick=(re,exclude)=>bones.filter(b=>re.test(b.name)&&!(exclude&&exclude.test(b.name)));
+ const pair=list=>{const L=list.find(b=>sideOf(b.name)==='L'),R=list.find(b=>sideOf(b.name)==='R');return [L,R].filter(Boolean).length?[L,R].filter(Boolean):list.slice(0,2);};
+ const hands=pair(pick(/hand|wrist/i,/index|middle|thumb|ring|pinky|finger|twist|ik|pole|end/i));
+ const feet=pair(pick(/foot|ankle/i,/toe|ball|ik|pole|end|twist/i));
+ const pelvis=pick(/pelvis|hips?$|hip[_.]?|^root[_.]?hips/i)[0]||pick(/spine/i)[0]||bones[0]||null;
+ const head=pick(/^head$|head(?!.*(top|end|nub))/i)[0]||null;
+ const spine=pick(/spine|chest|neck/i);
+ const wings=bones.filter(b=>/wing/i.test(b.name)&&!b.children.some(c=>c.isBone));
+ return {all:bones,hands,feet,pelvis,head,spine,wings:wings.slice(-6)};
+}
+
+// ---------- rozbor klipu ----------
+function analyzeClip(root,mixer,action,bones,height,gridY){
+ const clip=action.getClip(),duration=Math.max(clip.duration,.001);
+ const fps=Math.max(12,Math.min(30,900/duration)),steps=Math.max(2,Math.ceil(duration*fps)),dt=duration/steps;
+ const tracked=[...bones.hands.map(b=>['hand',b]),...bones.feet.map(b=>['foot',b]),...(bones.pelvis?[['pelvis',bones.pelvis]]:[])];
+ if(!tracked.length)return {events:[],ground:gridY};
+ const saved=action.time,wasPaused=action.paused,v=new root.position.constructor();
+ const series=tracked.map(()=>[]);
+ try {
+ action.paused=false;
+ for(let s=0;s<=steps;s++){
+  action.time=Math.min(s*dt,duration);mixer.update(0);root.updateMatrixWorld(true);
+  tracked.forEach(([,b],k)=>{b.getWorldPosition(v);series[k].push(v.x,v.y,v.z);});
+ }
+ } finally { action.time=saved;action.paused=wasPaused;mixer.update(0);root.updateMatrixWorld(true); }
+ const H=Math.max(height,.01);
+ let footMin=Infinity;tracked.forEach(([kind],k)=>{if(kind==='foot')for(let s=0;s<=steps;s++)footMin=Math.min(footMin,series[k][s*3+1]);});
+ if(!Number.isFinite(footMin))footMin=gridY;
+ const ground=footMin-gridY<.25*H?footMin:gridY;
+ const events=[];
+ tracked.forEach(([kind,b],k)=>{
+  const p=series[k],speed=[];
+  for(let s=0;s<=steps;s++){const a=Math.max(0,s-1),c=Math.min(steps,s+1);const dx=p[c*3]-p[a*3],dy=p[c*3+1]-p[a*3+1],dz=p[c*3+2]-p[a*3+2];speed.push(Math.hypot(dx,dy,dz)/((c-a)*dt)/H);}
+  for(let s=2;s<steps;s++){
+   const peak=speed[s-1];
+   if(peak<.85||speed[s+1]>=peak*.45)continue;
+   let local=true;for(let q=Math.max(0,s-5);q<=s;q++)if(speed[q]>peak)local=false;if(!local)continue;
+   const h=(p[s*3+1]-ground)/H,t=s*dt;
+   if((kind==='foot'||kind==='hand')&&h<.18&&peak>1.9)events.push({t,type:'slam',bone:b,power:Math.min(3,.6+peak/4)});
+   else if(kind==='pelvis'&&h<.5&&peak>2.2)events.push({t,type:'slam',bone:bones.feet[0]||b,power:Math.min(3,.8+peak/4)});
+   else if(kind==='hand'&&peak>3)events.push({t,type:'strike',bone:b,power:Math.min(3,.5+peak/6)});
+  }
+ });
+ // vrhy dopředu: ruka prudce vpřed (podle směru postavy)
+ const fwd=root.getWorldDirection(new root.position.constructor());fwd.y=0;if(fwd.lengthSq()<1e-6)fwd.set(0,0,1);fwd.normalize();
+ const casts=[];
+ tracked.forEach(([kind,b],k)=>{
+  if(kind!=='hand')return;const p=series[k],vf=[];
+  for(let s=0;s<=steps;s++){const a=Math.max(0,s-1),c=Math.min(steps,s+1);vf.push(((p[c*3]-p[a*3])*fwd.x+(p[c*3+2]-p[a*3+2])*fwd.z)/((c-a)*dt)/H);}
+  for(let s=1;s<steps;s++){if(s*dt>.15&&vf[s]>1.3&&vf[s]>=vf[s-1]&&vf[s]>=vf[s+1])casts.push({t:s*dt,type:'cast',bone:b,power:Math.min(3,vf[s]),dir:fwd.clone()});}
+ });
+ casts.sort((a,b)=>b.power-a.power);
+ const chosen=[];for(const c of casts){if(chosen.every(o=>Math.abs(o.t-c.t)>.45))chosen.push(c);if(chosen.length>=6)break;}
+ if(!chosen.length&&bones.hands.length){
+  // klip bez výrazného vrhu: výstřel v nejrychlejším pohybu ruky, jinak v polovině
+  const st=events.filter(e=>e.type==='strike').sort((a,b)=>b.power-a.power)[0];
+  chosen.push({t:st?st.t:duration*.55,type:'cast',bone:st?st.bone:bones.hands[bones.hands.length-1],power:1.4,dir:fwd.clone()});
+ }
+ for(const c of chosen){events.push(c);events.push({t:Math.max(0,c.t-.3),type:'charge',bone:c.bone,power:c.power});}
+ // výskok a přistání podle výšky pánve
+ const pk=tracked.findIndex(([kind])=>kind==='pelvis');
+ if(pk>=0){
+  const ys=[];for(let s=0;s<=steps;s++)ys.push(series[pk][s*3+1]);
+  const sorted=[...ys].sort((a,b)=>a-b),base=sorted[Math.floor(sorted.length*.3)],air=base+.45*H;
+  let up=ys[0]>air;
+  for(let s=1;s<=steps;s++){
+   if(!up&&ys[s]>air){up=true;events.push({t:Math.max(0,(s-3)*dt),type:'takeoff',bone:bones.feet[0]||bones.pelvis,power:1.6});}
+   else if(up&&ys[s]<air){up=false;let land=s;while(land<steps&&ys[land+1]<ys[land]-.002*H)land++;events.push({t:land*dt,type:'slam',bone:bones.feet[0]||bones.pelvis,power:2.6});}
+  }
+ }
+ events.sort((a,b)=>a.t-b.t);
+ const merged=[];for(const e of events){const last=merged[merged.length-1];if(last&&last.type===e.type&&e.t-last.t<.14){if(e.power>last.power)merged[merged.length-1]=e;}else merged.push(e);}
+
+ return {events:merged,ground,fwd};
 }
 
 export function attachValkyraFx({ wrap, api, model }) {
@@ -762,9 +876,10 @@ export function attachValkyraFx({ wrap, api, model }) {
   let lastFrame = 0;
   let overrides = store();
   let state = { name: "", effect: "", shot: "" };
-  let fired = new Set();
-  let clipTime = -1;
-  let clock = 0;
+  let analysis = null;
+  let clipTime = null;
+  let bones = null;
+  const analyses = new WeakMap();
 
   function publish() {
     effectSelect.value = state.effect;
@@ -776,8 +891,12 @@ export function attachValkyraFx({ wrap, api, model }) {
   }
   function sync(name) {
     state = { name, effect: effectFor(name, overrides), shot: shotFor(name, overrides) };
-    fired = new Set();
-    fx?.clearShots();
+    clipTime = null;
+    analysis = null;
+    fx?.clear();
+    if (fx) fx.groundY = fx.baseGroundY;
+    delete wrap.dataset.fxMotionEvents;
+    layer.clear();
     publish();
   }
 
@@ -792,62 +911,51 @@ export function attachValkyraFx({ wrap, api, model }) {
     };
   }
 
-  function fireEffect(effect, action, duration) {
+  function fireMotion(event) {
     if (!fx) return;
-    const t = action.time / Math.max(0.1, duration);
-    const world = fx.world;
-    const s = fx.height || Math.max(0.2, Math.abs(world.head.y - world.ground.y)) || 1;
-    const groundScreen = projectPoint(world.ground);
-    if (effect === "impact") {
-      if (t < 0.42 || fired.has("impact")) return;
-      fired.add("impact");
-      fx.ripple(world.ground, s * 0.05, s * 0.8, 0.6, HEX.crimson, fx.tex.ring, 0.85, true);
-      fx.ripple(world.ground, s * 0.03, s * 0.45, 0.45, HEX.gold, fx.tex.ring, 0.7, true);
-      fx.ripple(world.ground, s * 0.15, s * 0.95, 0.8, HEX.ember, fx.tex.crack, 0.5, true);
-      if (groundScreen) {
-        layer.dust(groundScreen.x, groundScreen.y, 26, 1.05 * layer.scale);
-      }
-    } else if (effect === "epic") {
-      if (t > 0.28 && !fired.has("epic1")) {
-        fired.add("epic1");
-        fx.ripple(world.ground, s * 0.08, s * 0.95, 0.75, HEX.rose, fx.tex.ring, 0.8, true);
-      }
-      if (t > 0.62 && !fired.has("epic2")) {
-        fired.add("epic2");
-        fx.ripple(world.ground, s * 0.12, s * 1.1, 0.85, HEX.gold, fx.tex.ring, 0.7, true);
-        if (groundScreen) layer.dust(groundScreen.x, groundScreen.y, 22, 1.25 * layer.scale);
-      }
-    } else if (effect === "magic") {
-      if (t > 0.22 && !fired.has("magic")) {
-        fired.add("magic");
-        fx.ripple(world.ground, s * 0.25, s * 0.9, 1.2, HEX.crimson, fx.tex.crack, 0.55, true);
-      }
-    } else if (effect === "death") {
-      if (t > 0.3 && !fired.has("death")) {
-        fired.add("death");
-        const pelvis = projectPoint(world.pelvis);
-        if (pelvis) {
-          for (let i = 0; i < 24; i += 1) {
-            layer.spark(pelvis.x + rand(-30, 30), pelvis.y + rand(-60, 20), {
-              vx: rand(-16, 16), vy: rand(18, 60), gravity: -20, drag: 0.6,
-              life: rand(0.9, 1.8), size: rand(1.4, 3), color: COLORS.dark, hot: COLORS.crimson,
-            });
-          }
-        }
-      }
+    const { type, bone, power } = event;
+    if (type === "cast") {
+      if (state.shot) fireShot(state.shot, event);
+      return;
     }
+    const p = bone?.getWorldPosition(new fx.V3()) || fx.world.pelvis.clone();
+    const screen = projectPoint(p), h = fx.height, style = state.effect;
+    if (type === "charge") {
+      if (state.shot) fx.ripple(p, h * 0.06, h * 0.32, 0.30, HEX.crimson, fx.tex.soft, 0.85);
+      return;
+    }
+    if (!style || style === "death") return;
+    const energy = style === "magic" || style === "epic";
+    if (type === "strike") {
+      if (screen) {
+        for (let k=0;k<Math.min(34,26*power);k++) layer.spark(screen.x, screen.y, {vx:rand(-72,72),vy:rand(-60,30),life:rand(.18,.45),color:COLORS.crimson,hot:COLORS.hot});
+      }
+      return;
+    }
+    p.y = fx.groundY + h * 0.004;
+    const floor = projectPoint(p);
+    if (type === "takeoff") {
+      if (floor && (style === "impact" || style === "epic")) layer.dust(floor.x, floor.y, Math.round(12*power), layer.scale);
+      if (energy) fx.ripple(p, h*.08, h*.7, .55, HEX.rose, fx.tex.ring, .68, true);
+      return;
+    }
+    if (type !== "slam") return;
+    if (style === "impact" || style === "epic") {
+      if (floor) layer.dust(floor.x, floor.y, Math.round(20*power), layer.scale * Math.min(1.9,power));
+      fx.ripple(p, h*.15, h*(.42+.16*power), 1.10, HEX.ember, fx.tex.crack, .65, true);
+    }
+    fx.ripple(p, h*.05, h*(.9+.45*power), .55+.1*power, energy ? HEX.crimson : HEX.ember, fx.tex.ring, energy ? .85 : .55, true);
+    if (energy) fx.ripple(p, h*.03, h*(.55+.3*power), .45, HEX.gold, fx.tex.ring, .7, true);
   }
 
-  function fireShot(shot) {
+  function fireShot(shot, event) {
     if (!fx) return;
     const world = fx.world;
-    const hand = shot === "fireball" ? world.handR : world.handL;
+    const hand = event.bone?.getWorldPosition(new fx.V3()) || world.handR;
     const s = fx.height || Math.max(0.2, Math.abs(world.head.y - world.ground.y)) || 1;
-    const dir = hand.clone().sub(world.pelvis);
-    dir.y *= 0.4;
-    dir.y = Math.max(-0.05 * s, Math.min(0.18 * s, dir.y));
+    const dir = event.dir?.clone() || hand.clone().sub(world.pelvis);
     if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1);
-    fx.castShot(shot, hand, dir, s * 0.11, (position, k) => {
+    fx.castShot(shot, hand, dir, s * Math.min(.17,.075 + event.power * .019), (position, k) => {
       const screen = projectPoint(position);
       if (!screen) return;
       const colors = shot === "fireball" ? [COLORS.hot, COLORS.ember, COLORS.gold] : [COLORS.crimson, COLORS.gold, COLORS.rose];
@@ -875,7 +983,6 @@ export function attachValkyraFx({ wrap, api, model }) {
     raf = requestAnimationFrame(tick);
     const dt = lastFrame ? Math.min(0.05, Math.max(0, (now - lastFrame) / 1000)) : 1 / 60;
     lastFrame = now;
-    clock += dt;
     const action = scene?.currentAnimationAction;
     if (!action || !scene?.model) {
       layer.update(dt);
@@ -891,6 +998,7 @@ export function attachValkyraFx({ wrap, api, model }) {
         // model-viewer drží model vycentrovaný v počátku, takže země je v -výška/2
         const ground = height ? -height / 2 : 0;
         fx = new SceneFx(scene, api, height, ground);
+        bones = findBones(scene.model);
       } catch {
         fxFailed = true;
         fx = null;
@@ -898,35 +1006,56 @@ export function attachValkyraFx({ wrap, api, model }) {
       }
     }
     if (fx) {
+      const clip = action.getClip?.();
+      if ((state.effect || state.shot) && clip && !analysis) {
+        analysis = analyses.get(clip);
+        if (!analysis) {
+          const ground = fx.baseGroundY;
+          try { analysis = analyzeClip(scene.model, scene.mixer, action, bones, fx.height, ground); }
+          catch { analysis = { events: [], ground }; }
+          analyses.set(clip, analysis);
+        }
+        fx.groundY = analysis.ground;
+        wrap.dataset.fxMotionEvents = String(analysis.events.length);
+      }
       fx.anchors(scene.model);
       const headScreen = projectPoint(fx.world.head);
       const groundScreen = projectPoint(fx.world.ground);
       if (headScreen && groundScreen) {
         layer.scale = Math.max(0.55, Math.min(2.2, Math.abs(headScreen.y - groundScreen.y) / 240));
       }
-      const duration = action.getClip?.().duration || 1;
-      if (action.time < clipTime - 0.05) {
-        fired = new Set();
-        fx.clearShots();
+      const now = action.time, duration = clip?.duration || 1;
+      const wrapped = clipTime !== null && now < clipTime && clipTime > duration*.8 && now < duration*.2;
+      const advancing = !model.paused && !action.paused && clipTime !== null && (wrapped || (now >= clipTime && now-clipTime < .25));
+      if (!advancing && clipTime !== null && now !== clipTime) {
+        fx.clear();
+        layer.clear();
       }
-      clipTime = action.time;
-      if (state.effect) fireEffect(state.effect, action, duration);
-      if (state.shot && !action.paused && action.time >= duration * 0.45 && !fired.has("shot")) {
-        fired.add("shot");
-        fireShot(state.shot);
+      if (advancing && now !== clipTime) {
+        for (const e of analysis?.events || []) {
+          if (wrapped ? (e.t > clipTime || e.t <= now) : (e.t > clipTime && e.t <= now)) fireMotion(e);
+        }
       }
-      fx.update(dt, state.effect, state.shot);
-      if (state.effect === "aura" && Math.random() < 0.55) {
-        const rise = projectPoint(fx.world.ground);
-        if (rise) layer.rise(rise.x + rand(-40, 40), rise.y, 1, { color: pick([COLORS.crimson, COLORS.ember]) });
+      const changed = now !== clipTime;
+      clipTime = now;
+      const running = !model.paused && !action.paused;
+      fx.update(dt, state.effect, state.shot, running ? dt : 0);
+      if (changed) scene.queueRender?.();
+      if (running && (state.effect === "aura" || state.effect === "epic") && Math.random() < dt * 70) {
+        const rise = projectPoint(fx.world.pelvis);
+        if (rise) layer.rise(rise.x + rand(-30, 30), rise.y, 1, { color: pick([COLORS.crimson, COLORS.ember]) });
       }
-      if (state.effect === "magic" && Math.random() < 0.4) {
-        const rise = projectPoint(fx.world.ground);
-        if (rise) layer.rise(rise.x + rand(-50, 50), rise.y, 1, { color: pick([COLORS.rose, COLORS.gold]) });
+      if (running && (state.effect === "magic" || state.effect === "epic") && Math.random() < dt * 40 && groundScreen) {
+        layer.rise(groundScreen.x + rand(-45, 45), groundScreen.y, 1, { color: pick([COLORS.rose, COLORS.gold]) });
+      }
+      if (running && state.effect === "death" && Math.random() < dt*65) {
+        const bone = bones?.all.length ? pick(bones.all) : null;
+        const pos = bone && projectPoint(bone.getWorldPosition(new fx.V3()));
+        if (pos) layer.rise(pos.x,pos.y,2,{color:COLORS.dark});
       }
     }
-    layer.update(dt);
-    if (!model.paused) scene.queueRender?.();
+    layer.update(model.paused || action.paused ? 0 : dt);
+    if (!model.paused || fx?.needsRender) scene.queueRender?.();
   }
 
   function attachScene() {
@@ -948,7 +1077,10 @@ export function attachValkyraFx({ wrap, api, model }) {
     overrides[`${state.name}|effect`] = effectSelect.value;
     saveStore(overrides);
     state.effect = effectSelect.value;
-    fired = new Set();
+    fx?.clear();
+    if (!state.effect) fx?.hideContinuous();
+    scene?.queueRender?.();
+    layer.clear();
     publish();
   });
   shotSelect.addEventListener("change", () => {
@@ -956,7 +1088,8 @@ export function attachValkyraFx({ wrap, api, model }) {
     overrides[`${state.name}|shot`] = shotSelect.value;
     saveStore(overrides);
     state.shot = shotSelect.value;
-    fired = new Set();
+    fx?.clear();
+    layer.clear();
     publish();
   });
   resetButton.addEventListener("click", () => {
@@ -980,5 +1113,6 @@ export function attachValkyraFx({ wrap, api, model }) {
     delete wrap.dataset.fxEffect;
     delete wrap.dataset.fxShot;
     delete wrap.dataset.fxClip;
+    delete wrap.dataset.fxMotionEvents;
   };
 }

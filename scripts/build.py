@@ -47,6 +47,7 @@ SCENE_LABELS={
     'rozlouceni':'Čtvrtá AI balí kufr a loučí se',
     'dcera':'Dcera má taky nápad',
     'armada':'Armáda hotových assetů',
+    'nexverserig':'Od návrhu k letu: kostra, klouby křídel a přistání v herní scéně',
     'slozite':'Složité na výstup, jednoduché na vstup',
     'hobitin':'Z dílny do rozsvíceného města: Hobitín, elfí svět a modelový vlak',
     'layastones':'Laya sbírá pět kamenů',
@@ -316,7 +317,7 @@ def render(slug,page):
         all_pages=json.loads((ROOT/'src/content.json').read_text('utf-8'))
         showcase=showcase.replace('<h3 class="project-showcase-gallery-title">',laya_decision_box(all_pages['blog']['laya_decision'])+'<h3 class="project-showcase-gallery-title">',1)
     if page.get('article'):
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=4"/><script type="module" src="assets/article-story.js?v=3"></script><script type="module" src="assets/article-scenes.js?v=9"></script><link rel="stylesheet" href="assets/quick-decision.css?v=1"/></head>')
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=4"/><script type="module" src="assets/article-story.js?v=3"></script><script type="module" src="assets/article-scenes.js?v=10"></script><link rel="stylesheet" href="assets/quick-decision.css?v=1"/></head>')
         parts=[]
         section=0
         for i,item in enumerate(page['article']):

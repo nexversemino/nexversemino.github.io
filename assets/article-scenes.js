@@ -624,15 +624,43 @@ function coffeeMug(ctx, x, y, angle, t, sip) {
   ctx.restore();
 }
 
-function coffeeHeel(ctx, x, y, angle, color) {
-  if(typeof chronicleHeel === 'function') {
-    chronicleHeel(ctx, x, y, 1, 98, color, angle);
-    return;
+// Seated pattern pieces: the jacket is centered on the moving torso, not on the chair.
+function coffeeJacket(ctx, hip, sh) {
+  const dx=hip[0]-sh[0], dy=hip[1]-sh[1], n=Math.hypot(dx,dy);
+  ctx.save();
+  ctx.translate(...sh);
+  ctx.rotate(-Math.atan2(dx,dy));
+  projectPolygon(ctx,[[-10,1],[-6,-4],[6,-4],[11,1],[9,9],[7,n-5],[10,n+1],
+    [1,n+3],[-1,n+1],[-10,n+2],[-8,n-6],[-9,9]],'#161d35','#627493');
+  projectPolygon(ctx,[[-5,-3],[0,9],[5,-3]],'#cbd8ee');
+  line(ctx,-7,0,-4,7,1.3,'#77c5c6');
+  line(ctx,7,0,4,8,1.5,'#77c5c6');
+  line(ctx,4,8,6,10,1.25,'#627b93');
+  line(ctx,6,10,1,16,1.25,'#627b93');
+  line(ctx,0,15,-.5,n-3,1.05,'#495f83');
+  line(ctx,-6,n-5,6,n-5,1.8,'#697c9e');
+  box(ctx,-2,n-6,4,2.5,'#7bd4c8',.6);
+  line(ctx,4,13,7,13,1.3,'#7bd4c8');
+  ctx.restore();
+}
+
+function coffeeTailoredJoint(ctx, start, bend, end, far) {
+  for(const [w,color] of [[far?9.1:10.1,far?'#354861':'#607797'],[far?7.3:8.1,far?'#161c30':'#202943']]){
+    line(ctx,...start,...bend,w,color);
+    line(ctx,...bend,...end,w-1.6,color);
   }
+  if(!far) line(ctx,bend[0]+1.6,bend[1]-1,end[0]+.5,end[1]-1,1,'#506480');
+}
+
+function coffeeHeel(ctx, x, y, angle, far) {
   ctx.save();
   ctx.translate(x,y);
   ctx.rotate(angle);
-  projectPolygon(ctx, [[-7,1],[-5,7],[-4,13],[-2,13],[-1,8],[6,9],[13,7],[13,5],[4,2],[1,-1]], '#201725', color);
+  const outline=far?'#5c6384':'#8592ad';
+  projectPolygon(ctx,[[-5,-3],[2,-3],[5,1],[9,3],[16,5],[18,7],[17,8],[10,8],
+    [5,6],[1,3],[-1,3],[-2,8],[-4,8],[-4,2]],far?'#15182b':'#242941',outline);
+  line(ctx,-3,7,-4,8,.95,outline);
+  line(ctx,8,4,14,6,1.25,far?'#78638e':'#d684ba');
   ctx.restore();
 }
 
@@ -644,19 +672,23 @@ const doom = {
     coffeeFurniture(ctx);
     coffeeMonitor(ctx,t);
     const rise = ease(seg(t, .32, 1.72));
-    const floating = Math.sin(t*4.4)*.7;
-    const hip = [215+4*rise, 168];
-    const sh = [lerp(211, 199, rise), lerp(138, 139, rise)];
-    const head = [sh[0]-4, sh[1]-17];
-    const backFoot = [lerp(229,286,rise),lerp(205,157,rise)+floating*.8];
-    const foreFoot = [lerp(246,299,rise),lerp(206,157,rise)+floating];
-    limb(ctx, hip[0]-1, hip[1], ...backFoot, 41, 38, -1, 6, '#3f5975');
-    limb(ctx, ...hip, ...foreFoot, 43, 40, -1, 7.3, C.cyan);
-    coffeeHeel(ctx,...backFoot,-.07*rise,'#aa589a');
-    coffeeHeel(ctx,...foreFoot,-.07*rise,C.pink);
-    limb(ctx, ...sh, sh[0]-16, 171, 22, 23, 1, 5, '#385572');
-    line(ctx, ...hip, ...sh, 8, C.cyan);
-    if(typeof chronicleUniform === 'function') chronicleUniform(ctx, hip, sh, 108, C.cyan);
+    const airborne = Math.sin(Math.PI*rise);
+    // Raise the shoes before moving them over the desk edge.
+    const lift = ease(seg(rise,0,.48));
+    const forward = ease(seg(rise,.38,1));
+    const hip = [214+4*rise, 167];
+    const sh = [lerp(210, 202, rise), lerp(137, 139, rise)];
+    const head = [sh[0]-3, sh[1]-17];
+    // Plant both heels on their surface when the move finishes (floor y=212, desk y=169).
+    const backFoot = [lerp(226,292,forward),lerp(GROUND-8,161,lift)-airborne*9];
+    const foreFoot = [lerp(250,318,forward),lerp(GROUND-8,161,lift)-airborne*12];
+    const heelAngle = -.23*airborne;
+    coffeeTailoredJoint(ctx,[hip[0]-3,hip[1]], [lerp(239,254,rise),lerp(173,157,rise)],backFoot,true);
+    coffeeHeel(ctx,...backFoot,heelAngle,true);
+    coffeeTailoredJoint(ctx,hip,[lerp(248,265,rise),lerp(177,154,rise)],foreFoot,false);
+    coffeeHeel(ctx,...foreFoot,heelAngle,false);
+    coffeeTailoredJoint(ctx,[sh[0]-5,sh[1]+4],[sh[0]-12,sh[1]+23],[sh[0]+3,169],true);
+    coffeeJacket(ctx,hip,sh);
     blonde(ctx, ...head, 12, 1);
     circle(ctx, ...head, 10.1, '#f5c69d', true);
     if(typeof blondeFringe === 'function') blondeFringe(ctx,...head,12,1);
@@ -668,10 +700,13 @@ const doom = {
     const tilt = -.39*sip;
     const gx = cup[0]+17*Math.cos(tilt), gy = cup[1]+17*Math.sin(tilt);
     const hand = [lerp(sh[0]+18,gx,tap),lerp(167,gy,tap)];
-    limb(ctx, ...sh, ...hand, 41, 36, 1, 6.4, C.cyan);
+    // A compact bent sleeve with an actual cuff, rather than a long exposed neon line.
+    const elbow = [sh[0]+7+tap*8,sh[1]+24-pickup*6];
+    coffeeTailoredJoint(ctx,[sh[0]+7,sh[1]+3],elbow,hand,false);
+    line(ctx,hand[0]-3,hand[1]-1,hand[0]-2,hand[1]+1.3,1.25,'#81cabf');
     glow(ctx,cup[0],cup[1]-17,37,'#d94c80',.15);
     coffeeMug(ctx,...cup,tilt,t,sip);
-    circle(ctx, hand[0], hand[1], 3.2, C.cyan, true);
+    circle(ctx, hand[0], hand[1], 3, '#f5c69d', true);
     if(sip>.7) {
       ctx.globalAlpha=(sip-.7)*3.3;
       circle(ctx,head[0]+7,head[1]+5,1.25,'#101728',true);
@@ -844,6 +879,229 @@ const dcera = {
 };
 
 /* ---------- scene: armada ---------- */
+
+/* ---------- scene: NexVerse, from a concept to motion ---------- */
+
+function nvrPoly(ctx, pts, fill, outline, weight = 1) {
+  ctx.beginPath();
+  pts.forEach(([x,y],i)=>i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.closePath();
+  ctx.fillStyle=fill;ctx.fill();
+  if (outline) {
+    ctx.strokeStyle=outline;ctx.lineWidth=weight;ctx.lineJoin='round';ctx.stroke();
+  }
+}
+
+function nvrGlow(ctx,x,y,r,color,alpha) {
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,'transparent');
+  ctx.save();ctx.globalAlpha*=alpha;ctx.fillStyle=g;
+  ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore();
+}
+
+function nvrWing(ctx,side,sweep,rig) {
+  ctx.save();ctx.scale(side,1);
+  const a=[13,-102], b=[43,-133-sweep*22], c=[83,-140-sweep*33], d=[109,-111-sweep*23];
+  const lower=[82,-76+sweep*16], mid=[62,-91+sweep*13], last=[45,-75+sweep*12], shoulder=[29,-86];
+  const m=ctx.createLinearGradient(22,-149,83,-82);
+  m.addColorStop(0,'#1b152d');m.addColorStop(.55,'#482b66');m.addColorStop(1,'#0f2743');
+  ctx.beginPath();ctx.moveTo(...a);ctx.quadraticCurveTo(22,-122-sweep*14,...b);
+  ctx.quadraticCurveTo(64,-152-sweep*36,...c);ctx.quadraticCurveTo(107,-143-sweep*23,...d);
+  ctx.quadraticCurveTo(91,-116-sweep*19,102,-91+sweep*4);
+  ctx.quadraticCurveTo(84,-111-sweep*9,...lower);
+  ctx.quadraticCurveTo(77,-99+sweep*7,...mid);ctx.quadraticCurveTo(57,-87+sweep*6,...last);
+  ctx.quadraticCurveTo(38,-99+sweep*9,...shoulder);ctx.closePath();
+  ctx.fillStyle=m;ctx.fill();ctx.strokeStyle='#b784ca';ctx.lineWidth=1.35;ctx.stroke();
+  for (const [q,r] of [[b,last],[b,mid],[c,lower],[c,[102,-91+sweep*4]],[a,shoulder]]) {
+    ctx.beginPath();ctx.moveTo(...q);ctx.quadraticCurveTo((q[0]+r[0])*.48+10,(q[1]+r[1])*.5-9,...r);
+    ctx.strokeStyle='#a867ae';ctx.lineWidth=.85;ctx.stroke();
+  }
+  for(const [x,y] of [b,c])circle(ctx,x,y,1.2,'#e1aeca',true);
+  if (rig>0) {
+    ctx.save();ctx.globalAlpha*=rig;
+    for(const [q,r] of [[a,b],[b,c],[c,d],[b,mid],[c,lower]]) {
+      line(ctx,...q,...r,2.1,'#613c50');line(ctx,...q,...r,1,'#ffcb71');
+    }
+    for(const [x,y] of [a,b,c,d,mid,lower]){
+      nvrGlow(ctx,x,y,7,'#ffc365',.55);
+      circle(ctx,x,y,2.4,'#fff0ae',true);
+      circle(ctx,x,y,.95,'#54314a',true);
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function nvrCharacter(ctx,x,y,s,{sweep=0,pose=0,rig=0,wingRig=0,land=0,lean=0}={}) {
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.rotate(lean);
+  nvrWing(ctx,-1,sweep-.08,wingRig*.87);
+  nvrWing(ctx,1,sweep+.05,wingRig);
+  const dark='#171c35', silver='#8185a6', border='#be9ed3', pink='#eb8fec', blue='#5ae3ef';
+  const flying=pose, tuck=land*5.5;
+  const pelvis=[0,-57+tuck], neck=[0,-106+tuck], sternum=[0,-93+tuck], waist=[0,-72+tuck], head=[0,-124+tuck];
+  const leftK=[-14-6*flying,-28+7*flying+tuck*.4], rightK=[13+5*flying,-27-5*flying+tuck*.4];
+  const leftA=[-16-3*flying,-3+11*flying],rightA=[14+2*flying,-3+4*flying];
+  const ls=[-15,-99+tuck],rs=[15,-99+tuck], le=[-27-9*flying,-76+9*flying+tuck],re=[26+9*flying,-76+13*flying+tuck];
+  const lw=[-24-11*flying,-58+10*flying+tuck],rw=[24+11*flying,-58+10*flying+tuck];
+  const cloth=ctx.createLinearGradient(-28,-88,27,-16);
+  cloth.addColorStop(0,'#553e67');cloth.addColorStop(.42,'#392b58');cloth.addColorStop(1,'#1a1734');
+  nvrPoly(ctx,[[-15,-87+tuck],[15,-87+tuck],[23,-21+8*flying],[17,-27], [4,-22+9*flying],[-14,-24],[-28,-16+12*flying]],cloth,'#996cae',1);
+  line(ctx,-16,-80+tuck,-24,-23+12*flying,1.1,'#ba80c0');
+  line(ctx,14,-78+tuck,21,-24+9*flying,1.15,'#744887');
+  const paintLeg=(q,k,a,f)=>{
+    line(ctx,...q,...k,11,dark);line(ctx,...k,...a,9.3,dark);
+    line(ctx,q[0]+f,q[1],k[0]+f,k[1],4,'#4e547e');
+    line(ctx,k[0]+f*.6,k[1]+2,a[0]+f*.6,a[1]-1,3.8,'#76768b');
+    nvrPoly(ctx,[[k[0]-5,k[1]-3],[k[0]+3,k[1]-5],[k[0]+6,k[1]+2],[k[0],k[1]+7],[k[0]-6,k[1]+2]],'#7784a6',border,.9);
+    nvrPoly(ctx,[[a[0]-5,a[1]-9],[a[0]+4,a[1]-9],[a[0]+4,a[1]-3],[a[0]+8*f,a[1]+3],[a[0]-4*f,a[1]+3],[a[0]-5,a[1]-1]],'#2a3152','#a49bbe',.95);
+  };
+  paintLeg([-7,pelvis[1]],leftK,leftA,-1);
+  paintLeg([7,pelvis[1]],rightK,rightA,1);
+  const paintArm=(q,k,a,f)=>{
+    line(ctx,...q,...k,9,dark);line(ctx,...k,...a,8,dark);
+    line(ctx,q[0]+f*2,q[1]+2,k[0]+f*2,k[1],4.6,'#62698c');
+    line(ctx,k[0]+f*1.6,k[1]+1,a[0]+f*1.6,a[1],4,'#8294a8');
+    nvrPoly(ctx,[[q[0]-7,q[1]-3],[q[0]+1,q[1]-8],[q[0]+7,q[1]-1],[q[0]+4,q[1]+6],[q[0]-4,q[1]+8]],'#687493',border,1);
+    circle(ctx,...a,4,'#4b546f',true);
+    line(ctx,a[0]-2,a[1]-2,a[0]+3,a[1]-3,.75,'#adbacf');
+  };
+  paintArm(ls,le,lw,-1);paintArm(rs,re,rw,1);
+  ctx.save();ctx.translate(0,tuck);
+  line(ctx,0,-103,0,-84,12,'#452e49');
+  nvrPoly(ctx,[[-17,-99],[-8,-105],[0,-102],[8,-105],[17,-99],[14,-84],[10,-76],[12,-64],[0,-58],[-12,-64],[-10,-76],[-14,-84]],'#414666',border,1.2);
+  nvrPoly(ctx,[[-13,-96],[-7,-100],[0,-94],[7,-100],[13,-96],[11,-87],[0,-82],[-11,-87]],silver,'#d7c6db',.8);
+  nvrPoly(ctx,[[-8,-81],[0,-77],[8,-81],[8,-72],[0,-68],[-8,-72]],'#747b99','#aaaaad',.75);
+  nvrPoly(ctx,[[-15,-64],[15,-64],[13,-59],[4,-58],[0,-55],[-4,-58],[-13,-59]],'#ad83a2','#dfb2b4',.9);
+  nvrPoly(ctx,[[-4,-61],[4,-61],[7,-54],[0,-50],[-7,-54]],'#344b69',blue,.85);
+  nvrPoly(ctx,[[0,-97],[4,-93],[0,-87],[-4,-93]],pink,'#ffe7f9',.85);
+  nvrGlow(ctx,0,-93,13,'#ed6eeb',.43);
+  // Hood, stylized visor and hair keep the fantasy figure fully clothed.
+  nvrPoly(ctx,[[-14,-114],[-12,-134],[-5,-144],[1,-146],[9,-141],[16,-131],[16,-114],[10,-105],[-10,-105]],'#241e3c','#bd94d7',1.25);
+  nvrPoly(ctx,[[-9,-129],[-5,-134],[6,-133],[10,-128],[8,-116],[2,-111],[-3,-111],[-9,-118]],'#d2a8b7','#e7c7d6',.8);
+  nvrPoly(ctx,[[-10,-131],[-1,-139],[9,-135],[12,-126],[4,-129],[-2,-127],[-10,-124]],'#e4cae5','#fff0ff',.85);
+  nvrPoly(ctx,[[9,-129],[13,-126],[14,-112],[9,-108],[6,-115]],'#ccb4d5','#e7c8e8',.8);
+  line(ctx,-7,-124,7,-124,1.8,'#342842');
+  line(ctx,-5,-124,-2,-124,.9,blue);line(ctx,3,-124,6,-124,.9,blue);
+  line(ctx,-1,-117,4,-117,.7,'#8e5e78');
+  ctx.restore();
+  if(rig>0) {
+    ctx.save();ctx.globalAlpha*=rig;
+    const bs=[[head,neck],[neck,sternum],[sternum,waist],[waist,pelvis],[ls,sternum],[sternum,rs],[ls,le],[le,lw],[rs,re],[re,rw],[pelvis,leftK],[leftK,leftA],[pelvis,rightK],[rightK,rightA]];
+    for (const [a,b] of bs){
+      line(ctx,...a,...b,3,'#163a56');line(ctx,...a,...b,1.1,'#67f6f7');
+    }
+    for(const [a,b] of [head,neck,sternum,waist,pelvis,ls,rs,le,re,lw,rw,leftK,rightK,leftA,rightA]){
+      nvrGlow(ctx,a,b,7,'#71ffff',.46);circle(ctx,a,b,2.5,'#c7ffff',true);circle(ctx,a,b,1.03,'#24627a',true);
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function nvrTitle(ctx, words, x, y, color) {
+  ctx.font='700 15px '+MONO;
+  const w=Math.ceil(ctx.measureText(words).width)+19;
+  box(ctx,x,y-10,w,21,'#11101f',5);
+  strokeBox(ctx,x+.5,y-9.5,w-1,20,5,color,1);
+  txt(ctx,words,x+w/2,y+.6,15,color);
+}
+
+function nvrWorkshop(ctx,t) {
+  const base=ctx.createLinearGradient(0,0,640,260);
+  base.addColorStop(0,'#0e1227');base.addColorStop(1,'#131020');
+  box(ctx,0,0,640,260,base,0);
+  box(ctx,30,43,580,191,'#151326',10);
+  strokeBox(ctx,30,43,580,191,10,'#464061',1);
+  const p=ease(seg(t,1.25,2.85)),r=ease(seg(t,2.62,3.72)),w=ease(seg(t,3.35,4.35));
+  box(ctx,46,57,351,153,'#100e21',4);
+  const gg=ctx.createRadialGradient(207,123,6,207,123,165);
+  gg.addColorStop(0,'#442d56');gg.addColorStop(.56,'#1b2543');gg.addColorStop(1,'#100e20');
+  box(ctx,48,59,347,149,gg,4);
+  ctx.save();ctx.globalAlpha*=.25* p;
+  for(let i=61;i<395;i+=14)line(ctx,i,61,i,207,.6,'#8596c0');
+  for(let i=62;i<207;i+=14)line(ctx,47,i,394,i,.6,'#8596c0');
+  ctx.restore();
+  line(ctx,50,207,394,207,1,'#60517b');
+  const pulse=ease(seg(t,4.35,5.25)),beat=Math.sin((t-4.45)*5);
+  nvrCharacter(ctx,202,199, .93 + .03*p,{sweep:pulse*beat*.62,pose:pulse*.28,rig:r*(1-.2*pulse),wingRig:w,lean:pulse*.05*beat});
+  const entries=[['01','Návrh postavy','#de97e5'],['02','Kostra a klouby','#70eef0'],['03','Rozpohybování','#f5bd70']];
+  entries.forEach(([num,label,c],i)=>{
+    const y=77+i*44,on=i===0||(i===1?p>.38:pulse>.28);
+    box(ctx,412,y-15,182,32,on?'#211d37':'#19172b',5);
+    strokeBox(ctx,412,y-15,182,32,5,on?c:'#3e3558',1);
+    txt(ctx,num,427,y,12,on?c:'#857e9a');
+    txt(ctx,label,442,y,13,on?'#eff0ff':'#a19bbb','left');
+  });
+  const a=413+166*seg(t,0,5.4);
+  line(ctx,413,204,579,204,2,'#494264');line(ctx,413,204,a,204,2,'#61e0e9');
+  if(w>.45)txt(ctx,'Křídla mají vlastní klouby',219,222,12,'#ffe094');
+  nvrTitle(ctx,'NexVerse · po vygenerování',30,21,'#7cebfa');
+}
+
+function nvrGame(ctx,t) {
+  const bg=ctx.createLinearGradient(0,0,0,260);
+  bg.addColorStop(0,'#13102a');bg.addColorStop(.63,'#30244a');bg.addColorStop(1,'#18182a');
+  box(ctx,0,0,640,260,bg,0);
+  nvrGlow(ctx,359,132,165,'#9b69a2',.27);
+  for(let i=0;i<32;i++){
+    const x=(i*93+10)%637,y=(i*71+4)%161;
+    circle(ctx,x,y,i%5===0?1.12:.64,i%5===0?'#ead3ee':'#7f7395',true);
+  }
+  nvrPoly(ctx,[[0,183],[55,140],[101,154],[145,117],[173,146],[210,113],[268,174],[293,151],[338,177],[389,119],[435,151],[456,129],[490,153],[537,131],[565,164],[620,122],[640,147],[640,224],[0,224]],'#292642');
+  nvrPoly(ctx,[[0,187],[58,177],[100,196],[157,178],[201,193],[265,176],[327,190],[396,176],[448,194],[514,184],[554,172],[604,181],[640,171],[640,260],[0,260]],'#211d37');
+  const floor=ctx.createLinearGradient(0,183,0,252);
+  floor.addColorStop(0,'#35314f');floor.addColorStop(1,'#1a172b');
+  nvrPoly(ctx,[[48,234],[116,202],[235,190],[465,191],[581,210],[628,259],[8,259]],floor,'#56456a',1);
+  for(const [a,b] of [[63,135],[110,153],[500,151],[553,129],[599,154]]) {
+    nvrPoly(ctx,[[a-9,197],[a-6,b],[a+9,b-11],[a+15,197]],'#322949','#6d535f',.82);
+    nvrPoly(ctx,[[a-6,b+1],[a+10,b-8],[a+14,b+1],[a-4,b+8]],'#65516f','#97798b',.72);
+    for(let i=0;i<4;i++)line(ctx,a-3,b+18+i*9,a+(i%2?7:10),b+15+i*9,.65,'#805f76');
+  }
+  const up=ease(seg(t,5.62,7.15)),down=ease(seg(t,7.85,9.42));
+  const xc=lerp(240,322,ease(seg(t,5.65,8.52)));
+  const yc=216-70*up*(1-down);
+  const ring=ease(seg(t,5.92,7.12))*(1-.26*ease(seg(t,9.35,10.7)));
+  nvrGlow(ctx,322,218,87,'#946bf3',.21*ring);
+  ctx.save();ctx.translate(322,216);ctx.scale(1,.27);
+  ctx.globalAlpha*=.88*ring;
+  for(const [rad,c] of [[75,'#a37dff'],[63,'#e4adf2'],[47,'#7643a8']]) {
+    ctx.beginPath();ctx.arc(0,0,rad,0,Math.PI*2);ctx.strokeStyle=c;ctx.lineWidth=1.75;ctx.stroke();
+  }
+  for(let i=0;i<12;i++){
+    ctx.save();ctx.rotate(i*Math.PI/6+t*.07);
+    line(ctx,54,0,61,0,1.7,'#ffd9fc');
+    line(ctx,55,-4,59,0,1.25,'#ffc1fc');
+    line(ctx,57,0,55,4,1.25,'#c5adff');
+    ctx.restore();
+  }
+  ctx.restore();
+  const fly=up*(1-down);
+  const hit=Math.sin(seg(t,9.1,10.08)*Math.PI)*.82;
+  const fall=ease(seg(t,9.18,10.65));
+  nvrCharacter(ctx,xc,yc,.99-fly*.12,{sweep:fly*.74*Math.sin((t-5.7)*7)+(1-fly)*.13,pose:fly,land:hit,lean:fly*.10*Math.cos(t*2)});
+  if(fall>0&&fall<1) {
+    for(let i=0;i<20;i++){
+      const sign=i%2?1:-1,d=.25+((i*37)%85)/100;
+      const x=xc+sign*(8+73*fall)*d,y=215-(7+34*Math.sin(fall*Math.PI))*d+((i%5)-2);
+      nvrGlow(ctx,x,y,6+6*fall,i%4===0?'#dca27d':'#dda4cd',.30*(1-fall));
+      ctx.save();ctx.globalAlpha*=(1-fall)*.62;
+      circle(ctx,x,y,1.1+d*.7,'#e6bfdb',true);ctx.restore();
+    }
+  }
+  nvrTitle(ctx,t<9.36?'Ve scéně · let':'Ve scéně · měkké přistání',30,21,'#ffc47b');
+}
+
+const nexverserig = {
+  dur: 10.9,
+  poster: 4.18,
+  draw(ctx,t) {
+    const cut=ease(seg(t,5.2,5.9));
+    if(cut<1)nvrWorkshop(ctx,t);
+    if(cut>0){
+      ctx.save();ctx.globalAlpha=cut;nvrGame(ctx,t);ctx.restore();
+    }
+  }
+};
 
 const ARMADA_UNITS = [
   // Armor profile, face sensor, antenna, frame width, chest insignia, status glow.
@@ -2449,7 +2707,7 @@ const pripitek = {
   }
 };
 
-const SCENES = { firma, doom, napad, dcera, armada, slozite, layastones, layakolo, sonnet, milokosik, rozlouceni, projektyzatim, hobitin, pripitek };
+const SCENES = { firma, doom, napad, dcera, armada, slozite, layastones, layakolo, sonnet, milokosik, rozlouceni, projektyzatim, hobitin, pripitek, nexverserig };
 
 /* ---------- engine ---------- */
 

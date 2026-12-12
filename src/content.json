@@ -21,7 +21,7 @@
       ],
       [
         "MILO",
-        "Nákupní asistent pro úsporu času, hlasové ovládání, přístupnost a hledání slev. Ve vývoji a testování.",
+        "Nákupní asistent pro Tesco Online. Čte s vámi letáky, upozorní na docházející zásoby a porovná nabídky včetně dopravy.",
         "/milo/"
       ],
       [
@@ -682,25 +682,29 @@
   },
   "milo": {
     "title": "MILO",
-    "description": "Český nákupní asistent ve vývoji. Lokální prototyp ukazuje zkušební košík a přehled zásob; skutečné nákupy ani platby nespouští.",
+    "description": "MILO je český nákupní asistent. Samostatně vyřizuje povolené nákupy v Tesco Online, čte letáky, hlídá zásoby a porovnává cenu včetně dopravy.",
     "lines": [
       "Méně hledání.",
       "Více času."
     ],
-    "eyebrow": "MILO · ve vývoji",
+    "eyebrow": "MILO · testovací provoz",
     "heading": "Nákupy s menší <em class=\"text-neon-gradient\">námahou</em>",
     "cards": [
       [
-        "Zkušební košík",
-        "V místním prototypu si sestavíte košík, projdete cenu s dopravou a vyzkoušíte potvrzení bez platby."
+        "Nákup v Tesco Online",
+        "MILO umí povolený nákup vyřídit samostatně: najít zboží, sestavit košík a využít Clubcard i dostupné kupóny."
       ],
       [
-        "Hlas a přístupnost",
-        "Připravujeme hlasové ovládání v češtině a čitelnější přehled nabídek."
+        "Akce a letáky",
+        "MILO prochází akce a díky modelu, který rozumí obrazu i textu (VLM), s vámi může projít i obrázkový leták, přečíst ceny a porovnat balení."
       ],
       [
-        "Zásoby a slevy",
-        "Zkoušíme přehled zásob a odhad, co bude potřeba doplnit. Porovnání skutečných obchodů je další krok."
+        "Zásoby hlídá za vás",
+        "S vaším souhlasem si projde historii nákupů v Tescu a odhadne, kdy asi dojde opakovaně kupované zboží, třeba pleny nebo kojenecké mléko. Ozve se sám."
+      ],
+      [
+        "Cena i s dopravou",
+        "MILO hledá na internetu nejlevnější dostupnou nabídku stejného produktu a porovnává konečnou cenu včetně dopravy. Když najde výhodnější e-shop, upozorní vás. Nakoupí tam jen po vašem povolení."
       ]
     ],
     "split": [
@@ -709,58 +713,65 @@
       "MILO vzniká z praktické potřeby: nechat si pomoci s opakovaným hledáním a ovládáním nákupních webů. Tato stránka představuje projekt; neobjednává zboží ani nepřijímá platby."
     ],
     "workflow": [
-      "potřeba → hledání nabídky",
-      "hlas → přístupnější ovládání",
-      "vývoj → testování → další krok"
+      "historie nákupů → odhad, co brzy dojde",
+      "upozornění → srovnání stejného zboží i s dopravou",
+      "ověření varianty → nákup v rámci povolení"
     ],
     "stats": [
-      "AI",
-      "vlastní nástroje",
-      "PC",
-      "lokální projekty",
-      "Vy",
-      "vlastní nápady"
+      "Tesco Online",
+      "Clubcard a kupóny",
+      "Letáky",
+      "čtení obrázků i textu",
+      "Zásoby",
+      "upozornění předem"
     ],
     "cta": "Poznat MILO",
     "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám.",
     "showcase": {
-      "label": "Lokální prototyp · bez skutečných plateb",
-      "intro": "MILO vzniká pro chvíle, kdy chcete zjistit, co se vyplatí, a nechcete kvůli tomu procházet pět e-shopů. Záměrem je usnadnit přípravu nákupu i samotné čtení nabídek.",
+      "label": "Nákupní asistent · v testování",
+      "intro": "Takhle by se MILO mohl ozvat: „Pleny vám podle posledních nákupů nejspíš brzy dojdou. Stejné balení jsem našel v jiném e-shopu levněji i s dopravou. Sedí ještě velikost 4, nebo se mám podívat po větší?“",
       "now": [
         [
-          "Košík v češtině",
-          "V místním prototypu můžete přidávat a odebírat zboží, zkontrolovat součet včetně simulované dopravy a potvrdit zkušební objednávku."
+          "Tesco Online s Clubcard",
+          "Běžné online nákupy jsou zatím ověřené v Tescu. MILO využívá Clubcard a při nákupu zohledňuje dostupné kupóny."
         ],
         [
-          "Zásoby a oblíbené položky",
-          "Prototyp vede zkušební přehled zásob, oblíbených položek a předchozích objednávek. Zkoušíme odhad, kdy bude potřeba doplnit zásoby."
+          "Akce, letáky a historie",
+          "Při procházení letáku s vámi pracuje s obrázky i textem. Z historie objednávek v Tescu může po vašem souhlasu odhadnout, kdy budou potřeba další zásoby."
         ],
         [
-          "Bez přístupu k platbám",
-          "Ukázka pracuje s testovacími daty. Neobjednává ve skutečných obchodech a není veřejně dostupnou službou."
+          "Nákup i v jiném e-shopu",
+          "Pokud je stejné zboží jinde levnější i s dopravou, MILO vám ukáže, kde a za kolik. Objednávku v jiném e-shopu může vyřídit až po vašem výslovném povolení."
+        ],
+        [
+          "Otestovaná platba",
+          "Při testování plateb jsme zatím vyzkoušeli pouze mBank eKartu. Jiné karty ani banky zatím nemáme ověřené."
         ]
       ],
       "next": [
         [
-          "Hlas a čitelnost",
-          "České hlasové ovládání a přehledné čtení letáků mají pomoct i lidem, kterým běžné e-shopy nevyhovují."
+          "Hlas a přístupnost",
+          "Dál ladíme české hlasové ovládání a čitelnost, aby se v nabídkách dobře orientovalo i lidem, kterým běžné e-shopy nevyhovují."
         ],
         [
-          "Srovnání včetně dopravy",
-          "Připojit a ověřit reálné nabídky, aby šlo porovnat celou cenu nákupu, ne jen cenu jedné položky."
-        ],
-        [
-          "Historie jen se souhlasem",
-          "Učit se ze skutečných nákupů jen po souhlasu. Upozornění má v náhledu zůstat neutrální a případné automatické objednávání má být volitelné."
+          "Další obchody a platby",
+          "Automatický nákupní postup zatím ověřujeme v Tesco Online. Podporu dalších obchodů a platebních metod rozšiřujeme postupně."
         ]
       ],
       "shots": [
         [
-          "/assets/presentation/milo-kosik.webp",
-          "Český zkušební košík v aplikaci MILO, označený bez plateb",
-          "MILO: zkušební košík v lokálním prototypu.",
+          "/assets/presentation/milo-kosik-light.webp",
+          "Skutečné rozhraní MILA, světlý režim, ukázkový košík s cenou včetně dopravy",
+          "Světlý režim MILA. Ukázkový košík bez skutečné objednávky.",
           1440,
-          960
+          940
+        ],
+        [
+          "/assets/presentation/milo-kosik-dark.webp",
+          "Skutečné rozhraní MILA, tmavý režim, ukázkový košík s cenou včetně dopravy",
+          "Tmavý režim MILA. Ukázkový košík bez skutečné objednávky.",
+          1440,
+          940
         ]
       ],
       "link": [

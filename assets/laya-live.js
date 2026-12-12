@@ -1,7 +1,8 @@
 import {livePicture, liveSessionId, paintPicture} from './laya-picture-feed.js?v=smooth-1';
+import {offlineFlyover} from './laya-offline-flyover.js?v=1';
 for (const badge of document.querySelectorAll('[data-live-status]')) {
   const box = badge.closest('.laya-live-frame');
-  const poster = box?.querySelector('.laya-live-game');
+  const poster = box?.querySelector('img.laya-live-game');
   if (!poster) continue;
   const canvas = document.createElement('canvas');
   canvas.className = 'laya-live-game laya-live-canvas';
@@ -14,7 +15,9 @@ for (const badge of document.querySelectorAll('[data-live-status]')) {
   const ping = new URL('/api/ping.php', endpoint);
   ping.searchParams.set('s', liveSessionId());
   let visible = false, running = false, lastPing = 0, timer = 0;
-  let online = false, lastOnlineAt = -Infinity;
+  let online = false, lastOnlineAt = -Infinity, checked=false, videoFailed=false;
+  const offline=offlineFlyover(box.querySelector('.laya-live-flyover'),{autoplay:true,
+    button:box.parentElement.querySelector('[data-offline-pause]'),onError:()=>{videoFailed=true;updateBadge()}});
   const player = livePicture({
     paint: image => paintPicture(canvas, image),
     availability: show => { canvas.hidden = !show; updateBadge(); },
@@ -22,10 +25,12 @@ for (const badge of document.querySelectorAll('[data-live-status]')) {
   });
   function updateBadge() {
     const live = player.fresh();
+    offline.show(checked && visible && !document.hidden && !online && !player.shown());
     badge.classList.toggle('is-live', live);
     badge.textContent = live ? 'Živě z původní hry' :
       player.shown() ? 'Obnovuji živý obraz…' :
-      online ? 'Laya hraje · čekám na obraz' : 'Laya je offline · snímek ze hry';
+      online ? 'Laya hraje · čekám na obraz' : !checked ? 'Připojuji živý náhled…' :
+      videoFailed ? 'Laya je offline · snímek ze hry' : 'Laya je offline · záznam ze hry';
   }
   async function loop() {
     if (running || !visible || document.hidden) return;
@@ -44,6 +49,7 @@ for (const badge of document.querySelectorAll('[data-live-status]')) {
         player.update(s.core);
       }
     } catch { /* A dropped poll holds the last decoded frame. */ }
+    checked = true;
     online = performance.now() - lastOnlineAt < 8000;
     if (!online) player.clear();
     updateBadge();
@@ -53,10 +59,10 @@ for (const badge of document.querySelectorAll('[data-live-status]')) {
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     clearTimeout(timer);
-    if (visible) loop(); else {player.clear(); lastPing=0;}
+    if (visible) loop(); else {player.clear(); offline.show(false); lastPing=0;}
   }, {rootMargin:'100px'}).observe(box);
   document.addEventListener('visibilitychange', () => {
     clearTimeout(timer);
-    if (!document.hidden) {lastPing=0; loop();} else player.clear();
+    if (!document.hidden) {lastPing=0; loop();} else {player.clear(); offline.show(false);}
   });
 }

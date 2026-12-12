@@ -133,10 +133,11 @@ def presentation(p):
 def live_card(l):
     return ('<a class="laya-live-frame" href="%s" aria-label="%s">'
             '<img class="laya-live-game" src="%s" alt="Náhled hry Laya World" width="640" height="360" decoding="async"/>'
+            '<video class="laya-live-game laya-live-flyover" data-src="/svet/media/zimni-prelet.mp4" poster="%s" width="640" height="360" preload="none" muted playsinline loop aria-hidden="true" hidden></video>'
             '<span class="laya-live-badge" data-live-status="%s">%s</span>'
             '<span class="laya-live-caption">%s</span></a>'
             %(escape(l['link'],quote=True),escape(l['button'],quote=True),escape(l['poster'],quote=True),
-              escape(l['status_url'],quote=True),escape(l['badge']),escape(l['caption'])))
+              escape(l['poster'],quote=True),escape(l['status_url'],quote=True),escape(l['badge']),escape(l['caption'])))
 
 
 def live_preview(l):
@@ -280,14 +281,14 @@ def render(slug,page):
     split=template('split',eyebrow=page['split'][0],heading=page['split'][1],text=escape(page['split'][2]),workflow=escape('\n'.join(page['workflow'])))
     live=''
     if page.get('live'):
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/laya-live.css?v=smooth-1"/><script type="module" src="assets/laya-live.js?v=smooth-1"></script></head>')
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/laya-live.css?v=flyover-1"/><script type="module" src="assets/laya-live.js?v=flyover-1"></script></head>')
         live=live_preview(page['live'])
         if slug == 'laya':
             head=re.sub(r'<link[^>]*href="assets/hero-(?:CWIhvXXv[.]png|video[.]css[^"]*)"[^>]*>', '', head)
-            head=head.replace('https://morfiai.eu/assets/hero-CWIhvXXv.png','https://morfiai.eu/svet/media/nahled.jpg')
+            head=head.replace('https://morfiai.eu/assets/hero-CWIhvXXv.png','https://morfiai.eu'+page['live']['poster'])
             marker='<div class="relative min-h-[60vh] overflow-hidden">'
             assert hero.count(marker)==1 and hero.endswith('</section>')
-            hero=hero.split(marker,1)[0]+'<div id="zivy-svet" class="laya-live laya-live-hero">'+live_card(page['live'])+'</div></section>'
+            hero=hero.split(marker,1)[0]+'<div id="zivy-svet" class="laya-live laya-live-hero">'+live_card(page['live'])+'<button type="button" class="laya-offline-button" data-offline-pause hidden>Přehrát záznam</button></div></section>'
     dl=''
     if page.get('downloads'):
         head=head.replace('</head>','<link rel="stylesheet" href="assets/downloads.css?v=1"/></head>')

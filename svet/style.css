@@ -123,3 +123,6 @@ body.original-picture .panel, body.original-picture .panel-toggle, body.original
   .local-weather { top: 62px; }
   body:not(.embed):not(.original-picture):has(.local-weather:not([hidden])) #picture-controls { top: 124px; }
 }
+
+.sleeping-still[hidden]{display:none}
+.sleeping{overflow-y:auto}

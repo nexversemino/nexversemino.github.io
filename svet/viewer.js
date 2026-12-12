@@ -1,3 +1,4 @@
+import {offlineFlyover} from '../assets/laya-offline-flyover.js?v=1';
 import {livePicture, paintPicture} from '../assets/laya-picture-feed.js?v=smooth-1';
 import {localWeatherSummary, weatherName} from './live-weather.js?v=1';
 // Laya World · živý svět – prohlížeč pro diváky.
@@ -364,6 +365,7 @@ const pictureView = $('game-picture');
 const pictureFrame = $('game-frame');
 const pictureToggle = $('picture-mode');
 const fullscreen = $('picture-fullscreen');
+const offlineTour=offlineFlyover($('offline-flyover'),{onError:()=>{$('offline-poster').hidden=false;}});
 function applyPictureView() {
   $('picture-controls').hidden = !available;
   pictureView.hidden = !(available && preferOriginal);
@@ -390,6 +392,8 @@ function setStatus(text, online) { $('status').className = 'status ' + (online ?
 function renderStatus(disconnected = false) {
   setStatus(state.online ? 'Laya je vzhůru · živě' : disconnected ? 'Nedostupné' : 'Laya spí', state.online);
   $('sleeping').hidden = state.online;
+  offlineTour.show(!state.online,!document.hidden);
+  if (!$('offline-flyover').hidden) $('offline-poster').hidden=true;
   renderLocalWeather();
   $('viewers').textContent = state.online ? `${state.viewers} ${state.viewers === 1 ? 'divák' : state.viewers < 5 ? 'diváci' : 'diváků'}` : '';
 }

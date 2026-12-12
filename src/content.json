@@ -808,14 +808,14 @@
     "live": {
       "eyebrow": "Živý svět",
       "heading": "Laya právě <em class=\"text-neon-gradient\">rozhoduje</em>",
-      "text": "Když Laya hraje, její přenos vidíš nahoře. Kliknutím na živý náhled ho otevřeš ve větším zobrazení.",
-      "poster": "/svet/media/nahled.jpg",
+      "text": "Když Laya hraje, její přenos vidíš nahoře. Když je offline, můžeš si pustit záznam přeletu ze hry. Kliknutím na náhled otevřeš větší zobrazení.",
+      "poster": "/svet/media/zimni-prelet.jpg",
       "status_url": "https://live.morfiai.eu/state/state.json",
       "badge": "Připojuji živý náhled…",
       "caption": "Sledovat živý svět →",
       "link": "/svet/",
       "button": "Otevřít živý svět",
-      "note": "Když je přenos offline, náhled ukáže jen statický snímek ze hry."
+      "note": "Když je přenos offline, náhled ukáže označený záznam přeletu ze hry. Jakmile Laya zase hraje, přepne zpět na živý obraz."
     },
     "split": [
       "Průběžný vývoj",
@@ -847,7 +847,7 @@
         ],
         [
           "Webový náhled",
-          "Živý náhled ukazuje původní hru z počítače. Když je vypnutý, uvidíš označený statický snímek."
+          "Živý náhled ukazuje původní hru z počítače. Když není online, vystřídá jej označený záznam ze hry."
         ],
         [
           "Zkušební interakce",

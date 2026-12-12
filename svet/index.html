@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MORFIAI">
 <link rel="canonical" href="https://morfiai.eu/svet/">
-<link rel="stylesheet" href="style.css?v=laya-smooth-1">
+<link rel="stylesheet" href="style.css?v=laya-flyover-1">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -75,12 +75,13 @@
   <div class="sleeping-card">
     <div class="moon">☾</div>
     <h1>Laya právě spí</h1>
-    <img class="sleeping-still" src="media/nahled.jpg" alt="Statický snímek ze hry Laya World" width="640" height="360" decoding="async">
-    <p>Svět běží, jen když je zapnutý počítač, na kterém žije. Stránka se připojí sama, jakmile se Laya probudí.</p>
+    <img id="offline-poster" class="sleeping-still" src="media/zimni-prelet.jpg" alt="Vánoční strom ve hře Laya World" width="640" height="360" decoding="async">
+    <video id="offline-flyover" class="sleeping-still" data-src="media/zimni-prelet.mp4" poster="media/zimni-prelet.jpg" width="640" height="360" preload="none" muted playsinline controls aria-label="Záznam ze hry Laya World" hidden></video>
+    <p>Mezitím se podívej na záznam ze hry. Jakmile Laya zase hraje, stránka sama přepne na živý přenos.</p>
   </div>
 </div>
 
-<script type="module" src="viewer.js?v=laya-smooth-1"></script>
+<script type="module" src="viewer.js?v=laya-flyover-1"></script>
 <details id="laya-task-dock" class="task-dock">
   <summary>Dát Laye úkol</summary>
   <div class="task-sheet">

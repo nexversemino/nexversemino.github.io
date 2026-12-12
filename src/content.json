@@ -454,7 +454,7 @@
       ],
       [
         "Rozdělte práci",
-        "Z většího zadání vznikne plán s kroky a rolemi. Ve frontě vidíte, co běží, co čeká a co vyžaduje vaši pozornost."
+        "Command Center větší zadání automaticky rozdělí na úlohy a u podporovaných úloh vybírá vhodné dostupné modely. Ve frontě vidíte, co běží, co čeká a co vyžaduje vaši pozornost."
       ],
       [
         "Zapojte druhý počítač",
@@ -555,7 +555,7 @@
         [
           "03",
           "Zadejte cíl",
-          "plán a role pro jednotlivé kroky"
+          "automatické rozdělení na úlohy"
         ],
         [
           "04",
@@ -611,9 +611,10 @@
         },
         {
           "title": "Agenti a fronta úloh",
-          "lead": "Ze zadání vytvořte postup, jehož jednotlivé kroky můžete sledovat.",
+          "lead": "Zadáte jeden cíl. Command Center ho automaticky rozdělí na jednotlivé úlohy a jejich průběh uvidíte ve frontě.",
           "points": [
-            "Větší úkol rozdělíte na plánování, provedení a kontrolu. U podporovaných integrací můžete pro různé role použít různé agenty.",
+            "U podporovaných úloh si připojené modely práci rozdělí automaticky podle toho, který se pro daný krok nejlépe hodí. Přednost může dostat model trénovaný nebo dotrénovaný právě na ten typ práce.",
+            "Pokud vhodný model právě není dostupný, Command Center může úlohu přidělit jinému dostupnému modelu, který ji zvládne.",
             "Ve frontě vidíte rozpracované, čekající i hotové kroky a dostanete se k výsledku.",
             "Nastavení nástrojů a kontrol je samostatné pro každý projekt. Úkoly, které čekají na jiné kroky, tak zůstávají dohledatelné."
           ]

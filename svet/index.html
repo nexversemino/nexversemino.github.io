@@ -31,9 +31,13 @@ html,body {overflow:auto}
 .world-foes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
 .world-villain {margin:0;text-align:left}
 @media (max-width:640px) {.world-foes {grid-template-columns:1fr}}
-.world-villain img{display:block;width:100%;height:auto;border-radius:.5rem;border:1px solid var(--line)}
+.world-city-loop{margin:1rem 0 1.4rem;scroll-margin-top:4rem}
+.world-villain video{background:#000}
+.world-foes video{aspect-ratio:8/5;object-fit:contain}
+.world-villain img,.world-villain video{display:block;width:100%;height:auto;border-radius:.5rem;border:1px solid var(--line)}
 .world-villain figcaption{padding:.75rem 0;color:var(--muted)}
 </style>
+<script type="module" src="/assets/laya-motion.js?v=1"></script>
 </head>
 <body>
 <header class="bar">
@@ -43,7 +47,12 @@ html,body {overflow:auto}
 <main class="sleeping" aria-labelledby="training-title">
   <div class="sleeping-card">
     <h1 id="training-title">Laya je offline, dotrénovávám modely</h1>
-    <p>Živý přenos je vypnutý, protože právě dotrénovávám AI modely. Mezitím se můžete podívat na přelet vybranými místy hry.</p>
+    <p>Živý přenos je vypnutý, protože právě dotrénovávám AI modely. Mezitím se můžete podívat na krátký záběr Abyssarionu nebo celý přelet vybranými místy.</p>
+    <figure class="world-villain world-city-loop" id="abyssarion">
+      <video data-preview-loop controls playsinline muted loop preload="none" width="832" height="468" poster="/svet/media/abyssarion-smycka.jpg" aria-label="Abyssarion, přelet kolem mrakodrapů"><source src="/svet/media/abyssarion-smycka.mp4" type="video/mp4"/><a href="/svet/media/abyssarion-smycka.mp4">Otevřít animovanou ukázku</a></video>
+      <figcaption>Abyssarion: krátký záběr z přeletu přímo ve hře.</figcaption>
+    </figure>
+    <h2 class="world-full-flyover-title">Celý přelet vybranými místy</h2>
     <video id="offline-flyover" class="sleeping-still" src="media/vybrana-mesta-fullhd.mp4" poster="media/vybrana-mesta-fullhd.jpg" width="640" height="360" preload="none" playsinline controls aria-label="Přelet vybranými místy hry Laya World"></video>
     <p>Záznam ze skutečné hry. <a href="/laya/">Více o Laya World</a></p>
     <section class="world-backstory" aria-labelledby="jak-svet-vznikl">
@@ -55,13 +64,13 @@ html,body {overflow:auto}
       <p>Když Laya při pátrání zrovna nemá stopu, může cestou provést návštěvníky městy, ukázat, co kde najdou, a vyprávět, co na těch místech vznikalo. Jakmile chytí stopu, pátrání má přednost.</p>
     </section>
     <div class="world-foes">
-    <figure class="world-villain">
-      <img src="/svet/media/hlubinny-pozirac.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Hlubinný požírač, hadovitý tvor s ostnatou hlavou a světélkem před čelem">
-      <figcaption><strong>Hlubinný požírač</strong> · hlavní záporák, 1 000 životů. Render herního modelu.</figcaption>
+    <figure class="world-villain" id="pozirac">
+      <video data-preview-loop controls playsinline muted loop preload="none" width="832" height="468" poster="/svet/media/hlubinny-pozirac-cerne.webp" aria-label="Hlubinný požírač v pohybu"><source src="/svet/media/hlubinny-pozirac-pohyb.mp4" type="video/mp4"/><a href="/svet/media/hlubinny-pozirac-pohyb.mp4">Otevřít animovanou ukázku</a></video>
+      <figcaption>Hlubinný požírač, hlavní záporák (1 000 životů). Animovaný render herního modelu.</figcaption>
     </figure>
     <figure class="world-villain" id="obsidian">
-      <img src="/svet/media/obsidian-strazce-hlubin-front.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Obsidian zepředu: celá postava s krychlovou hlavou">
-      <figcaption><strong>Obsidian, Strážce Hlubin</strong> · Požíračův pomocník, 500 životů. Čelní render původního Robota B z NexVerse Arény.</figcaption>
+      <video data-preview-loop controls playsinline muted loop preload="none" width="768" height="480" poster="/svet/media/obsidian-strazce-hlubin-front.webp" aria-label="Obsidian, Strážce Hlubin, v čelním záběru"><source src="/svet/media/obsidian-pohyb.mp4" type="video/mp4"/><a href="/svet/media/obsidian-pohyb.mp4">Otevřít animovanou ukázku</a></video>
+      <figcaption>Obsidian, Strážce Hlubin (500 životů). Původní Robot B a jeho animace z NexVerse Arény.</figcaption>
     </figure>
     </div>
   </div>

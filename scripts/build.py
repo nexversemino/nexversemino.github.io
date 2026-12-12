@@ -201,6 +201,11 @@ def project_showcase(p):
             poster=escape(shot['poster'],quote=True)
             ident=escape(shot['id'],quote=True)
             label=escape(shot['alt'],quote=True)
+            if shot.get('loop_preview'):
+                shots.append('<figure id="%s" style="scroll-margin-top:6rem"><video data-preview-loop controls playsinline muted loop preload="none" style="display:block;width:100%%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#000" width="%d" height="%d" poster="%s" aria-label="%s">'
+                             '<source src="%s" type="video/mp4"/><p><a href="%s">Otevřít animovanou ukázku</a></p></video><figcaption>%s</figcaption></figure>'
+                             %(ident,shot['width'],shot['height'],poster,label,video,video,escape(shot['caption'])))
+                continue
             shots.append('<figure id="%s" style="scroll-margin-top:6rem"><video controls playsinline preload="none" style="display:block;width:100%%;height:auto" width="%d" height="%d" poster="%s" aria-label="%s">'
                          '<source src="%s" type="video/mp4"/><p><a href="%s">Otevřít video Vaelith</a></p></video><figcaption>%s</figcaption></figure>'
                          %(ident,shot['width'],shot['height'],poster,label,video,video,escape(shot['caption'])))
@@ -353,7 +358,7 @@ def render(slug,page):
         showcase=project_showcase(page['showcase'])
     article=''
     if slug == 'laya':
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/quick-decision.css?v=1"/></head>')
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/quick-decision.css?v=1"/><script type="module" src="/assets/laya-motion.js?v=1"></script></head>')
         all_pages=json.loads((ROOT/'src/content.json').read_text('utf-8'))
         showcase=showcase.replace('<h3 class="project-showcase-gallery-title">',laya_decision_box(all_pages['blog']['laya_decision'])+'<h3 class="project-showcase-gallery-title">',1)
     if page.get('article'):

@@ -816,11 +816,11 @@
       "eyebrow": "Pauza živého přenosu",
       "heading": "Laya je teď <em class=\"text-neon-gradient\">offline</em>",
       "text": "Výkon počítače teď používám k dotrénování AI modelů, proto je živý přenos vypnutý. Mezitím se můžete podívat na záznam přeletu ze hry.",
-      "poster": "/svet/media/vybrana-mesta-fullhd.jpg",
-      "flyover": "/svet/media/vybrana-mesta-fullhd.mp4",
+      "poster": "/svet/media/abyssarion-smycka.jpg",
+      "flyover": "/svet/media/abyssarion-smycka.mp4",
       "status_url": "",
       "badge": "Přenos pozastaven",
-      "caption": "Přelet vybranými místy →",
+      "caption": "Abyssarion v pohybu →",
       "link": "/svet/",
       "button": "Pustit přelet",
       "note": "Záznam ze skutečné hry Laya World. Není to živý přenos."
@@ -881,20 +881,26 @@
         ]
       ],
       "shots": [
-      [
-        "/svet/media/hlubinny-pozirac.webp",
-        "Hlubinný požírač, hadovitý tvor s ostnatou hlavou a světélkem před čelem",
-        "Hlubinný požírač, hlavní záporák (1 000 životů). Render herního modelu.",
-        1440,
-        900
-      ],
-        [
-          "/svet/media/obsidian-strazce-hlubin-front.webp",
-          "Obsidian zepředu: celá postava s krychlovou hlavou",
-          "Obsidian, Strážce Hlubin (500 životů). Požíračův pomocník. Čelní render původního Robota B z NexVerse Arény.",
-          1440,
-          900
-        ],
+        {
+          "id": "pozirac-v-pohybu",
+          "video": "/svet/media/hlubinny-pozirac-pohyb.mp4",
+          "poster": "/svet/media/hlubinny-pozirac-cerne.webp",
+          "width": 832,
+          "height": 468,
+          "alt": "Hlubinný požírač v pohybu",
+          "caption": "Hlubinný požírač, hlavní záporák (1 000 životů). Animovaný render herního modelu.",
+          "loop_preview": true
+        },
+        {
+          "id": "obsidian-v-pohybu",
+          "video": "/svet/media/obsidian-pohyb.mp4",
+          "poster": "/svet/media/obsidian-strazce-hlubin-front.webp",
+          "width": 768,
+          "height": 480,
+          "alt": "Obsidian, Strážce Hlubin, v čelním záběru",
+          "caption": "Obsidian, Strážce Hlubin (500 životů). Původní Robot B a jeho animace z NexVerse Arény.",
+          "loop_preview": true
+        },
         [
           "/svet/media/nahled.jpg",
           "Záběr krajiny a postavy ze hry Laya World",

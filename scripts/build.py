@@ -252,8 +252,8 @@ def render(slug,page):
     if not slug:
         seo+='<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"/>'
         org_id=canonical+'#morfiai'
-        website={"@context":"https://schema.org","@type":"WebSite","name":"MORFIAI","url":canonical,"inLanguage":"cs","publisher":{"@id":org_id}}
-        organization={"@context":"https://schema.org","@type":"Organization","@id":org_id,"name":"MORFIAI","url":canonical,
+        website={"@context":"https://schema.org","@type":"WebSite","name":"MORFIAI","alternateName":page["alternate_names"],"url":canonical,"inLanguage":"cs","publisher":{"@id":org_id}}
+        organization={"@context":"https://schema.org","@type":"Organization","@id":org_id,"name":"MORFIAI","alternateName":page["alternate_names"],"url":canonical,
                       "logo":{"@type":"ImageObject","url":canonical+"favicon.png","width":192,"height":192}}
         for entry in (website,organization):
             seo+='<script type="application/ld+json">'+json.dumps(entry,ensure_ascii=False,separators=(',',':'))+'</script>'

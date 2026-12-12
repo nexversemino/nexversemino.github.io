@@ -82,7 +82,7 @@ export function bindFace(scene,character,blinkInput,talkInput,wrap,emotionInput,
   if(emotionInput?.value==='auto'&&animationFace){
    const weights=animationFace.sample();
    for(const [key,i] of b.auto){
-    const relax=key==='eyeSquint'&&blinkInput.checked?1-a.blink:1;
+    const relax=key==='eyeSquint'&&blinkInput.checked?1-a.blink:talkInput.checked&&/^(jaw|mouth)/.test(key)?.22:1;
     b.mesh.morphTargetInfluences[i]=Math.max(0,Math.min(1,(weights[key]||0)*relax));
    }
   }else if(emotionInput?.value!=='none')for(const i of b.emotions[emotionInput?.value]||[])b.mesh.morphTargetInfluences[i]=.8*(talkInput.checked&&hasVisemes? .25:1);

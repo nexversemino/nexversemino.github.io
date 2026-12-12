@@ -807,20 +807,20 @@
       ],
       [
         "Přelet ze hry",
-        "Momentálně trénujeme modely. Zimní přelet je k dispozici.",
+        "Živý přenos je pozastavený. Přelet vybranými místy je k dispozici.",
         "/svet/"
       ]
     ],
     "live": {
       "eyebrow": "Pauza živého přenosu",
       "heading": "Laya je teď <em class=\"text-neon-gradient\">offline</em>",
-      "text": "Momentálně trénujeme modely, proto je Laya živě nedostupná. Mezitím se můžete podívat na zimní přelet.",
-      "poster": "/svet/media/zimni-prelet.jpg",
+      "text": "Živý přenos je pozastavený. Mezitím se můžete podívat na přelet vybranými místy hry.",
+      "poster": "/svet/media/vybrana-mesta-fullhd.jpg",
       "status_url": "",
-      "badge": "Přenos pozastaven · trénujeme modely",
-      "caption": "Zimní přelet ze hry →",
+      "badge": "Přenos pozastaven",
+      "caption": "Přelet vybranými místy →",
       "link": "/svet/",
-      "button": "Pustit zimní přelet",
+      "button": "Pustit přelet",
       "note": "Záznam ze skutečné hry Laya World. Není to živý přenos."
     },
     "split": [

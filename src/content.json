@@ -1880,7 +1880,7 @@
     "title": "MinoBuddy",
     "description": "MinoBuddy je česká webová dílna pro dětskou tvorbu s AI průvodcem Minem. Prohlédněte si vývojové snímky hudby, assetů a her i podmínky bezpečného spuštění.",
     "intro": "Česká webová dílna, ve které děti s průvodcem Minem promění vlastní nápady v hudbu, postavy a hry.",
-    "sample_note": "Skutečné obrazovky z vývojové verze v testovacím prostředí. Ukazují, jak dílna vypadá; nejde o pozvánku do veřejně spuštěné služby.",
+    "sample_note": "Skutečné obrazovky z vývojové verze v testovacím prostředí. Každou ukázku si můžete rozkliknout v plné velikosti. Samotná aplikace zatím není veřejně spuštěná.",
     "screens": [
       {
         "id": "hudba",
@@ -1939,27 +1939,75 @@
       },
       {
         "id": "assety",
-        "title": "Tvorba assetů",
+        "title": "Tvorba 3D assetů",
         "shots": [
           {
-            "src": "/assets/minobuddy/minobuddy-assets.webp",
-            "label": "Asset Studio: postava, křídla a 3D náhled",
-            "alt": "Výběr variant a křídel postavy Mino v Asset Studiu s 3D náhledem",
+            "src": "/assets/minobuddy/minobuddy-assets-3d-01.webp",
+            "label": "Výběr postavy a variant křídel",
+            "alt": "Horní část Asset Studia se seznamem nástrojů a variantami postavy a křídel",
             "width": 1482,
-            "height": 1134
+            "height": 894
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-assets-3d-02.webp",
+            "label": "Celá postava v 3D náhledu, přehrávání a výběr animací",
+            "alt": "Celý bílý robot Mino v 3D scéně s importem, přehrávačem a výběrem pohybů",
+            "width": 1482,
+            "height": 894
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-assets-3d-03.webp",
+            "label": "Knihovna pohybů a použití postavy ve hře",
+            "alt": "Výběr animací a ovládání exportu 2D i 3D postavy do hry",
+            "width": 1482,
+            "height": 944
+          }
+        ]
+      },
+      {
+        "id": "assety-2d",
+        "title": "Tvorba 2D assetů",
+        "shots": [
+          {
+            "src": "/assets/minobuddy/minobuddy-assets-2d-01.webp",
+            "label": "Pixelové plátno, kreslicí nástroje, barvy a vrstvy",
+            "alt": "Horní část 2D editoru s kreslením po pixelech, paletou a vrstvami",
+            "width": 1482,
+            "height": 894
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-assets-2d-02.webp",
+            "label": "Šablony, animační snímky a práce se sprite sheetem",
+            "alt": "Spodní část 2D editoru s šablonami, manipulací se snímky, importem a exportem",
+            "width": 1482,
+            "height": 667
           }
         ]
       },
       {
         "id": "hry",
-        "title": "Tvorba her",
+        "title": "Mini bloky · tvorba her",
         "shots": [
           {
-            "src": "/assets/minobuddy/minobuddy-game.webp",
-            "label": "Game Studio: Mini bloky a náhled hry",
-            "alt": "Tvorba hry skládáním barevných příkazů a herní náhled s Minem",
+            "src": "/assets/minobuddy/minobuddy-game-detail.webp",
+            "label": "Mini bloky: všechny nástroje a celý herní náhled na jednom snímku",
+            "alt": "Obrázkové příkazy, program z bloků a celý herní náhled s Minem",
+            "width": 1380,
+            "height": 808
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-game-full-01.webp",
+            "label": "Volba postavy a světa, obrázkové příkazy a herní náhled",
+            "alt": "Mini bloky s volbou postavy a světa, barevnými příkazy a herním náhledem",
             "width": 1482,
-            "height": 884
+            "height": 894
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-game-full-02.webp",
+            "label": "Další příkazy, herní plocha a ovládání hry",
+            "alt": "Spodní část Mini bloků se zbytkem příkazů, ovládáním postavy a malou herní misí",
+            "width": 1482,
+            "height": 455
           }
         ]
       }

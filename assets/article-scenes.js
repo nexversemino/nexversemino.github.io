@@ -1181,6 +1181,70 @@ const sonnet = {
   }
 };
 
+function robotArm(ctx,shoulder,elbow,hand,color,facing) {
+  line(ctx,...shoulder,...elbow,9,'#76768d');
+  line(ctx,...elbow,...hand,8,'#565871');
+  line(ctx,elbow[0],elbow[1]-1,hand[0],hand[1]-1,2.4,color);
+  circle(ctx,...shoulder,6,'#202838',true);
+  circle(ctx,...elbow,5,'#26293b',true);
+  circle(ctx,...elbow,2.2,color,true);
+  box(ctx,hand[0]-4,hand[1]-4,8,8,'#8188a2',2);
+  for(const s of [-1,1])line(ctx,hand[0]+2*facing,hand[1]+3*s,hand[0]+7*facing,hand[1]+4*s,2,color);
+}
+
+function shoppingMilo(ctx,x,hand,t,rolling) {
+  const y=GROUND, c='#baf438';
+  glow(ctx,x,y-6,43,C.lime,.13);
+  box(ctx,x-31,y-20,62,20,'#343c42',10);
+  strokeBox(ctx,x-31,y-20,62,20,10,'#829481',1.8);
+  for(const dx of [-16,0,16]){
+    circle(ctx,x+dx,y-10,6,'#111923',true);
+    circle(ctx,x+dx,y-10,2.5,'#849595',true);
+  }
+  if(rolling) for(const dy of [5,16]) for(let i=0;i<5;i++){
+    box(ctx,x-23+((i*10+t*36)%46),y-dy,4,2,c,1);
+  }
+  const caseFill=ctx.createLinearGradient(x-23,y-60,x+24,y-18);
+  caseFill.addColorStop(0,'#677067');caseFill.addColorStop(1,'#2e392e');
+  box(ctx,x-24,y-63,48,46,caseFill,8);
+  strokeBox(ctx,x-24,y-63,48,46,8,c,1.8);
+  box(ctx,x-17,y-49,19,21,'#142124',4);
+  for(const dy of [0,5,10])line(ctx,x-13,y-44+dy,x-3,y-44+dy,1.3,'#94bd72');
+  box(ctx,x-16,y-67,29,8,'#7b907d',3);
+  box(ctx,x-23,y-104,46,35,'#b3c598',8);
+  strokeBox(ctx,x-23,y-104,46,35,8,c,1.7);
+  box(ctx,x-18,y-99,36,23,'#0d2421',5);
+  for(const dx of [-7,6])box(ctx,x+dx,y-93,4,Math.sin(t*2.7)>.97?2:10,c,2);
+  line(ctx,x-13,y-103,x-19,y-116,2.3,'#8fa988');
+  circle(ctx,x-19,y-117,3.8,c,true);
+  robotArm(ctx,[x+19,y-54],[x+25,y-36],hand,c,1);
+}
+
+function shoppingChat(ctx,x,hand,t) {
+  const y=GROUND,c='#ff59d8', edge='#aa77c1';
+  glow(ctx,x,y-5,36,C.pink,.12);
+  for(const [a,b] of [[-12,-19],[12,17]]){
+    line(ctx,x+a,y-43,x+b,y-19,9,'#6b6185');
+    line(ctx,x+b,y-19,x+b,y-6,8,'#777090');
+    circle(ctx,x+b,y-19,5,'#252441',true);
+    circle(ctx,x+b,y-19,2.1,c,true);
+    box(ctx,x+b-9,y-7,18,7,'#525572',3);
+  }
+  box(ctx,x-18,y-89,36,53,'#552d62',9);
+  strokeBox(ctx,x-18,y-89,36,53,9,edge,2);
+  box(ctx,x-11,y-77,22,18,'#251637',4);
+  line(ctx,x-6,y-68,x+6,y-68,2,c);
+  box(ctx,x-9,y-94,18,8,'#8e7699',2);
+  box(ctx,x-25,y-127,50,35,'#9b69b6',8);
+  box(ctx,x-20,y-123,40,25,'#241131',5);
+  strokeBox(ctx,x-20,y-123,40,25,5,edge,1.3);
+  const blink=Math.cos(t*2.9)>.98;
+  for(const dx of [-9,7])box(ctx,x+dx,y-115,4,blink?2:9,c,2);
+  line(ctx,x+14,y-126,x+20,y-139,2.7,edge);
+  circle(ctx,x+21,y-140,3.7,c,true);
+  robotArm(ctx,[x-17,y-78],[x-27,y-59],hand,c,-1);
+}
+
 const milokosik = {
   dur: 5.6,
   draw(ctx,t) {
@@ -1189,9 +1253,12 @@ const milokosik = {
     const retreat=ease(seg(t,2.65,4.27));
     const m=254-retreat*100, g=376+22*retreat;
     const b=lerp(m+30,g-34,handoff);
-    person(ctx,{x:m,y:GROUND,h:85,color:C.lime,armF:[m+29,GROUND-49],
-      legPhase:retreat>0&&retreat<1?t*16:null});
-    person(ctx,{x:g,y:GROUND,h:85,color:C.pink,facing:-1,armF:[g-32,GROUND-49]});
+    const sliding=retreat>0&&retreat<1;
+    const pass=(1-handoff)*.6;
+    const mh=[m+30+pass*13,GROUND-49+retreat*23];
+    const gh=[g-34+pass*12,GROUND-49-pass*15];
+    shoppingMilo(ctx,m,mh,t,sliding);
+    shoppingChat(ctx,g,gh,t);
     txt(ctx,'MILO',m,232,13,C.lime);
     txt(ctx,'CHATGPT',g,232,13,C.pink);
     strokeBox(ctx,b-18,GROUND-43,36,23,3,C.orange,2.5);

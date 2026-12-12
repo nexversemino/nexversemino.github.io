@@ -72,6 +72,9 @@ test('Chronicle rating click walks, signals fifth star, and can replay', () => {
   assert.ok(!scene.calls.some(c => c[0] === 'arc' && c[1] === 404 && c[3] === 20));
   scene.advance(2800);
   assert.ok(scene.texts().includes('PÁTÁ JE TADY. TAHLE!'));
+  assert.ok(!scene.texts().includes('DĚKUJU!'));
+  assert.ok(scene.texts().includes('NE, NE, NE!'));
+  assert.ok(scene.texts().includes('TUDY CESTA NEVEDE!'));
   assert.ok(scene.calls.some(c => c[0] === 'arc' && c[1] === 404 && c[2] === 74 && c[3] === 20));
   assert.ok(scene.calls.some(c => c[0] === 'lineTo' && c[1] === 406 && c[2] === 90));
   scene.advance(4700);
@@ -84,6 +87,8 @@ test('same rating entry point renders the final state with reduced motion', () =
   const scene = load(true);
   scene.buttons[4].click();
   assert.ok(scene.texts().includes('VÝBORNĚ. STANDARD SPLNĚN.'));
+  assert.ok(scene.texts().includes('DĚKUJU!'));
+  assert.ok(!scene.texts().includes('NE, NE, NE!'));
   assert.equal(scene.hasFrame(), false);
 });
 

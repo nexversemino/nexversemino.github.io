@@ -1318,7 +1318,8 @@
       ],
       [
         "h2",
-        "Projekty jsou dokončené. ZATÍM."
+        "Projekty jsou dokončené. ZATÍM.",
+        "projektyzatim"
       ],
       [
         "p",
@@ -1379,6 +1380,11 @@
       [
         "p",
         "Některé jsou funkční, jiné se dále rozšiřují a další teprve čekají na realizaci."
+      ],
+      [
+        "p",
+        "Teď stavím město i mimo obrazovku. Tisknu Hobitín, do dřeva gravíruju elfí svět a učím se pájet a zapojovat součástky, aby se v modelu rozsvítila světla a opravdu jezdil vlak. Stavím ho na hraní ve spolupráci s MahovicArt. Jde to pomalu, protože se to teprve učím, ale první část vám ukážu už brzy.",
+        "hobitin"
       ],
       [
         "p",
@@ -1530,7 +1536,8 @@
       ],
       [
         "h2",
-        "Co je pro mě úspěch"
+        "Co je pro mě úspěch",
+        "pripitek"
       ],
       [
         "p",

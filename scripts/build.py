@@ -40,6 +40,7 @@ def inline(text):
 
 # Short captions for the animated story scenes (see assets/article-scenes.js).
 SCENE_LABELS={
+    'projektyzatim':'Hotovo. Tedy… zatím.',
     'firma':'Firma, která se psala sama',
     'doom':'Nohy nahoru, káva a DOOM',
     'napad':'Nápady se množí',
@@ -47,10 +48,12 @@ SCENE_LABELS={
     'dcera':'Dcera má taky nápad',
     'armada':'Armáda hotových assetů',
     'slozite':'Složité na výstup, jednoduché na vstup',
+    'hobitin':'Z dílny do rozsvíceného města: Hobitín, elfí svět a modelový vlak',
     'layastones':'Laya sbírá pět kamenů',
     'layakolo':'Laya a její druhý první pokus na kole',
     'sonnet':'Sonnetův alarm na druhý pokus',
     'milokosik':'MILO posílá košík dál',
+    'pripitek':'Autorka a její AI tým si připíjejí a za nimi rozzáří oblohu ohňostroj',
 }
 
 def scene_figure(scene):
@@ -313,7 +316,7 @@ def render(slug,page):
         all_pages=json.loads((ROOT/'src/content.json').read_text('utf-8'))
         showcase=showcase.replace('<h3 class="project-showcase-gallery-title">',laya_decision_box(all_pages['blog']['laya_decision'])+'<h3 class="project-showcase-gallery-title">',1)
     if page.get('article'):
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=4"/><script type="module" src="assets/article-story.js?v=3"></script><script type="module" src="assets/article-scenes.js?v=8"></script><link rel="stylesheet" href="assets/quick-decision.css?v=1"/></head>')
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=4"/><script type="module" src="assets/article-story.js?v=3"></script><script type="module" src="assets/article-scenes.js?v=9"></script><link rel="stylesheet" href="assets/quick-decision.css?v=1"/></head>')
         parts=[]
         section=0
         for i,item in enumerate(page['article']):

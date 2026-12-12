@@ -171,23 +171,107 @@ function heart(ctx, x, y, s, color) {
 function blonde(ctx, x, y, r, facing, sway = 0) {
   ctx.save();
   ctx.translate(x, y);
-  ctx.scale(facing, 1);
-  const gold = ctx.createLinearGradient(-r, 0, r, 0);
-  gold.addColorStop(0, '#c58732');
-  gold.addColorStop(.48, '#fff1a5');
-  gold.addColorStop(1, '#edbb5d');
+  ctx.scale(facing * r, r);
+  const move = sway / r;
+  const gold = ctx.createLinearGradient(-1.85, .3, 1, -.65);
+  gold.addColorStop(0, '#9d592f');
+  gold.addColorStop(.28, '#c8873c');
+  gold.addColorStop(.60, '#f2cb76');
+  gold.addColorStop(.82, '#ffeab5');
+  gold.addColorStop(1, '#eab05e');
+
+  // Top volume and two loose waves sit behind the face and the eye.
   ctx.fillStyle = gold;
   ctx.beginPath();
-  ctx.moveTo(r * .8, -r * .55);
-  ctx.bezierCurveTo(r * .4, -r * 1.55, -r * 1.35, -r * 1.25, -r * 1.25, 0);
-  ctx.bezierCurveTo(-r * 1.2, r, -r * .8, r * 2, -r * 1.55 + sway, r * 2.9);
-  ctx.bezierCurveTo(-r * .1 + sway, r * 2.7, -r * .35, r * 1.5, -r * .25, 0);
+  ctx.moveTo(.88, -.50);
+  ctx.bezierCurveTo(.47, -1.32, -.69, -1.47, -1.22, -.82);
+  ctx.bezierCurveTo(-1.83, -.10, -1.04, .72, -1.40, 1.18);
+  ctx.bezierCurveTo(-1.72, 1.67, -1.86 + move, 2.26, -1.28 + move, 2.63);
+  ctx.bezierCurveTo(-1.48 + move, 2.13, -.64 + move, 2.23, -.76, 1.40);
+  ctx.bezierCurveTo(-.58, 1.69, -.24 + move, 1.84, -.32 + move, 2.16);
+  ctx.bezierCurveTo(.16 + move, 1.68, -.42, 1.08, -.34, .57);
+  ctx.bezierCurveTo(-.21, .03, .79, -.08, .88, -.50);
   ctx.closePath();
   ctx.fill();
+  ctx.strokeStyle = '#794333';
+  ctx.lineWidth = .075;
+  ctx.stroke();
+
+  for (const [tint, a, b] of [['#fff0bd', -.57, -1.32], ['#f2bd6d', -.82, -1.60], ['#b17340', -.34, -.95]]) {
+    ctx.beginPath();
+    ctx.moveTo(a, -.91);
+    ctx.bezierCurveTo(b, -.59, b + .49, .43, b + .20, .97);
+    ctx.bezierCurveTo(b - .12, 1.54, b + .16 + move, 1.91, b + .05 + move, 2.15);
+    ctx.strokeStyle = tint;
+    ctx.lineWidth = .085;
+    ctx.stroke();
+  }
   ctx.restore();
 }
 
-/* ---------- stick figure ---------- */
+function blondeFringe(ctx, x, y, r, facing) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(facing * r, r);
+  const sweep = ctx.createLinearGradient(-.92, -.16, .64, -.75);
+  sweep.addColorStop(0, '#c98945');
+  sweep.addColorStop(.52, '#f6cf84');
+  sweep.addColorStop(1, '#ffecc0');
+  ctx.beginPath();
+  ctx.moveTo(.80, -.54);
+  ctx.bezierCurveTo(.50, -.67, .35, -.76, .13, -.74);
+  ctx.bezierCurveTo(-.18, -.41, -.50, -.39, -.75, -.27);
+  ctx.quadraticCurveTo(-.90, -.12, -.77, .23);
+  ctx.bezierCurveTo(-1.06, -.06, -1.17, -.52, -.86, -.84);
+  ctx.bezierCurveTo(-.37, -1.37, .44, -1.10, .80, -.54);
+  ctx.fillStyle = sweep;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(.08, -.88);
+  ctx.bezierCurveTo(-.22, -.63, -.51, -.62, -.78, -.40);
+  ctx.strokeStyle = '#fff3ce';
+  ctx.lineWidth = .085;
+  ctx.stroke();
+  ctx.restore();
+}
+
+// Signature author outfit, shared by standing and custom seated author poses.
+const CHRONICLE_JACKET = '#141a31';
+const CHRONICLE_TRIM = '#76eadb';
+function chronicleUniform(ctx, hip, shoulder, h, color = CHRONICLE_TRIM) {
+  const scale = h / 82;
+  const dx = hip[0] - shoulder[0], dy = hip[1] - shoulder[1];
+  const length = Math.hypot(dx, dy) / scale;
+  ctx.save();
+  ctx.translate(...shoulder);
+  ctx.rotate(-Math.atan2(dx, dy));
+  ctx.scale(scale, scale);
+  projectPolygon(ctx, [[-13,1],[-8,-5],[-4,-3],[4,-3],[8,-5],[13,1],
+    [10,11],[8,length-7],[12,length+4],[4,length+5],[0,length+1],
+    [-4,length+5],[-12,length+4],[-8,length-7],[-10,11]], CHRONICLE_JACKET, '#7182aa');
+  projectPolygon(ctx, [[-7,-3],[0,9],[7,-3]], '#e6e9f9');
+  for (const dir of [-1, 1]) {
+    line(ctx, dir * 8, 0, dir * 4, 8, 1.8, color);
+    line(ctx, dir * 4, 8, dir * 6, 11, 1.6, '#7587a8');
+    line(ctx, dir * 6, 11, 0, 17, 1.2, '#7587a8');
+  }
+  line(ctx, -8, length - 5, 8, length - 5, 2.4, '#697ba1');
+  box(ctx, -2.7, length - 7, 5.4, 4, color, 1);
+  box(ctx, 5, 14, 4, 2, color, 1);
+  ctx.restore();
+}
+
+function chronicleHeel(ctx, x, y, facing, h, color = CHRONICLE_TRIM, angle = 0) {
+  const scale = h / 82;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.scale(facing * scale, scale);
+  projectPolygon(ctx, [[-3,-8],[2,-7],[5,-4],[11,-2],[12,0],[4,0],[0,-4],[-2,0],[-4,0]],
+    '#15192f', '#9cadd1');
+  line(ctx, 5, -2, 10, -1.6, 1.4, color);
+  ctx.restore();
+}
 
 /* Draws a stick person standing at (x, groundY). Returns joint anchors so a
    scene can attach props (pencil, cup, label) to the figure. */
@@ -197,8 +281,8 @@ function person(ctx, o) {
   const y = o.y;
   const f = o.facing || 1;
   const col = o.color || C.cyan;
-  const limbC = o.limbColor || col;
-  const w = o.limbW || Math.max(3, h * 0.055);
+  const limbC = o.author ? CHRONICLE_JACKET : o.limbColor || col;
+  const w = o.limbW || Math.max(3, h * (o.author ? .080 : .055));
   const lean = o.lean || 0;
   const hip = [x, y - h * 0.44 + (o.crouch || 0)];
   const torsoL = h * 0.34;
@@ -230,24 +314,35 @@ function person(ctx, o) {
   const kb = f > 0 ? -1 : 1;
   const eb = o.armBend == null ? (f > 0 ? 1 : -1) : o.armBend;
 
-  // back limbs (dimmer)
+  // Dimmer rear sleeve and trouser leg sit behind the jacket.
   const saveA = ctx.globalAlpha;
+  const shoeLift = o.author ? h * .055 : 0;
+  const leg = i => {
+    const [fx, fy] = feet[i];
+    if (o.author) limb(ctx, hip[0], hip[1], fx, fy - shoeLift, legU, legL, kb, w + 2.3, '#6581a2');
+    limb(ctx, hip[0], hip[1], fx, fy - shoeLift, legU, legL, kb, w, limbC);
+    if (o.author) chronicleHeel(ctx, fx, fy, f, h);
+  };
+  const arm = hand => {
+    if (o.author) limb(ctx, sh[0], sh[1], hand[0], hand[1], armU, armL, eb, w + 2, '#6581a2');
+    limb(ctx, sh[0], sh[1], hand[0], hand[1], armU, armL, eb, w, limbC);
+    if (o.author) circle(ctx, ...hand, Math.max(2, h * .027), '#e6e9f9', true);
+  };
   ctx.globalAlpha = A * 0.55;
-  limb(ctx, hip[0], hip[1], feet[1][0], feet[1][1], legU, legL, kb, w, limbC);
-  limb(ctx, sh[0], sh[1], handB[0], handB[1], armU, armL, eb, w, limbC);
-  // torso
+  leg(1);
+  arm(handB);
   ctx.globalAlpha = A;
-  line(ctx, hip[0], hip[1], sh[0], sh[1], w * 1.15, col);
-  // front limbs
-  limb(ctx, hip[0], hip[1], feet[0][0], feet[0][1], legU, legL, kb, w, limbC);
-  limb(ctx, sh[0], sh[1], handF[0], handF[1], armU, armL, eb, w, limbC);
-
+  if (!o.author) line(ctx, hip[0], hip[1], sh[0], sh[1], w * 1.15, col);
+  leg(0);
+  if (o.author) chronicleUniform(ctx, hip, sh, h);
+  arm(handF);
   // head
   if (o.head === 'house') {
     buildingHead(ctx, head[0], head[1] + headR, headR * 2.6, col, C.lime, o.front);
   } else if (o.head !== 'none') {
     blonde(ctx, ...head, headR, f, Math.sin(o.legPhase || 0) * 3);
-    circle(ctx, head[0], head[1], headR * .83, col, true);
+    circle(ctx, head[0], head[1], headR * .83, o.author ? '#f5c69d' : col, true);
+    blondeFringe(ctx, ...head, headR, f);
     // visor / eye on the facing side
     ctx.fillStyle = '#0b0f1a';
     ctx.beginPath();
@@ -382,59 +477,206 @@ const firma = {
 const doomArt = new Image();
 doomArt.src = new URL('./article-doom.jpg', import.meta.url);
 
+function coffeeRoom(ctx) {
+  const bg = ctx.createLinearGradient(0, 0, 0, STAGE_H);
+  bg.addColorStop(0, '#070812');
+  bg.addColorStop(.71, '#11152a');
+  bg.addColorStop(1, '#0a0b17');
+  box(ctx, 0, 0, STAGE_W, STAGE_H, bg);
+  glow(ctx, 454, 119, 161, '#346ae6', .22);
+  glow(ctx, 152, 165, 152, '#c63b9c', .14);
+  box(ctx, 45, 28, 132, 103, '#0a0e20', 8);
+  strokeBox(ctx, 45, 28, 132, 103, 8, '#303a5c', 2);
+  strokeBox(ctx, 50, 33, 122, 93, 5, '#141d38', 1);
+  circle(ctx, 144, 59, 12, '#a18ebd', true);
+  circle(ctx, 150, 55, 11, '#0a0e20', true);
+  for (let i=0;i<14;i++) circle(ctx, 57+(i*37)%109, 39+(i*19)%53, i%4===0 ? 1.05 : .65, '#948ac5', true);
+  for (let i=0;i<10;i++) {
+    const x=52+i*12, bh=9+(i*19)%26;
+    box(ctx, x, 125-bh, 10, bh, '#191b37', 1);
+    if(i%2===0) box(ctx, x+3, 118-bh, 2, 3, '#4c4a71', 1);
+  }
+  line(ctx, 111, 32, 111, 126, 2, '#212a48');
+  line(ctx, 48, 86, 175, 86, 2, '#212a48');
+  line(ctx, 36, 132, 186, 132, 3, '#302941');
+  for (const [x,y] of [[57,178],[88,171],[105,174],[604,61],[588,46]]) circle(ctx, x, y, 1, '#685d9c', true);
+  line(ctx, 21, GROUND + 1, 620, GROUND + 1, 1, '#232a48');
+  box(ctx, 132, 214, 444, 18, '#131730', 8);
+  line(ctx, 174, 231, 530, 231, 1, '#354268');
+}
+
+function coffeeFurniture(ctx) {
+  // A low shelf supports the cup, physically separate from the raised feet.
+  box(ctx, 228, 172, 65, 6, '#2b2640', 2);
+  line(ctx, 233, 172, 268, 172, 1.5, '#7b5194');
+  line(ctx, 245, 178, 242, GROUND, 4, '#323954');
+  line(ctx, 278, 177, 280, GROUND, 4, '#323954');
+  // Velvet chair and solid desk.
+  box(ctx, 168, 129, 25, 55, '#281e3d', 9);
+  strokeBox(ctx, 169, 130, 23, 53, 8, '#83578e', 1.3);
+  box(ctx, 177, 170, 61, 10, '#34294a', 5);
+  line(ctx, 179, 172, 234, 172, 1.4, '#a467a9');
+  line(ctx, 181, 178, 178, GROUND, 4.5, '#38405e');
+  line(ctx, 226, 179, 232, GROUND, 4.5, '#38405e');
+  box(ctx, 272, 169, 314, 10, '#333653', 3);
+  line(ctx, 275, 170, 584, 170, 2, '#495775');
+  line(ctx, 288, 180, 286, GROUND, 6, '#252d45');
+  line(ctx, 572, 180, 574, GROUND, 6, '#252d45');
+  line(ctx, 294, 180, 571, 180, 1.8, '#162039');
+  line(ctx, 483, 176, 579, 176, 1, '#8861bc');
+  // Screen-side lamp is warm; the rest of the desk stays cool and neon.
+  glow(ctx, 567, 121, 61, '#ff9d59', .17);
+  line(ctx, 574, 162, 568, 119, 2, '#c38c64');
+  line(ctx, 568, 119, 559, 109, 2, '#c38c64');
+  projectPolygon(ctx, [[551,102],[564,104],[574,119],[548,120]], '#3d2c41', '#af7f65');
+  line(ctx, 550, 119, 573, 118, 2, '#ffc490');
+  box(ctx, 561, 162, 25, 5, '#3a3551', 3);
+}
+
+function coffeeMonitor(ctx, t) {
+  const x = 349, y = 44, w = 207, h = 113;
+  glow(ctx, x+w*.5, y+h*.47, 105, '#5f55e7', .22);
+  box(ctx, x, y, w, h, '#171b31', 7);
+  strokeBox(ctx, x, y, w, h, 7, '#646080', 2);
+  box(ctx, x+5, y+5, w-10, h-11, '#101327', 3);
+  if (doomArt.complete && doomArt.naturalWidth) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x+6, y+6, w-12, 86);
+    ctx.clip();
+    ctx.drawImage(doomArt, x+6, y+6, w-12, 88);
+    ctx.restore();
+  } else {
+    txt(ctx, 'DOOM', x+w/2, y+43, 26, '#ff8368');
+  }
+  const prog = ease(seg(t, .48, 5.35));
+  box(ctx, x+5, y+81, w-10, 26, '#111323', 2);
+  txt(ctx, prog < 1 ? 'NAČÍTÁM… ' + Math.floor(prog*100) + ' %' : 'PŘIPRAVENO HRÁT', x+w/2, y+90, 12, C.white);
+  box(ctx, x+15, y+100, w-30, 2.8, '#344057', 2);
+  box(ctx, x+15, y+100, prog*(w-30), 2.8, prog === 1 ? C.lime : '#ffae6a', 2);
+  box(ctx, x+95, y+h, 17, 7, '#414968', 2);
+  box(ctx, x+82, 164, 44, 4, '#38405c', 2);
+  box(ctx, 306, 163, 99, 5, '#222840', 2);
+  for(let i=0;i<15;i++) line(ctx,310+i*6,164,313+i*6,164,1.1,'#737ba2');
+  box(ctx, 407, 161, 11, 6, '#2c3352', 3);
+  line(ctx, 410, 163, 415, 163, 1, C.cyan);
+}
+
+/** The mug center, not the wrist, is animated. Handle movement follows its tilt. */
+function coffeeMug(ctx, x, y, angle, t, sip) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  const glaze = ctx.createLinearGradient(-13, 0, 13, 0);
+  glaze.addColorStop(0, '#531b49');
+  glaze.addColorStop(.36, '#a83d73');
+  glaze.addColorStop(.67, '#672454');
+  glaze.addColorStop(1, '#34193b');
+  ctx.strokeStyle = '#d577a0';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(11, -7);
+  ctx.bezierCurveTo(23, -10, 23, 8, 11, 8);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-13, -9);
+  ctx.quadraticCurveTo(-12, 14, -5, 14);
+  ctx.quadraticCurveTo(0, 16, 5, 14);
+  ctx.quadraticCurveTo(12, 14, 13, -9);
+  ctx.closePath();
+  ctx.fillStyle = glaze;
+  ctx.fill();
+  ctx.strokeStyle = '#f399bc';
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(0, -9.5, 13, 5.3, 0, 0, Math.PI*2);
+  ctx.fillStyle = '#f5bc99';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(0, -9.15, 11.1, 3.65, 0, 0, Math.PI*2);
+  ctx.fillStyle = '#47212b';
+  ctx.fill();
+  ctx.strokeStyle = '#f4bb8e';
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.ellipse(-1.3, -9.3 + Math.sin(t*5)*.24, 5.6, 1.65, .04, .16, Math.PI*1.72);
+  ctx.stroke();
+  line(ctx, -8.7, -3, -7.5, 8, 1.55, '#db78a4');
+  line(ctx, -3.2, 8, -.4, 4, 1.2, '#ffd088');
+  line(ctx, -.3, 4, 2.6, 8, 1.2, '#ffd088');
+  ctx.restore();
+  // Steam rises vertically even when the cup tips.
+  ctx.save();
+  ctx.lineWidth = 1.55;
+  ctx.lineCap = 'round';
+  for(let k=0;k<3;k++){
+    const age = (t*.58+k*.31)%1, p = ease(age);
+    const sx = x+(k-1)*5.5+Math.sin(k*2+t*2.7)*1.7;
+    const sy = y-16-29*p;
+    ctx.globalAlpha = Math.sin(age*Math.PI)*(.67-sip*.29);
+    ctx.strokeStyle = k===1 ? '#ffd4b1' : '#f5e5fb';
+    ctx.beginPath();
+    ctx.moveTo(sx,sy);
+    ctx.bezierCurveTo(sx+7,sy-7,sx-8,sy-12,sx+.8,sy-20);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function coffeeHeel(ctx, x, y, angle, color) {
+  if(typeof chronicleHeel === 'function') {
+    chronicleHeel(ctx, x, y, 1, 98, color, angle);
+    return;
+  }
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  projectPolygon(ctx, [[-7,1],[-5,7],[-4,13],[-2,13],[-1,8],[6,9],[13,7],[13,5],[4,2],[1,-1]], '#201725', color);
+  ctx.restore();
+}
+
 const doom = {
   dur: 8,
+  poster: 6.03,
   draw(ctx, t) {
-    skyline(ctx);
-    ground(ctx);
-    desk(ctx, 259, 302, 168);
-    // Upholstered chair with a back, a visible seat and two floor supports.
-    box(ctx, 180, 126, 18, 49, '#4c5b77', 7);
-    box(ctx, 183, 128, 12, 39, '#768ab0', 5);
-    box(ctx, 186, 168, 49, 9, '#768ab0', 4);
-    line(ctx, 194, 176, 190, GROUND, 5, '#536171');
-    line(ctx, 226, 176, 231, GROUND, 5, '#536171');
-    // Small side shelf keeps the mug within reach of the chair.
-    box(ctx, 237, 168, 22, 5, '#82909c', 2);
-    line(ctx, 244, 174, 244, GROUND, 4, '#536171');
-    const progress = seg(t, .55, 5.4);
-    box(ctx, 344, 48, 209, 111, '#788797', 6);
-    box(ctx, 350, 54, 197, 99, '#181725', 3);
-    if (doomArt.complete && doomArt.naturalWidth) ctx.drawImage(doomArt, 350, 54, 197, 93);
-    box(ctx, 350, 125, 197, 28, '#12141e', 2);
-    txt(ctx, progress < 1 ? 'NAČÍTÁM… ' + Math.floor(progress * 100) + ' %' : 'PŘIPRAVENO HRÁT', 449, 135, 12, C.white);
-    box(ctx, 361, 145, 175, 4, '#454859', 2);
-    box(ctx, 361, 145, progress * 175, 4, C.orange, 2);
-    box(ctx, 436, 159, 25, 9, '#788797', 2);
-
-    const lift = ease(seg(t, .35, 1.45));
-    const hip = [211, 165];
-    const shoulder = [lerp(213, 201, lift), 137];
-    const head = [shoulder[0] - 4, 123];
-    const foot = [lerp(235, 264, lift), lerp(207, 163, lift)];
-    limb(ctx, ...hip, foot[0] - 4, foot[1] + 2, 29, 28, -1, 5, '#267f9a');
-    limb(ctx, ...hip, ...foot, 29, 28, -1, 5, C.cyan);
-    line(ctx, foot[0] - 4, foot[1] + 2, foot[0] + 4, foot[1] + 3, 6, '#ae309a');
-    line(ctx, ...foot, foot[0] + 8, foot[1] + 3, 7, C.pink);
-    line(ctx, ...hip, ...shoulder, 7, C.cyan);
+    coffeeRoom(ctx);
+    coffeeFurniture(ctx);
+    coffeeMonitor(ctx,t);
+    const rise = ease(seg(t, .32, 1.72));
+    const floating = Math.sin(t*4.4)*.7;
+    const hip = [215+4*rise, 168];
+    const sh = [lerp(211, 199, rise), lerp(138, 139, rise)];
+    const head = [sh[0]-4, sh[1]-17];
+    const backFoot = [lerp(229,286,rise),lerp(205,157,rise)+floating*.8];
+    const foreFoot = [lerp(246,299,rise),lerp(206,157,rise)+floating];
+    limb(ctx, hip[0]-1, hip[1], ...backFoot, 41, 38, -1, 6, '#3f5975');
+    limb(ctx, ...hip, ...foreFoot, 43, 40, -1, 7.3, C.cyan);
+    coffeeHeel(ctx,...backFoot,-.07*rise,'#aa589a');
+    coffeeHeel(ctx,...foreFoot,-.07*rise,C.pink);
+    limb(ctx, ...sh, sh[0]-16, 171, 22, 23, 1, 5, '#385572');
+    line(ctx, ...hip, ...sh, 8, C.cyan);
+    if(typeof chronicleUniform === 'function') chronicleUniform(ctx, hip, sh, 108, C.cyan);
     blonde(ctx, ...head, 12, 1);
-    circle(ctx, ...head, 10, C.cyan, true);
-    line(ctx, head[0] + 1, 121, head[0] + 9, 121, 3, '#101728');
-
-    const sip = ease(seg(t, 2.3, 3.1)) * (1 - ease(seg(t, 4.8, 5.6)));
-    const cup = [lerp(239, head[0] + 15, sip), lerp(161, 126, sip)];
-    limb(ctx, ...shoulder, cup[0] - 3, cup[1] + 4, 23, 23, 1, 5, C.cyan);
-    ctx.save();
-    ctx.translate(...cup);
-    ctx.rotate(-sip * .22);
-    strokeBox(ctx, 4, -4, 7, 8, 3, C.lime);
-    box(ctx, -6, -6, 13, 13, C.lime, 3);
-    for (let i = 0; i < 3; i++) {
-      const rise = (t * 12 + i * 7) % 22;
-      ctx.globalAlpha = 1 - rise / 22;
-      line(ctx, i * 3 - 3, -8 - rise, i * 3 - 1 + Math.sin(t * 4 + i), -13 - rise, 1.3, C.white);
+    circle(ctx, ...head, 10.1, '#f5c69d', true);
+    if(typeof blondeFringe === 'function') blondeFringe(ctx,...head,12,1);
+    line(ctx, head[0]+4,head[1]-1,head[0]+8,head[1]-1,2.1,'#101728');
+    const pickup = ease(seg(t, 1.52, 2.84)) * (1 - ease(seg(t, 4.66, 5.73)));
+    const sip = ease(seg(t, 2.39, 3.06)) * (1 - ease(seg(t, 4.28, 5.04)));
+    const tap = ease(seg(t, .64, 1.52)) * (1 - ease(seg(t, 5.77, 6.57)));
+    const cup = [lerp(252,head[0]+25,pickup),lerp(156,head[1]+13,pickup)];
+    const tilt = -.39*sip;
+    const gx = cup[0]+17*Math.cos(tilt), gy = cup[1]+17*Math.sin(tilt);
+    const hand = [lerp(sh[0]+18,gx,tap),lerp(167,gy,tap)];
+    limb(ctx, ...sh, ...hand, 41, 36, 1, 6.4, C.cyan);
+    glow(ctx,cup[0],cup[1]-17,37,'#d94c80',.15);
+    coffeeMug(ctx,...cup,tilt,t,sip);
+    circle(ctx, hand[0], hand[1], 3.2, C.cyan, true);
+    if(sip>.7) {
+      ctx.globalAlpha=(sip-.7)*3.3;
+      circle(ctx,head[0]+7,head[1]+5,1.25,'#101728',true);
+      ctx.globalAlpha=1;
     }
-    ctx.restore();
   }
 };
 
@@ -529,7 +771,7 @@ const napad = {
     skyline(ctx);
     ground(ctx);
     const wave = Math.sin(t * 7) * (1 - seg(t, 6.2, 7));
-    person(ctx, { x: 54, y: GROUND, h: 84, color: C.pink,
+    person(ctx, { author: true, x: 54, y: GROUND, h: 84, color: C.pink,
       armF: [82, 130 + wave * 7], armB: [63, 157] });
     PRODUCTS.forEach(([name, type], i) => {
       const start = .3 + i * .62;
@@ -576,7 +818,7 @@ const dcera = {
     skyline(ctx);
     ground(ctx);
     workstation(ctx, 166, 172, C.pink, t, true);
-    person(ctx, { x: 144, y: GROUND, h: 90, color: C.pink, lean: .16,
+    person(ctx, { author: true, x: 144, y: GROUND, h: 90, color: C.pink, lean: .16,
       armF: [178, 165 + Math.sin(t * 16) * 2], armB: [173, 164 - Math.sin(t * 16) * 2] });
 
     const arrive = ease(seg(t, .45, 2.1));
@@ -603,75 +845,182 @@ const dcera = {
 
 /* ---------- scene: armada ---------- */
 
-function robot(ctx, x, phase, salute, alpha, color) {
-  const w = 44;
-  const h = 54;
-  const top = GROUND - h;
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  // legs
-  const lp = phase;
-  limb(ctx, x, top + h * 0.6, x - 10 + Math.sin(lp) * 8, GROUND, 12, 12, -1, 5, color);
-  limb(ctx, x, top + h * 0.6, x + 10 - Math.sin(lp) * 8, GROUND, 12, 12, -1, 5, color);
-  // body
-  box(ctx, x - w / 2, top + 8, w, h * 0.55, color, 6);
-  box(ctx, x - w / 2 + 6, top + 14, w - 12, 8, 'rgba(11,15,26,.6)', 2);
-  // head
-  box(ctx, x - 13, top - 6, 26, 18, color, 4);
-  box(ctx, x - 8, top, 16, 5, C.cyan, 2);
-  // antenna
-  line(ctx, x, top - 6, x, top - 16, 2, 'rgba(255,255,255,.6)');
-  circle(ctx, x, top - 18, 3.5, C.pink, true);
-  // arms
-  if (salute > 0.5) {
-    limb(ctx, x + w / 2 - 4, top + 14, x + 6, top - 4, 14, 14, 1, 5, color);
-    limb(ctx, x - w / 2 + 4, top + 14, x - 14, top + 34, 14, 14, -1, 5, color);
-  } else {
-    limb(ctx, x + w / 2 - 4, top + 14, x + 20, top + 40, 14, 14, 1, 5, color);
-    limb(ctx, x - w / 2 + 4, top + 14, x - 20, top + 40, 14, 14, -1, 5, color);
+const ARMADA_UNITS = [
+  // Armor profile, face sensor, antenna, frame width, chest insignia, status glow.
+  { name:'Qwen', shell:0, visor:0, crown:1, width:24, core:0, glow:C.violet },
+  { name:'Gemma', shell:1, visor:1, crown:0, width:21, core:1, glow:C.cyan },
+  { name:'Pi', shell:2, visor:2, crown:2, width:19, core:2, glow:C.lime },
+  { name:'Codex', shell:3, visor:3, crown:3, width:25, core:3, glow:C.pink },
+  { name:'Claude', shell:4, visor:4, crown:4, width:23, core:4, glow:C.orange },
+  { name:'Hermes', shell:5, visor:5, crown:5, width:22, core:5, glow:'#ffc45a' },
+  { name:'DeepSeek', shell:6, visor:6, crown:6, width:26, core:6, glow:C.cyan },
+  { name:'Argon', shell:7, visor:7, crown:1, width:24, core:7, glow:C.violet },
+  { name:'Gemini', shell:8, visor:8, crown:7, width:21, core:8, glow:C.pink },
+  { name:'Nemotron', shell:9, visor:9, crown:3, width:27, core:9, glow:C.orange }
+];
+
+const ARMADA_HELMS = [
+ [[-17,-14],[10,-14],[17,-7],[17,7],[9,14],[-10,14],[-17,6]],
+ [[-15,-8],[-9,-15],[8,-15],[15,-8],[17,2],[8,14],[-8,14],[-17,2]],
+ [[-12,-11],[-5,-15],[5,-15],[12,-11],[15,1],[9,12],[-9,12],[-15,1]],
+ [[-18,-11],[-12,-15],[12,-15],[18,-11],[18,8],[12,14],[-12,14],[-18,8]],
+ [[-11,-15],[11,-15],[16,-9],[17,2],[10,10],[5,15],[-5,15],[-10,10],[-17,2],[-16,-9]],
+ [[-8,-15],[8,-15],[15,-8],[21,-4],[15,5],[9,14],[-9,14],[-15,5],[-21,-4],[-15,-8]],
+ [[-19,-8],[-13,-14],[13,-14],[19,-8],[16,8],[8,15],[-8,15],[-16,8]],
+ [[-9,-14],[9,-14],[18,-6],[13,10],[0,16],[-13,10],[-18,-6]],
+ [[0,-17],[13,-10],[17,4],[12,12],[-12,12],[-17,4],[-13,-10]],
+ [[-19,-10],[-10,-15],[10,-15],[19,-10],[17,10],[10,15],[-10,15],[-17,10]]
+];
+
+function armadaPlate(ctx, points, fill, rim, thickness = 1.4) {
+  ctx.beginPath();
+  points.forEach(([x, y], i) => { if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (rim) {
+    ctx.strokeStyle = rim;
+    ctx.lineWidth = thickness;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
   }
+}
+
+function armadaLimb(ctx, a, b, d, col, isLeg = false) {
+  const piece = (from, to, w) => {
+    line(ctx, ...from, ...to, w + 4, '#09111e');
+    line(ctx, ...from, ...to, w + 1, '#4d6176');
+    line(ctx, ...from, ...to, w - 1, '#263442');
+    line(ctx, from[0] - 1.7, from[1] - .4, to[0] - 1.7, to[1] - .4, 1, '#8496a8');
+  };
+  piece(a, b, isLeg ? 8 : 6);
+  piece(b, d, isLeg ? 7 : 6);
+  circle(ctx, ...b, isLeg ? 5 : 4.5, '#08121d');
+  circle(ctx, ...b, 1.8, col, true);
+}
+
+function armadaOptics(ctx, variant, col) {
+  const light=(a,b,c,d,w=2)=>line(ctx,a,b,c,d,w,col);
+  const lens=(x,y,r)=>circle(ctx,x,y,r,col,true);
+  switch (variant) {
+    case 0: light(-11,-1,-3,-1,3); light(3,-1,11,-1,3); break;
+    case 1: light(-10,-3,-5,2,2.4); light(-5,2,5,2,2.4); light(5,2,10,-3,2.4); break;
+    case 2: lens(0,-1,4.2); circle(ctx,0,-1,1.35,'#f7ffff'); break;
+    case 3: light(-12,-2,12,-2,3.8); light(-10,3,-4,3,1.3); light(4,3,10,3,1.3); break;
+    case 4: light(-10,2,-5,-2,2.4); light(5,-2,10,2,2.4); light(-3,4,3,4,1); break;
+    case 5: lens(-8,-1,3); lens(8,-1,3); light(-4,5,4,5,1.3); break;
+    case 6: [-8,0,8].forEach((x,i)=>light(x,-4+i,x,2+i,2.2)); break;
+    case 7: armadaPlate(ctx,[[0,-5],[6,-1],[0,3],[-6,-1]],col); light(-10,0,-8,0); light(8,0,10,0); break;
+    case 8: light(-11,-1,-3,-3,2.2); light(3,-3,11,-1,2.2); light(0,-2,0,4,2.2); break;
+    case 9: light(-11,-3,-3,-3,3); light(3,-3,11,-3,3); light(-7,3,7,3,1.5); break;
+  }
+}
+
+function armadaAndroid(ctx, x, phase, salute, alpha, unit) {
+  const {shell, visor, crown, width:w, core, glow} = unit;
+  const moving=phase !== null;
+  const stride=moving?Math.sin(phase):0;
+  const bounce=moving?Math.abs(Math.cos(phase))*2:0;
+  ctx.save();
+  ctx.translate(x,GROUND);ctx.scale(.90,.77);
+  ctx.globalAlpha=alpha;
+
+  // Boot contact glow, dark alloy thigh plates and visibly mechanical joints.
+  ctx.beginPath();ctx.ellipse(0,1,w*.86,3.6,0,0,2*Math.PI);ctx.fillStyle='rgba(8,12,24,.75)';ctx.fill();
+  line(ctx,-w*.46,1,w*.46,1,1,glow);
+  [-1,1].forEach(s=>{
+    const footX=s*10+s*stride*8;
+    const footY=-Math.max(0, s*stride)*3;
+    armadaLimb(ctx,[s*7,-31-bounce],[s*9+s*stride*3,-16],[footX,footY-3],glow,true);
+    armadaPlate(ctx,[[footX-5,footY-5],[footX+4,footY-5],[footX+8,footY],[footX-7,footY]],'#202d3f','#7d8ca2',1);
+  });
+
+  // Arms hinge at exposed shoulder, elbow and wrist servo joints.
+  [-1,1].forEach(s=>{
+    const a=[s*(w*.73),-57-bounce];
+    const hand=s===1
+      ?[lerp(w-3,13,salute),lerp(-38,-81,salute)-bounce]
+      :[-w+3,-36-bounce+stride*2.5];
+    const elbow=[s*(w-.2),s===1?lerp(-45,-61,salute)-bounce:-45-bounce];
+    armadaLimb(ctx,a,elbow,hand,glow);
+    box(ctx,hand[0]-3.2,hand[1]-3.5,6.4,6.8,'#62788a',1.8);
+    line(ctx,hand[0]-1.5,hand[1]-2,hand[0]-1.5,hand[1]+2,1.15,'#121e2c');
+  });
+
+  ctx.translate(0,-bounce);
+  const shoulder=w*.83, waist=11.5+(shell%3)*1.5;
+  armadaPlate(ctx,[[-shoulder,-60],[-w*.57,-67],[w*.57,-67],[shoulder,-60],[waist,-37],[0,-31],[-waist,-37]],'#172638','#8899af');
+  for(const s of [-1,1]){
+    const x0=s*shoulder;
+    const lifted=(core%3)*2.1;
+    armadaPlate(ctx,[[x0-s*7,-62-lifted],[x0+s*1,-64],[x0+s*5,-58],[x0+s*2,-52],[x0-s*4,-54]],'#354659','#879bb2',1.15);
+    line(ctx,x0-s*4,-60,x0+s*1,-58,1.4,glow);
+  }
+  line(ctx,-waist+2,-41,waist-2,-41,1.2,'#9babc0');
+  if(core===0||core===3||core===7){
+    armadaPlate(ctx,[[0,-62],[7,-57],[0,-49],[-7,-57]],'#0b1725',glow,1.5);
+    line(ctx,-2,-56,2,-56,2,glow);
+  } else if(core===1||core===5){
+    circle(ctx,0,-55,6.3,'#0b1725');
+    circle(ctx,0,-55,3.8,glow,true);
+    line(ctx,-12,-53,-7,-53,1.2,glow);
+    line(ctx,7,-53,12,-53,1.2,glow);
+  } else if(core===2||core===8){
+    [-5,0,5].forEach((x,i)=>box(ctx,x-1.6,-58+(i%2)*2,3.2,7,glow,1));
+  } else {
+    box(ctx,-8,-60,16,10,'#0b1725',2);
+    line(ctx,-5,-56,5,-56,2.3,glow);
+    line(ctx,-4,-53,1,-53,1.1,C.white);
+  }
+
+  // Ten distinct helmets. Shape, optics and crown vary independently of color.
+  ctx.translate(0,-81);
+  box(ctx,-5,9,10,10,'#111d29',1);
+  line(ctx,-4,15,4,15,1.6,'#7c91a6');
+  const antenna=(x,y,u,z)=>{line(ctx,x,y,u,z,1.4,'#a4b3ce');circle(ctx,u,z,2.15,glow,true)};
+  if(crown===1) antenna(-11,-11,-16,-21);
+  if(crown===2){antenna(-7,-11,-8,-20);antenna(7,-11,11,-18)}
+  if(crown===3){antenna(13,-8,20,-16);line(ctx,13,-8,14,-3,1.4,glow)}
+  if(crown===4){line(ctx,-14,-5,-18,-9,3.3,glow);line(ctx,14,-5,18,-9,3.3,glow)}
+  if(crown===5){antenna(0,-13,0,-21);line(ctx,-17,-4,-21,-1,2.4,glow);line(ctx,17,-4,21,-1,2.4,glow)}
+  if(crown===6){line(ctx,-9,-14,8,-17,2.9,'#a4b3ce');line(ctx,-4,-17,4,-18,1.2,glow)}
+  if(crown===7){antenna(-11,-9,-16,-17);antenna(11,-9,16,-17)}
+  armadaPlate(ctx,ARMADA_HELMS[shell],'#34465b','#b0bfd0',1.45);
+  armadaPlate(ctx,[[-12,-6],[12,-6],[13,3],[8,7],[-8,7],[-13,3]],'#080f1c','#1d2b3c',1);
+  armadaOptics(ctx,visor,glow);
+  line(ctx,-5,10,5,10,1.5,shell%2?'#9aabcd':glow);
   ctx.restore();
 }
 
-const AGENTS = ['Qwen', 'Gemma', 'Pi', 'Codex', 'Claude', 'Hermes', 'DeepSeek', 'Argon', 'Gemini', 'Nemotron'];
 
 const armada = {
   dur: 7.2,
   draw(ctx, t) {
     skyline(ctx);
     ground(ctx);
-    AGENTS.forEach((name, i) => {
+    // Raised command-deck lane for the back rank.
+    armadaPlate(ctx, [[19,107],[487,107],[482,114],[26,114]], '#16273b', '#455773', 1);
+    line(ctx, 22, 107, 484, 107, 1, 'rgba(0,247,248,.44)');
+    ARMADA_UNITS.forEach((unit, i) => {
       const rank = Math.floor(i / 5);
       const p = ease(seg(t, .25 + i * .21, 1.6 + i * .21));
       const x = lerp(-42, 58 + (i % 5) * 99, p);
-      const color = [C.violet, C.cyan, C.lime, C.pink, C.orange][i % 5];
       const salute = seg(t, 4.4 + i * .12, 4.7 + i * .12);
       ctx.save();
       ctx.translate(0, rank ? 0 : -104);
-      robot(ctx, x, p > 0 && p < 1 ? t * 14 + i : 0, salute, p, color);
+      armadaAndroid(ctx, x, p > 0 && p < 1 ? t * 14 + i : null, ease(salute), p, unit);
       ctx.globalAlpha = p;
-      txt(ctx, name, x, 124, 14, C.white);
+      box(ctx, x - 36, GROUND + 4, 72, 19, '#0f1827', 5);
+      line(ctx, x - 29, GROUND + 21, x + 29, GROUND + 21, 1.2, unit.glow);
+      txt(ctx, unit.name, x, GROUND + 13, 13, C.white);
       ctx.restore();
     });
 
     const x = lerp(667, 575, ease(seg(t, 2.6, 4)));
     const pose = ease(seg(t, 4, 4.5));
-    const general = person(ctx, { x, y: GROUND - 4, h: 94, facing: -1, color: '#cc5268',
+    person(ctx, { x, y: GROUND - 4, h: 94, facing: -1, author:true, color: C.pink,
       lean: -.06, legPhase: t > 2.6 && t < 4 ? t * 12 : null,
       armF: [x - lerp(19, 43, pose), lerp(164, 141, pose)] });
-    const [sx, sy] = general.sh;
-    const [hx, hy] = general.hip;
-    box(ctx, sx - 12, sy - 2, 23, hy - sy + 8, '#85354e', 4);
-    line(ctx, sx - 12, sy, sx - 4, sy, 4, '#ffda8d');
-    line(ctx, sx + 4, sy, sx + 11, sy, 4, '#ffda8d');
-    line(ctx, sx - 8, sy + 3, hx + 6, hy - 3, 3, '#ffda8d');
-    box(ctx, hx - 11, hy - 3, 23, 5, '#211627', 1);
-    general.feet.forEach(([fx, fy]) => {
-      line(ctx, fx + 3, fy - 3, fx - 8, fy + 2, 4, C.pink);
-      line(ctx, fx + 3, fy - 2, fx + 3, fy + 3, 2, C.pink);
-    });
-    box(ctx, general.head[0] - 13, general.head[1] - 15, 25, 8, '#85354e', 3);
-    box(ctx, general.head[0] - 17, general.head[1] - 9, 29, 3, '#ffda8d', 1);
   }
 };
 
@@ -708,6 +1057,301 @@ function apartment(ctx, x, w, h, prog, seed) {
   }
   ctx.restore();
 }
+
+/* ---------- scene: z dílny do rozsvíceného města ---------- */
+
+function hobiPoly(ctx, points, fill, outline, weight = 1) {
+  ctx.beginPath();
+  points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (outline) {
+    ctx.strokeStyle = outline;
+    ctx.lineWidth = weight;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  }
+}
+
+function hobiLamp(ctx, x, y, r, color, alpha) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, color);
+  g.addColorStop(1, 'transparent');
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.fillStyle = g;
+  ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+  ctx.restore();
+}
+
+function hobiTag(ctx, label, x, y, color, align = 'center') {
+  ctx.font = '700 14px ' + MONO;
+  const w = Math.ceil(ctx.measureText(label).width) + 22;
+  const at = align === 'left' ? x : x - w / 2;
+  box(ctx, at, y - 11, w, 22, '#11171d', 5);
+  strokeBox(ctx, at + .5, y - 10.5, w - 1, 21, 5, color, 1);
+  txt(ctx, label, at + w / 2, y + .5, 14, color);
+}
+
+function hobiMound(ctx, x, y, s, lit) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const grad = ctx.createLinearGradient(0, -49, 0, 0);
+  grad.addColorStop(0, '#a0ae55');grad.addColorStop(.54, '#677d46');grad.addColorStop(1, '#283d36');
+  ctx.beginPath();
+  ctx.moveTo(-54, 0); ctx.bezierCurveTo(-44, -3, -43, -45, -12, -48);
+  ctx.bezierCurveTo(25, -56, 38, -26, 55, 0); ctx.closePath();
+  ctx.fillStyle = grad; ctx.fill(); ctx.strokeStyle = '#b7bd7b';ctx.lineWidth = 1.1;ctx.stroke();
+  // Filament layers show up on the contour of the actual printed part.
+  for (let j = 0;j < 7;j++) {
+    const z = -42 + j * 4.7, k = 17 + j * 4.6;
+    ctx.beginPath();ctx.moveTo(-k,z+3);ctx.quadraticCurveTo(-8,z-3,k,z+2);
+    ctx.strokeStyle = 'rgba(255,230,151,.29)';ctx.lineWidth = .75;ctx.stroke();
+  }
+  hobiPoly(ctx,[[-15,-4],[15,-4],[28,0],[22,4],[-29,4]],'#a97c4c','#603f30');
+  circle(ctx,-6,-19,16,'#433526',true);
+  circle(ctx,-6,-19,13.2,'#345e50',true);
+  for (let j=0;j<4;j++) line(ctx,-13+j*4.5,-29,-13+j*4.5,-9, .8,'#79a076');
+  circle(ctx,0,-18,2.1,'#e6bb68',true);
+  circle(ctx,24,-20,7,'#4e3827',true);
+  circle(ctx,24,-20,4.6,lit?'#ffe39a':'#ab8d62',true);
+  if(lit)hobiLamp(ctx,25,-20,13,'#ffb956',.54);
+  line(ctx,24,-23,24,-17,.75,'#724d34');
+  line(ctx,21,-20,27,-20,.75,'#724d34');
+  for(const [a,b] of [[-41,-6],[-33,-3],[31,-8],[43,-5],[-25,-42]]) {
+    line(ctx,a,b,a+2,b-5,1.2,'#c7c97e');
+    line(ctx,a,b,a-1,b-4,.9,'#94af62');
+  }
+  ctx.restore();
+}
+
+function hobiWoodTree(ctx,x,y,s,lit) {
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  const bark='#a06d42', light='#e0b780', dark='#4d3529';
+  hobiPoly(ctx,[[-10,1],[-5,-45],[-1,-63],[3,-47],[8,1]],bark,dark,1.1);
+  for(let i=0;i<5;i++) {
+    ctx.beginPath();ctx.moveTo(-5+i*2.7,-8);
+    ctx.quadraticCurveTo(-6+i*3,-25,-2+i,-52);
+    ctx.strokeStyle=i%2?dark:'#c79361';ctx.lineWidth=.8;ctx.stroke();
+  }
+  for(const [a,b,r] of [[-21,-52,18],[20,-55,19],[0,-72,23],[-5,-57,23]]) {
+    hobiPoly(ctx,[[a-r,b+3],[a-r*.72,b-r*.32],[a-r*.25,b-r*.66],[a+r*.36,b-r*.7],[a+r*.84,b-r*.26],[a+r,b+5],[a+r*.45,b+13],[a-r*.64,b+12]],'#6c794b','#c4a16e',.9);
+  }
+  for(let i=0;i<11;i++) {
+    const a=-32+i*6.4;const b=-61-12*Math.cos((i-5)/4);
+    line(ctx,a,b,a+7,b-4,.8,'#a9a065');
+    line(ctx,a,b,a+7,b+2,.65,'#92814e');
+  }
+  hobiPoly(ctx,[[-23,-33],[14,-33],[23,-28],[-22,-27]],light,dark,1.2);
+  hobiPoly(ctx,[[-16,-32],[-16,-48],[7,-52],[16,-47],[16,-31]],'#c79966',dark,1);
+  hobiPoly(ctx,[[-20,-47],[-4,-61],[19,-48],[11,-43],[-17,-44]],'#8f533a','#563629',1.2);
+  line(ctx,-6,-59,13,-46,.8,'#d7a978');
+  box(ctx,-8,-44,7,9,lit?'#ffe094':'#5f412e',1);
+  box(ctx,5,-43,5,8,lit?'#ffe094':'#6a4530',1);
+  line(ctx,-22,-28,20,-28,1,'#f3bf85');
+  line(ctx,13,-28,32,-8,2,'#bd8e62');
+  line(ctx,15,-26,34,-7,1.2,dark);
+  for(let i=0;i<6;i++)line(ctx,16+i*2.52,-25+i*2.7,20+i*2.52,-25+i*2.7,.85,light);
+  if (lit) hobiLamp(ctx,0,-41,18,'#ffb75a',.57);
+  ctx.restore();
+}
+
+function hobiWorkshop(ctx,t) {
+  const bg=ctx.createLinearGradient(0,0,0,260);
+  bg.addColorStop(0,'#1b1524');bg.addColorStop(1,'#0b1720');
+  box(ctx,0,0,640,260,bg,0);
+  box(ctx,18,40,262,109,'#241f30',10);
+  strokeBox(ctx,18,40,262,109,10,'#4a4458',1);
+  for(let y=52;y<145;y+=10)for(let x=28;x<273;x+=10)circle(ctx,x,y,.81,'#61516b',true);
+  line(ctx,49,61,64,96,3,'#9b95ae');line(ctx,48,61,58,56,4,'#da9a68');
+  line(ctx,83,67,84,108,5,'#9cb9bb');line(ctx,79,73,71,65,2,'#8eaaab');line(ctx,88,73,95,66,2,'#8eaaab');
+  strokeBox(ctx,119,66,45,21,3,'#b6988f',1.3);
+  line(ctx,127,76,151,76,2,'#b6988f');
+  box(ctx,286,52,331,102,'#201e2a',6);strokeBox(ctx,286,52,331,102,6,'#544447',1.2);
+  for(let i=0;i<10;i++)line(ctx,291,60+i*10,609,60+i*10,.8,'#38303c');
+  for(let i=0;i<7;i++)line(ctx,300+i*49,55,300+i*49,154,.8,'#38303c');
+  const lamp=ctx.createLinearGradient(270,63,316,185);
+  lamp.addColorStop(0,'rgba(255,183,102,.40)');lamp.addColorStop(1,'rgba(255,184,100,0)');
+  hobiPoly(ctx,[[256,61],[294,62],[372,184],[176,184]],lamp);
+  line(ctx,227,152,221,84,4,'#8b8d9f');line(ctx,221,84,267,59,4,'#a0a1ae');
+  hobiPoly(ctx,[[251,56],[280,52],[299,65],[253,73]],'#b2a1a0','#523e47');
+  line(ctx,253,73,299,65,2,'#ffce87');
+  hobiLamp(ctx,285,163,86,'#eeb068',.14);
+  box(ctx,24,181,594,23,'#875741',4);box(ctx,24,181,594,6,'#c59167',3);
+  box(ctx,36,201,12,35,'#513a35',2);box(ctx,588,201,12,35,'#513a35',2);
+  for(let i=0;i<5;i++)line(ctx,58,190+i*2.5,578-(i%3)*18,190+i*2.5,.65,'#a57459');
+  const touch=ease(seg(t,.20,1.5));
+  const ax=184+3*Math.sin(t*2), py=155+2*Math.sin(t*3);
+  person(ctx,{x:ax,y:230,h:111,author:true,color:'#5bdfca',limbColor:'#8ce8df',lean:.53,
+      stance:15,crouch:5,armF:[lerp(230,260,touch),lerp(145,py,touch)],armB:[244,172],armBend:-1});
+  box(ctx,253,172,78,8,'#173d3b',2);strokeBox(ctx,253,172,78,8,2,'#7dbb86',1);
+  for(let i=0;i<8;i++){circle(ctx,262+i*8,175.5,1.45,'#ffd289',true);line(ctx,265+i*8,174,268+i*8,178,.65,'#89b88f')}
+  const sx=lerp(225,255,touch), sy=lerp(142,151,touch);
+  ctx.beginPath();ctx.moveTo(sx+7,sy+3);ctx.bezierCurveTo(sx-20,sy+9,351,213,363,170);
+  ctx.strokeStyle='#e0746b';ctx.lineWidth=1.35;ctx.stroke();
+  line(ctx,sx,sy,sx+17,sy+11,5,'#6a637a');
+  line(ctx,sx+16,sy+10,sx+29,sy+22,2.2,'#e4d4bd');
+  box(ctx,346,146,34,32,'#483844',4);strokeBox(ctx,346,146,34,32,4,'#a98b97',1);
+  circle(ctx,355,157,2.4,'#ff9877',true);circle(ctx,370,167,4.7,'#776773',true);
+  const a=ease(seg(t,1.2,1.6))*(1-ease(seg(t,3.8,4.4)));
+  hobiLamp(ctx,285,175,25,'#ffc869',a*(.36+.08*Math.sin(t*13)));
+  if(a>.01) {
+    ctx.save();ctx.globalAlpha*=a;
+    circle(ctx,285,175,2.1,'#ffdf95',true);
+    for(let i=0;i<7;i++){
+      const d=(t*.83+i*.147)%1, a0=3.45+i*.44;
+      const x=285+Math.cos(a0)*d*24,y=175+Math.sin(a0)*d*28+d*d*9;
+      line(ctx,x,y,x-Math.cos(a0)*3,y-Math.sin(a0)*3,1,'#ffc37f');
+    }
+    ctx.restore();
+  }
+  const reveals=ease(seg(t,1.5,2.8));
+  ctx.save();ctx.globalAlpha*=reveals;
+  hobiMound(ctx,443,177,1.03,false);hobiWoodTree(ctx,563,176,1.05,false);
+  hobiTag(ctx,'3D tisk',439,76,'#bfe7a1');
+  hobiTag(ctx,'Gravírované dřevo',533,42,'#e4b785');
+  ctx.restore();
+  hobiTag(ctx,'V dílně · pájení',22,19,'#ffce9a','left');
+}
+
+const hobiHomes=[
+  [115,116,24,32],[137,106,23,37],[162,104,30,51],[193,105,24,32],[217,111,31,34],
+  [253,99,20,39],[277,104,29,53],[305,109,22,29],[338,103,26,39],[362,110,23,43],
+  [398,106,27,42],[428,108,25,31],[453,112,29,46],[484,115,23,32],[510,117,29,41],
+  [118,138,26,32],[147,130,30,42],[212,132,27,40],[253,128,26,33],[283,135,32,54],
+  [314,133,25,41],[339,139,23,33],[392,139,27,48],[418,143,22,36],[488,151,26,50],
+  [176,157,26,37],[205,155,28,47],[232,154,26,40],[278,157,30,30],[311,158,29,39],
+  [345,165,27,39],[373,165,24,31],[403,169,30,38]
+];
+
+function hobiBuilding(ctx,x,y,w,h,i,lights) {
+  const color=['#776979','#89666b','#64777f','#787b69','#786891'][i%5];
+  const roof=['#ab7369','#9e654f','#5b627d','#9c7951','#7973a5'][i%5];
+  const wallY=y-h, d=6;
+  hobiPoly(ctx,[[x+w,wallY+5],[x+w+d,wallY-1],[x+w+d,y-6],[x+w,y]],'#353441','#161b26');
+  box(ctx,x,wallY+5,w,h-5,color,1);
+  hobiPoly(ctx,[[x-3,wallY+7],[x+w*.49,wallY-9],[x+w+3,wallY+7]],roof,'#d5a28a',.66);
+  hobiPoly(ctx,[[x+w*.49,wallY-9],[x+w*.49+d,wallY-14],[x+w+d,wallY+1],[x+w+3,wallY+7]],'#665965','#b38277',.6);
+  line(ctx,x+.7,y-1,x+w-1,y-1,1,'#242333');
+  const rows=h>39?3:2;
+  for(let a=0;a<rows;a++)for(let b=0;b<2;b++) {
+    const u=x+w*(b?.59:.22),v=wallY+13+a*9;
+    const on=lights>((i*13+a*11+b*7)%29)/35;
+    box(ctx,u,v,3.5,5,on?'#ffe1a0':'#363743',.7);
+    if(on&&((i+a+b)%3===0))hobiLamp(ctx,u+1,v+2,8,'#ffb755',.48);
+  }
+  box(ctx,x+w*.44,y-9,w*.15,8,lights>.45?'#bb8b63':'#463d43',1);
+}
+
+function hobiRail(ctx,x,y,rx,ry) {
+  for(let i=0;i<88;i++){
+    const a=2*Math.PI*i/88,s=Math.sin(a),c=Math.cos(a);
+    line(ctx,x+(rx-7)*c,y+(ry-3)*s,x+(rx+7)*c,y+(ry+3)*s,2,'#926d5b');
+  }
+  for(const k of [-3,3]) {
+    ctx.beginPath();ctx.ellipse(x,y,rx+k,ry+k*.37,0,0,2*Math.PI);
+    ctx.strokeStyle=k>0?'#cbc4b3':'#d39971';ctx.lineWidth=1.7;ctx.stroke();
+  }
+}
+
+function hobiTrain(ctx,t,cx,cy,rx,ry,lights,front) {
+  const phi=5.1+(t-6.2)*1.13;
+  for(let i=3;i>=0;i--){
+    const a=phi-i*.16;
+    if ((Math.sin(a)>.10)!==front) continue;
+    const x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    const dir=Math.atan2(ry*Math.cos(a),-rx*Math.sin(a));
+    ctx.save();ctx.translate(x,y);ctx.rotate(dir);
+    if(i===0&&lights>.3){
+      const cone=ctx.createLinearGradient(12,0,70,0);
+      cone.addColorStop(0,'rgba(255,225,129,.35)');cone.addColorStop(1,'rgba(255,225,129,0)');
+      hobiPoly(ctx,[[13,-2],[67,-14],[76,12],[13,1]],cone);
+    }
+    line(ctx,-13,4,13,4,2,'#1e2030');
+    for(const k of [-9,9]){circle(ctx,k,4,3.4,'#0c1820',true);circle(ctx,k,4,1.1,'#bda98f',true)}
+    if(i===0){
+      box(ctx,-14,-8,24,11,'#aa5148',2);box(ctx,2,-12,13,14,'#dc7461',3);
+      box(ctx,-14,-13,11,12,'#784753',2);box(ctx,-13,-16,11,3,'#e39a77',1);
+      box(ctx,8,-17,4,6,'#67545a',1);
+      circle(ctx,15,-5,2.4,'#fff0ab',true);
+      box(ctx,-11,-11,5,4,'#ffdc9a',1);
+    }else{
+      box(ctx,-14,-9,28,12,i===2?'#475f6d':'#67724e',2);
+      line(ctx,-12,-9,12,-9,1,'#cdad8b');
+      for(const k of [-9,-3,3,9])box(ctx,k,-6,3.1,4,lights>.3?'#ffd391':'#60636e',.65);
+    }
+    if(i>0)line(ctx,-14,2,-18,2,1,'#b09780');
+    ctx.restore();
+  }
+}
+
+function hobiCity(ctx,t,inset) {
+  const night=ctx.createLinearGradient(0,0,0,260);
+  night.addColorStop(0,'#171423');night.addColorStop(.55,'#1e2b3b');night.addColorStop(1,'#111821');
+  box(ctx,0,0,640,260,night,0);
+  hobiLamp(ctx,358,125,236,'#55476b',.31);
+  for(let i=0;i<36;i++) {
+    const x=(17+i*103)%624+8,y=(11+i*23)%74+3;
+    circle(ctx,x,y,i%7===0?1.1:.6,i%5===0?'#dacdc4':'#766d86',true);
+  }
+  hobiPoly(ctx,[[0,99],[49,63],[91,82],[124,58],[175,88],[222,64],[284,88],[306,72],[367,97],[410,68],[474,86],[510,57],[572,83],[610,67],[640,95],[640,138],[0,138]],'#242d40');
+  const lights=ease(seg(t,5.25,8.35));
+  ctx.save();ctx.translate(320,149);ctx.scale(1-inset*.10,1-inset*.10);ctx.translate(-320,-149);
+  hobiPoly(ctx,[[28,141],[96,98],[544,98],[610,145],[593,232],[49,232]],'#795645','#b18561',1.3);
+  hobiPoly(ctx,[[49,211],[593,211],[593,232],[49,232]],'#4e3a35','#a77556',1.5);
+  for(let i=0;i<4;i++)line(ctx,52,216+i*4,587,216+i*4,.76,'#765646');
+  hobiPoly(ctx,[[29,141],[96,98],[544,98],[610,145],[591,210],[51,210]],'#334a43','#b68e64',1.4);
+  hobiPoly(ctx,[[36,140],[106,102],[544,102],[600,145],[589,206],[54,206]],'#46574b');
+  for(let i=0;i<8;i++) {
+    const q=65+i*64;
+    hobiPoly(ctx,[[q,159],[q+15,118],[q+48,120],[q+64,150],[q+55,177],[q+8,177]],i%2?'#536857':'#5d6d59');
+  }
+  ctx.beginPath();ctx.moveTo(361,109);ctx.bezierCurveTo(343,123,437,139,439,166);
+  ctx.bezierCurveTo(444,181,496,192,551,191);
+  ctx.strokeStyle='#263f51';ctx.lineWidth=14;ctx.stroke();
+  ctx.strokeStyle='#55a1a8';ctx.lineWidth=9.5;ctx.stroke();
+  ctx.strokeStyle='#7db9b6';ctx.lineWidth=1;ctx.stroke();
+  hobiRail(ctx,322,164,255,37);
+  // A deliberately visible wooden bridge across the miniature river.
+  for(const x of [442,451,460,469])line(ctx,x,176,x,187,1.7,'#9e7a5a');
+  line(ctx,440,178,475,179,3,'#c9a373');line(ctx,441,175,474,176,1.7,'#d9b786');
+  hobiTrain(ctx,t,322,164,255,37,lights,false);
+  for(let i=0;i<hobiHomes.length;i++){
+    const [x,y,w,h]=hobiHomes[i];hobiBuilding(ctx,x,y,w,h,i,lights);
+  }
+  hobiMound(ctx,116,176,1.15,lights>.55);
+  hobiMound(ctx,163,178,.72,lights>.55);
+  hobiWoodTree(ctx,537,174,1.23,lights>.46);
+  hobiWoodTree(ctx,570,171,.72,lights>.46);
+  for(let i=0;i<11;i++){
+    const x=63+i*50+(i%2)*6,y=191+(i%3)*3;
+    line(ctx,x,y,x,y-9,1.25,'#927d66');
+    if(lights>i*.069){hobiLamp(ctx,x,y-9,10,'#ffc277',.43);circle(ctx,x,y-9,1.45,'#ffdfa0',true)}
+  }
+  hobiTrain(ctx,t,322,164,255,37,lights,true);
+  box(ctx,69,219,45,10,'#272933',2);strokeBox(ctx,69,219,45,10,2,'#b28068',.8);
+  box(ctx,73,221,10,5,lights>.4?'#99dfa0':'#506158',1);
+  for(let i=0;i<5;i++)circle(ctx,87+i*5,224,.8,'#aa7464',true);
+  line(ctx,115,224,142,224,1.1,'#d47d7c');line(ctx,142,224,150,233,1.1,'#d47d7c');
+  ctx.restore();
+  hobiTag(ctx,'Z dílny · město na hraní',21,20,'#ffcf91','left');
+  hobiTag(ctx,'Hobitín',114,244,'#bce3a0');
+  hobiTag(ctx,'Elfí svět',534,244,'#e0c394');
+}
+
+const hobitin = {
+  dur: 11,
+  poster: 9.1,
+  draw(ctx, t) {
+    const reveal=ease(seg(t,4.0,5.62));
+    if(reveal<1)hobiWorkshop(ctx,t);
+    if(reveal>0){
+      ctx.save();ctx.globalAlpha=reveal;
+      hobiCity(ctx,t,1-reveal);
+      ctx.restore();
+    }
+  }
+};
 
 const slozite = {
   dur: 6.5,
@@ -860,7 +1504,7 @@ const slozite = {
 
     // observer watching the neighborhood take shape
     person(ctx, {
-      x: 176, y: GROUND, h: 74, facing: 1, color: C.cyan,
+      author: true, x: 176, y: GROUND, h: 74, facing: 1, color: C.cyan,
       lean: -0.04, armF: [188, GROUND - 62], armB: [166, GROUND - 40], alpha: A
     });
     ctx.globalAlpha = 1;
@@ -962,12 +1606,35 @@ function ratingToy(ctx, x, y, front) {
   }
 }
 
+// An easy, one-time bloom only for five stars; the final frame stays still.
+function ratingFireworks(ctx, t) {
+  for (const [x, y, radius, color, start] of [
+    [106, 69, 51, C.pink, 2.45], [557, 59, 52, C.cyan, 2.66], [502, 82, 26, C.lime, 2.88]
+  ]) {
+    const p = ease(seg(t, start, start + .78));
+    if (p <= 0) continue;
+    ctx.save();
+    ctx.globalAlpha = .67 * p;
+    for (let i = 0; i < 13; i++) {
+      const angle = i * Math.PI * 2 / 13;
+      const end = radius * p * (.74 + (i % 3) * .13);
+      const inner = end * .54;
+      const ux = Math.cos(angle), uy = Math.sin(angle);
+      line(ctx, x + ux * inner, y + uy * inner, x + ux * end, y + uy * end, 2.2, color);
+      if (i % 3 === 0) circle(ctx, x + ux * (end + 4), y + uy * (end + 4), 2, color, true);
+    }
+    ctx.restore();
+  }
+}
+
 const hodnoceni = {
   dur: 4.7,
   draw(ctx, t, vote = 0) {
     chronicleStage(ctx, vote === 5 ? C.lime : C.pink);
     const walk = vote ? ease(seg(t, 1.10, 2.45)) : 0;
     const showPoint = vote && t >= 2.45;
+    const cheer = vote === 5 && showPoint;
+    if (cheer) ratingFireworks(ctx, t);
     box(ctx, 177, 24, 286, 77, '#101725', 11);
     strokeBox(ctx, 177, 24, 286, 77, 11, C.cyan, 1.4);
     txt(ctx, 'FORMULÁŘ 05/05', 320, 44, 13, C.cyan);
@@ -976,8 +1643,20 @@ const hodnoceni = {
       star(ctx, 236 + i * 42, 74, i < vote || !vote || (i === 4 && showPoint) ? '#ffe086' : '#59617a');
     }
 
-    person(ctx, { x: 101, y: GROUND, h: 82, color: C.lime, facing: 1 });
+    const placard = vote > 0 && vote < 5 && showPoint;
+    person(ctx, { author: true, x: 101, y: GROUND, h: 82, color: C.lime, facing: 1,
+      armF: placard ? [143, 166] : cheer ? [126, 117 - Math.sin(t * 7) * 5] : undefined,
+      armB: cheer ? [77, 117 + Math.sin(t * 7) * 5] : undefined });
+    if (cheer) speech(ctx, 'DĚKUJU!', 106, 92, 110, C.lime);
     txt(ctx, 'AUTORKA', 101, GROUND + 18, 12, C.lime);
+    if (placard) {
+      line(ctx, 143, 138, 143, 204, 4, '#aeb6d9');
+      box(ctx, 142, 128, 234, 48, '#221630', 7);
+      strokeBox(ctx, 142, 128, 234, 48, 7, C.pink, 2);
+      txt(ctx, 'NE, NE, NE!', 259, 142, 19, '#ffd1f2');
+      txt(ctx, 'TUDY CESTA NEVEDE!', 259, 161, 17, '#ffd1f2');
+      circle(ctx, 143, 166, 3.2, '#fff0de', true);
+    }
     const x = lerp(265, 448, walk);
     ratingAndroid(ctx, x, C.pink, walk > 0 && walk < 1 ? t * 23 : null,
       showPoint ? [411, 100] : null, !vote || t < 1.10 ? 'front' : 'side');
@@ -1175,13 +1854,14 @@ function sonnetWorkstation(ctx,t,off) {
   const figure='#c0a3ff', shade='#6956a2';
   line(ctx,414,174,443,176,10,shade);
   line(ctx,443,176,439,201,8,shade);
-  line(ctx,439,201,450,201,5,shade);
+  chronicleHeel(ctx,439,202,1,87);
   line(ctx,414,177,433,180,10,figure);
   line(ctx,433,180,436,209,8,figure);
-  line(ctx,436,209,447,209,5,figure);
-  line(ctx,414,173,415,141,16,figure);
+  chronicleHeel(ctx,436,210,1,87);
+  chronicleUniform(ctx,[414,173],[415,141],87);
   blonde(ctx,416,123,12,1,1);
-  circle(ctx,416,123,10,'#dabff8',true);
+  circle(ctx,416,123,10,'#f5c69d',true);
+  blondeFringe(ctx,416,123,12,1);
   circle(ctx,421,122,1.8,'#251636',true);
   line(ctx,421,128,425,127,1.1,'#624377');
 
@@ -1454,7 +2134,7 @@ const rozlouceni = {
     line(ctx, 582, 153, 576, 147, 2, C.cyan);
     line(ctx, 582, 153, 576, 159, 2, C.cyan);
 
-    const human = person(ctx, { x: 139, y: GROUND, h: 94, color: C.lime, facing: 1,
+    const human = person(ctx, { author: true, x: 139, y: GROUND, h: 94, color: C.lime, facing: 1,
       armF: authorWipe ? [151, 123 + 6 * ease(seg(t, 5.45, 5.85))] :
         authorWave ? [176 + Math.sin(t * 18) * 7, 116] : undefined });
     if (t >= 5.17 && t < 5.93) {
@@ -1506,7 +2186,270 @@ const rozlouceni = {
   }
 };
 
-const SCENES = { firma, doom, napad, dcera, armada, slozite, layastones, layakolo, sonnet, milokosik, rozlouceni };
+// Chronicle: a finished project lasts exactly until the next good idea.
+const ZATIM_LIST = [
+  '01  Zpřesnit automatický rig',
+  '02  Sladit mimiku s kamerou',
+  '03  Zapojit druhý počítač',
+  '04  Vyladit export scén',
+  '05  Přidat další ukázky',
+  '06  Sepsat další seznam',
+  '07  A ještě jedna drobnost…'
+];
+
+const projektyzatim = {
+  dur: 8.6,
+  draw(ctx, t) {
+    chronicleStage(ctx, C.violet);
+    const idea = ease(seg(t, 1.28, 1.85));
+    const crossed = ease(seg(t, 2.45, 3.17));
+    const write = seg(t, 3.2, 7.8);
+    const roll = easeOut(seg(t, 3.05, 8.02));
+    const keys = t > 3.1 && t < 7.9 ? Math.sin(t * 37) * 4 : 0;
+    const track = Math.max(0, write * 15 - 8);
+    const paperBottom = 107 + 111 * roll;
+    const eye = 145 + idea * 5;
+
+    // The author goes from leaning back to hovering over the keyboard.
+    box(ctx, 142, 185, 110, 8, '#5b5677', 3);
+    box(ctx, 155, 192, 5, 23, '#45536b', 1);
+    box(ctx, 229, 192, 5, 23, '#45536b', 1);
+    box(ctx, 175, 177, 42, 7, '#c2b9e8', 3);
+    strokeBox(ctx, 218, 132, 38, 40, 4, '#a3a9d2', 2);
+    box(ctx, 222, 136, 30, 31, '#192946', 2);
+    for (let i = 0; i < 3; i++) line(ctx, 227, 143 + 8 * i, 244 - i * 4, 143 + 8 * i, 2, C.cyan);
+    line(ctx, 237, 171, 235, 184, 3, '#a3a9d2');
+    person(ctx, { author: true, x: 118, y: GROUND, h: 96, color: C.lime,
+      lean: -.05 + idea * .17,
+      armF: idea > 0 && crossed === 0 ? [171, eye - 21 * idea] : [190, 177 + keys],
+      armB: [idea > 0 ? 168 : 130, 179 - keys] });
+    txt(ctx, 'AUTORKA', 117, 230, 14, C.lime);
+
+    // Glassy paper roll; new lines keep pushing older entries through the window.
+    box(ctx, 283, 32, 326, paperBottom - 32, '#191c36', 13);
+    strokeBox(ctx, 283, 32, 326, paperBottom - 32, 13, '#8574cf', 2);
+    txt(ctx, 'STAV PROJEKTŮ', 445, 53, 14, C.cyan);
+    txt(ctx, 'DOKONČENO', 445, 81, 33, C.lime);
+    if (crossed) line(ctx, 337, 75, lerp(337, 552, crossed), lerp(75, 88, crossed), 5, C.pink);
+
+    if (roll > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(298, 104, 294, paperBottom - 104);
+      ctx.clip();
+      const last = Math.min(ZATIM_LIST.length, Math.ceil(write * ZATIM_LIST.length));
+      for (let i = 0; i < last; i++) {
+        const label = ZATIM_LIST[i];
+        const shown = clamp(Math.ceil((write * ZATIM_LIST.length - i) * (label.length + 4)), 0, label.length);
+        const row = 120 + 15.1 * i - track;
+        txt(ctx, label.slice(0, shown), 309, row, 17, i === 6 ? C.pink : C.white, 'left');
+      }
+      ctx.restore();
+      box(ctx, 288, paperBottom - 4, 316, 12, '#2e2c52', 6);
+      strokeBox(ctx, 288, paperBottom - 4, 316, 12, 6, '#8574cf', 1.5);
+      if (write > .68) txt(ctx, 'A TO JE PRVNÍ STRANA.', 445, 243, 17, C.cyan);
+    }
+
+    if (t < 1.3) speech(ctx, 'Hotovo!', 132, 63, 117, C.lime);
+    else if (t < 3.37) {
+      speech(ctx, 'Počkat. Já mám nápad!', 135, 63, 235, C.lime);
+      bulb(ctx, 183, 110, 11, C.orange, idea);
+    } else {
+      speech(ctx, 'Jen jedna drobnost…', 134, 63, 235, C.lime);
+    }
+  }
+};
+
+/* ---------- scene: toast after the last chapter ---------- */
+const TOAST_CONTACT = 3.25;
+const TOAST_SKY = [
+  [104, 68, 3.43, 68, C.pink, 0],
+  [528, 72, 3.73, 71, C.cyan, 1],
+  [327, 47, 4.12, 72, '#ffd381', 2],
+  [518, 63, 5.57, 78, C.violet, 3],
+  [148, 51, 5.91, 61, C.cyan, 4],
+  [337, 58, 6.18, 83, C.pink, 5],
+  [64, 101, 6.72, 43, '#ffd381', 6],
+  [596, 105, 6.88, 42, '#ffd381', 7]
+];
+
+function toastBurst(ctx, t, [x, y, start, radius, color, index]) {
+  const age = t - start;
+  if (age < 0 || age > 2.45) return;
+  const u = seg(age, 0, 1.48);
+  const reach = 1 - Math.pow(1 - u, 2.2);
+  const fade = ease(seg(age, 0, .13)) * (1 - ease(seg(age, 1.08, 2.45)));
+  glow(ctx, x, y, radius * (0.35 + reach), color, fade * .17);
+  for (let i = 0; i < 36; i++) {
+    const theta = i * Math.PI / 18 + index * .37;
+    const ring = i % 3 === 0;
+    const k = .74 + .26 * (Math.sin(i * 84.9 + index * 6.7) * .5 + .5);
+    const dist = reach * radius * (ring ? .58 : 1) * k;
+    const sink = 13 * age * age;
+    const endX = x + Math.cos(theta) * dist;
+    const endY = y + Math.sin(theta) * dist + sink;
+    const trail = Math.min(dist * .75, 4 + dist * .26);
+    const fromX = x + Math.cos(theta) * (dist - trail);
+    const fromY = y + Math.sin(theta) * (dist - trail) + sink - Math.min(7, 7 * age);
+    ctx.globalAlpha = fade * (ring ? .57 : .88);
+    line(ctx, fromX, fromY, endX, endY, ring ? 1.1 : 1.7, color);
+    ctx.globalAlpha = fade * (.7 + .3 * Math.cos(i * 6.13 + age * 5));
+    circle(ctx, endX, endY, ring ? 1.05 : 1.55, i % 4 === 0 ? C.white : color, true);
+  }
+  ctx.globalAlpha = fade;
+  circle(ctx, x, y + 3 * age, 2.4 * (1 - .67 * reach), C.white, true);
+  ctx.globalAlpha = 1;
+}
+
+// A transparent stemmed glass anchored at the gripping hand.
+function toastGlass(ctx, x, y, tilt, color, lift) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(tilt);
+  const rimY = -25;
+  ctx.lineWidth = 2.2;
+  ctx.strokeStyle = '#effcff';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-11.6, rimY);
+  ctx.lineTo(-8.6, -13);
+  ctx.quadraticCurveTo(-7, -8, 0, -8);
+  ctx.quadraticCurveTo(7, -8, 8.6, -13);
+  ctx.lineTo(11.6, rimY);
+  ctx.closePath();
+  ctx.fillStyle = '#161a32';
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-8.9, -18.4 + lift);
+  ctx.quadraticCurveTo(-1, -19 - lift * .45, 8.7, -18.4 - lift);
+  ctx.quadraticCurveTo(8, -9, 0, -9);
+  ctx.quadraticCurveTo(-7, -9, -8.9, -18.4 + lift);
+  ctx.fillStyle = color;
+  ctx.fill();
+  line(ctx, 0, -8, 0, 4, 2, '#effcff');
+  line(ctx, -5, 5, 5, 5, 2, '#effcff');
+  line(ctx, -7, -22, -6.1, -19.3, 1.1, '#fff');
+  ctx.restore();
+}
+
+function toastAndroid(ctx, x, y, hand, side, color, celebrate, t) {
+  const shoulder = [x + side * 13, y - 67];
+  const hip = [x, y - 33];
+  const h = Math.sin(t * 3 + x) * celebrate * 1.8;
+  const spare = [x - side * (26 + celebrate * 13), y - 42 - celebrate * 45];
+  const elbow = ik(...shoulder, ...hand, 44, 44, side);
+  const rear = ik(x - side * 11, y - 65, ...spare, 26, 26, -side);
+  line(ctx, x - side * 11, y - 65, ...rear, 8, '#273149');
+  line(ctx, ...rear, ...spare, 7, '#273149');
+  circle(ctx, ...rear, 3.5, color, true);
+  circle(ctx, ...spare, 4, color, true);
+  for (const sh of [-8, 8]) {
+    const foot = x + sh * 1.35;
+    line(ctx, hip[0] + sh, hip[1], foot, y - 4, 8, '#26304a');
+    line(ctx, foot - 6, y - 3, foot + 6, y - 3, 5, color);
+  }
+  box(ctx, x - 16, y - 72, 32, 41, '#101629', 8);
+  strokeBox(ctx, x - 16, y - 72, 32, 41, 8, color, 2.6);
+  box(ctx, x - 8, y - 60, 16, 11, '#202d47', 3);
+  line(ctx, x - 5, y - 54, x - 1, y - 54, 2, color);
+  circle(ctx, x + 5, y - 54, 1.7, color, true);
+  line(ctx, x - 6, y - 34, x + 6, y - 34, 1.4, color);
+  line(ctx, ...shoulder, ...elbow, 8, '#263149');
+  line(ctx, ...elbow, ...hand, 7, '#394767');
+  line(ctx, ...elbow, ...hand, 1.7, color);
+  circle(ctx, ...elbow, 3.4, color, true);
+  circle(ctx, ...shoulder, 3.5, color, true);
+  box(ctx, x - 17, y - 111 + h, 34, 32, '#101629', 9);
+  strokeBox(ctx, x - 17, y - 111 + h, 34, 32, 9, color, 2.6);
+  box(ctx, x - 12, y - 104 + h, 24, 15, '#20273f', 6);
+  line(ctx, x, y - 111 + h, x + side * 4, y - 121 + h, 1.8, color);
+  circle(ctx, x + side * 4, y - 122 + h, 2.7, color, true);
+  for (const d of [-5, 5]) {
+    if (celebrate > .3) {
+      line(ctx, x + d - 2, y - 96 + h, x + d, y - 99 + h, 1.6, color);
+      line(ctx, x + d, y - 99 + h, x + d + 2, y - 96 + h, 1.6, color);
+    } else circle(ctx, x + d + side * 1.3, y - 97 + h, 2, color, true);
+  }
+  line(ctx, x - 3, y - 85 + h, x + 3, y - 85 + h, 1.6, color);
+}
+
+const pripitek = {
+  dur: 9.1,
+  poster: 7.24,
+  draw(ctx, t) {
+    const bg = ctx.createLinearGradient(0, 0, 0, 260);
+    bg.addColorStop(0, '#050510');
+    bg.addColorStop(.65, '#10112a');
+    bg.addColorStop(1, '#080913');
+    box(ctx, 0, 0, 640, 260, bg);
+    for (let i = 0; i < 39; i++) {
+      const px = 20 + (i * 193) % 600, py = 13 + (i * 53) % 168;
+      ctx.globalAlpha = .18 + .18 * ((i * 7) % 5) / 5;
+      circle(ctx, px, py, i % 7 === 0 ? 1.5 : .65, i % 2 ? C.cyan : C.white, true);
+    }
+    ctx.globalAlpha = 1;
+    for (const burst of TOAST_SKY) toastBurst(ctx, t, burst);
+    skyline(ctx);
+    ground(ctx);
+    const join = ease(seg(t, 1.70, TOAST_CONTACT));
+    const part = ease(seg(t, TOAST_CONTACT + .13, 4.62));
+    const cheers = ease(seg(t, TOAST_CONTACT + .23, 4.72));
+    const raise = ease(seg(t, .5, 1.70));
+    const lean = join * (1 - part);
+    const bob = Math.sin(t * 4.1) * cheers * 2;
+    // Move the raised glasses below the figures' faces first, then pitch
+    // both outlying rims into the center glass at exactly the contact height.
+    const tip = ease(seg(join, .72, 1));
+    const gripY = lerp(174, 145, raise) - 21 * (part + (1 - part) * tip);
+    const left = [lerp(258, 318.5, lean), gripY - lean * 2.45 - part * 7 + bob];
+    const mid = [lerp(328, 346, lean), gripY - part * 9 - bob];
+    const right = [lerp(389, 373.5, lean), gripY - lean * 2.45 - part * 7 + bob];
+    const hx = 290 + 11 * lean;
+    const leftC = C.cyan, rightC = C.pink, humanC = C.lime;
+    glow(ctx, 320, 204, 160, '#91236e', .19 + cheers * .12);
+    toastAndroid(ctx, 228 + 10 * lean, GROUND, left, 1, leftC, cheers, t);
+    toastAndroid(ctx, 421 - 7 * lean, GROUND, right, -1, rightC, cheers, t);
+    const hero = person(ctx, { x: hx, y: GROUND, h: 116, author:true, color: humanC, lean: .065 + .08 * lean, facing: 1,
+      armF: mid, armB: [hx - 16 - cheers * 16, GROUND - 42 - cheers * 57] });
+    if (cheers > .03) {
+      ctx.globalAlpha = cheers;
+      ctx.strokeStyle = '#10152a';
+      ctx.lineWidth = 1.45;
+      ctx.beginPath();
+      ctx.arc(hero.head[0] + 4.9, hero.head[1] + 1.3, 4.3, .15, Math.PI - .12);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    const clinkAge = t - TOAST_CONTACT;
+    const wobble = clinkAge >= 0 && clinkAge < .75 ? Math.sin(clinkAge * 30) * (.75 - clinkAge) * .08 : 0;
+    toastGlass(ctx, ...left, .18 * lean + wobble, '#9df8ff', wobble * 15);
+    toastGlass(ctx, ...mid, -wobble, '#ffe397', -wobble * 12);
+    toastGlass(ctx, ...right, -.18 * lean + wobble, '#ffb8ee', wobble * 10);
+    for (const [hand, c] of [[left, leftC], [mid, humanC], [right, rightC]]) circle(ctx, hand[0], hand[1], 3.5, c, true);
+    if (clinkAge >= 0 && clinkAge <= .62) {
+      const alpha = 1 - ease(seg(clinkAge, .12, .62));
+      const radius = 4 + easeOut(seg(clinkAge, 0, .62)) * 29;
+      glow(ctx, 346, 100, radius * 2, '#fff4bd', alpha * .5);
+      ctx.globalAlpha = alpha;
+      for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4;
+        line(ctx, 346 + Math.cos(a) * radius * .59, 100 + Math.sin(a) * radius * .59,
+          346 + Math.cos(a) * radius, 100 + Math.sin(a) * radius, 2, '#fff4bd');
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (cheers > 0) {
+      ctx.globalAlpha = cheers;
+      box(ctx, 153, 222, 334, 26, '#101425', 13);
+      strokeBox(ctx, 153, 222, 334, 26, 13, '#66438e', 1);
+      txt(ctx, 'Na to, co teprve vznikne!', 320, 235, 16, '#ffe6ad');
+      ctx.globalAlpha = 1;
+    }
+  }
+};
+
+const SCENES = { firma, doom, napad, dcera, armada, slozite, layastones, layakolo, sonnet, milokosik, rozlouceni, projektyzatim, hobitin, pripitek };
 
 /* ---------- engine ---------- */
 

@@ -1,14 +1,14 @@
 import {attachDownloads} from './animation-downloads.js?v=4';
 import {bindFace} from './facial-controls.js?v=9';
-import {attachValkyraFx,VAELITH_FX_CLIP_ORDER} from './valkyra-fx.js?v=5';
+import {attachValkyraFx,VAELITH_FX_CLIP_ORDER} from './valkyra-fx.js?v=6';
 import {characters as catalog,labels as baseLabels} from './character-data.js?v=16';
 import {attachCharacterCamera} from './character-camera.js?v=3';
 import {installVaelithHands} from './vaelith-hands.js?v=1';
 import {vaelithClipList,vaelithExtraLabels,vaelithExpressionFrame,vaelithShapeKey} from './vaelith-performance.js?v=1';
-const VAELITH_HIGHLIGHT='T10_07_SKL_BD_2';
-const galleryClips=names=>vaelithClipList(names,VAELITH_FX_CLIP_ORDER);
+const VAELITH_HIGHLIGHT='Mon_BlackDragon31_Btl_Skl05_2';
+const galleryClips=names=>vaelithClipList(names,[VAELITH_HIGHLIGHT,...VAELITH_FX_CLIP_ORDER]);
 const characters=catalog.map(c=>c.id==='valkyra'?{...c,src:c.src.split("?")[0]+"?v=hip-fix-1",clips:galleryClips(c.clips),previewOnly:true}:c);
-const labels={...baseLabels,...vaelithExtraLabels,[VAELITH_HIGHLIGHT]:'Levitace s runami',Mon_BlackDragon31_Btl_Skl04_2:'Runový let a dopad'};
+const labels={...baseLabels,...vaelithExtraLabels,T10_07_SKL_BD_2:'Levitace s runami',[VAELITH_HIGHLIGHT]:'Dovednost 5',Mon_BlackDragon31_Btl_Skl04_2:'Runový let a dopad'};
 let viewerRuntime;
 function runtime(){
  if(!viewerRuntime)viewerRuntime=import('/assets/vendor/model-viewer-3.5.0.min.js?face=1').catch(error=>{viewerRuntime=null;throw error});

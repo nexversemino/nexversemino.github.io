@@ -376,11 +376,11 @@ class FxLayer {
       const lifted = i % 3 === 0;
       const direction = i % 2 ? 1 : -1;
       this.smoke.push({
-        x:x+rand(-6,6)*S,y:y+rand(-2,3)*S,age:0,
+        x:x+direction*rand(5,lifted?38:56)*S,y:y+rand(-1,lifted?5:12)*S,age:0,
         vx:direction*rand(lifted?6:34,lifted?31:105)*S,
         vy:rand(lifted?-39:-12,lifted?-16:-2)*S,
         life:rand(lifted?1.55:1.15,lifted?2.45:1.9),
-        size:rand(8,21)*S,aspect:lifted?1.14:1.95,
+        size:rand(lifted?15:16,lifted?33:31)*S,aspect:lifted?1.20:1.80,
         color:i%2 ? COLORS.dust : [107,97,87],
       });
     }
@@ -406,8 +406,8 @@ class FxLayer {
       if(p.age>=p.life){this.smoke.splice(i,1);continue;}
       p.x+=p.vx*dt;p.y+=p.vy*dt;
       p.vx *= Math.exp(-1.9*dt);p.vy *= Math.exp(-.65*dt);
-      const k=p.age/p.life,r=p.size*(.6+1.65*Math.sqrt(k));
-      const a=.43*Math.min(1,k/.07)*(1-k)**1.45;
+      const k=p.age/p.life,r=p.size*(.83+1.42*Math.sqrt(k));
+      const a=.63*Math.min(1,.45+k/.05)*(1-k)**1.35;
       ctx.save();ctx.translate(p.x,p.y);ctx.scale(p.aspect,1);
       const g=ctx.createRadialGradient(0,0,r*.12,0,0,r);
       g.addColorStop(0,this.rgb(p.color,a));g.addColorStop(.52,this.rgb(p.color,a*.49));g.addColorStop(1,this.rgb(p.color,0));
@@ -475,6 +475,15 @@ class SceneFx {
     const sample = meshes.find((m) => m.isSkinnedMesh) || meshes[0];
     if (!camera || !sample) throw new Error("scéna bez modelu");
     this.camera = camera;
+    // model-viewer's transparent shadow floor otherwise writes foreground
+    // depth across the whole quad, hiding real runes placed below the soles.
+    // Keep scene depth testing for the armor and boots.
+    this.shadowFloorMaterial = scene.shadow?.floor?.material;
+    if (this.shadowFloorMaterial) {
+      this.shadowDepthWrite = this.shadowFloorMaterial.depthWrite;
+      this.shadowFloorMaterial.depthWrite = false;
+    }
+
     // efekty na vlastní vrstvě: kamera je vidí, stínová kamera ne
     this.layer = 1;
     camera.layers.enable(this.layer);
@@ -489,6 +498,8 @@ class SceneFx {
     this.ringInner = this.add(this.plane(this.tex.runes, HEX.gold, 5));
     this.groundGlow = this.add(this.plane(this.tex.soft, HEX.crimson, 4));
     this.hands = [0, 1].map(() => this.add(this.plane(this.tex.soft, HEX.crimson, 6)));
+    this.ringOuter.material.emissiveIntensity = 2.45;
+    this.ringInner.material.emissiveIntensity = 2.15;
     this.ringOuter.rotation.x = -Math.PI / 2;
     this.ringInner.rotation.x = -Math.PI / 2;
     this.groundGlow.rotation.x = -Math.PI / 2;
@@ -815,9 +826,11 @@ class SceneFx {
       );
     } else {
       const disc = this.add(this.billboard(this.tex.runes, HEX.crimson, 25));
+      disc.material.emissiveIntensity = 2.2;
       disc.userData.baseOpacity = 1;
       disc.scale.setScalar(size * 2.2);
       const inner = this.add(this.billboard(this.tex.runes, HEX.gold, 25));
+      inner.material.emissiveIntensity = 1.8;
       inner.userData.baseOpacity = 0.8;
       inner.scale.setScalar(size * 1.5);
       const glow = this.add(this.billboard(this.tex.soft, HEX.crimson, 25));
@@ -873,6 +886,10 @@ class SceneFx {
       for (const texture of Object.values(this.tex)) texture.dispose?.();
     }
     this.unit?.dispose?.();
+    if (this.shadowFloorMaterial) {
+      this.shadowFloorMaterial.depthWrite = this.shadowDepthWrite;
+    }
+
   }
 }
 
@@ -948,11 +965,11 @@ function analyzeClip(root,mixer,action,bones,height,gridY){
   let up=ys[0]>air;
   for(let s=1;s<=steps;s++){
    if(!up&&ys[s]>air){up=true;events.push({t:Math.max(0,(s-3)*dt),type:'takeoff',bone:bones.feet[0]||bones.pelvis,power:1.6});}
-   else if(up&&ys[s]<air){up=false;let land=s;while(land<steps&&ys[land+1]<ys[land]-.002*H)land++;events.push({t:land*dt,type:'slam',bone:bones.feet[0]||bones.pelvis,power:2.6});}
+   else if(up&&ys[s]<air){up=false;let land=s;while(land<steps&&ys[land+1]<ys[land]-.002*H)land++;events.push({t:land*dt,type:'slam',landing:true,bone:bones.feet[0]||bones.pelvis,power:2.6});}
   }
  }
  events.sort((a,b)=>a.t-b.t);
- const merged=[];for(const e of events){const last=merged[merged.length-1];if(last&&last.type===e.type&&e.t-last.t<.14){if(e.power>last.power)merged[merged.length-1]=e;}else merged.push(e);}
+ const merged=[];for(const e of events){const last=merged[merged.length-1];if(last&&last.type===e.type&&e.t-last.t<.14){if(e.landing||(!last.landing&&e.power>last.power))merged[merged.length-1]=e;}else merged.push(e);}
 
  return {events:merged,ground,fwd};
 }
@@ -1058,7 +1075,8 @@ export function attachValkyraFx({ wrap, api, model }) {
     }
     if (type !== "slam") return;
     if (style === "impact" || style === "epic" || style === "death") {
-      if (floor) layer.landingDust(floor.x, floor.y, power);
+      const flightClip = /(?:Btl_Skl0[458]_2|T10_07_SKL_BD_2)$/.test(state.name);
+      if (floor && (!flightClip || event.landing)) layer.landingDust(floor.x, floor.y, power);
       fx.ripple(p, h*.15, h*(.42+.16*power), 1.10, HEX.ember, fx.tex.crack, .65, true);
     }
     fx.ripple(p, h*.05, h*(.9+.45*power), .55+.1*power, energy ? HEX.crimson : HEX.ember, fx.tex.ring, energy ? .85 : .55, true);

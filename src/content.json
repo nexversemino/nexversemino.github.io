@@ -626,7 +626,7 @@
             "Pracovní počítač musí být připojený a mít dostupný nástroj, který danou úlohu zvládne.",
             "U podporovaných úloh lze sledovat průběh a po dokončení převzít výsledek z fronty."
           ],
-          "note": "Některé integrace a úlohy stále vyžadují konkrétní počítač. Nejde o univerzální automatické rozdělování libovolné práce."
+          "note": "Dolaďujeme připojení více počítačů a dalších zařízení, aby si mezi sebou mohla předávat práci. Zatím lze předávat jen podporované úlohy."
         },
         {
           "title": "Úpravy projektů s kontrolou",

@@ -264,7 +264,7 @@ def render_minobuddy(head,page):
     hero=template('minobuddy-project',intro=escape(page['intro']),sample_note=escape(page['sample_note']),
                   screens=''.join(groups),hero_src=escape(cover['src'],quote=True),hero_alt=escape(cover['alt'],quote=True),
                   hero_width=str(int(cover['width'])),hero_height=str(int(cover['height'])))
-    head=head.replace('</head>','<link rel="stylesheet" href="/assets/minobuddy-project.css?v=3"/></head>')
+    head=head.replace('</head>','<link rel="stylesheet" href="/assets/minobuddy-project.css?v=4"/></head>')
     out=head+'<body class="mino-site"><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+template('foot')
     dest=ROOT/'minobuddy'/'index.html'
     dest.parent.mkdir(exist_ok=True)

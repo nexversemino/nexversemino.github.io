@@ -24,8 +24,9 @@ class ChronicleTests(unittest.TestCase):
         milo=self.blog.split('id="pribeh-12"',1)[1].split('id="pribeh-8"',1)[0]
         for snippet in ('koukala do skály','Celoobrazovkové upozornění se neukázalo','ztlumila zvuk celého počítače','ukončit vlastní upozornění','Až potom'):
             self.assertIn(snippet,sonnet)
-        for snippet in ('ChatGPT pořád držel myš','Přijímáme sázky','Asi taky chtěl hrát DOOMa','Vymyšlená reklama','A ty tašky chcete','/command-center/'):
+        for snippet in ('ChatGPT pořád držel myš','Přijímáme sázky','Asi taky chtěl hrát DOOMa','/command-center/'):
             self.assertIn(snippet,milo)
+        self.assertNotIn('class="article-ad"',milo)
         self.assertIn('href="/blog/#pribeh-12"',self.milo)
         self.assertNotIn('chatgpt.com/c/',self.blog)
         self.assertNotIn('chatgpt.com/c/',self.milo)

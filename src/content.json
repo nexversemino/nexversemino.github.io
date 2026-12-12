@@ -494,7 +494,7 @@
     "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám.",
     "showcase": {
       "label": "Lokální vývojová verze",
-      "intro": "Podívejte se do pracovní verze Commanderu. Zachycuje projektový kontext, agenty a průběh práce přímo v desktopové aplikaci.",
+      "intro": "Tři stavy stejného ověřovacího běhu v aktuálním rozhraní Commanderu: zadání ve frontě, průběh práce a hotové úlohy. Klepnutím na snímek ho zvětšíte.",
       "now": [
         [
           "Vlastní modely a kontexty",
@@ -521,15 +521,33 @@
         [
           "Dvě veřejné verze",
           "Chystáme instalaci a návod pro dvě verze: základní zdarma bez přibalených modelů a druhou s výběrem modelů dotrénovaných autorkou. V obou si připojíte i svoje modely."
+        ],
+        [
+          "Hlasové ovládání a odpovědi",
+          "Zadání můžete nadiktovat a Commander může odpovědět nahlas. Rozpoznávání hlasových povelů i hlasové odpovědi ještě dolaďujeme."
         ]
       ],
       "shots": [
         [
-          "/assets/presentation/commander-panel.webp",
-          "Přehled Commanderu s ukázkovým projektem, agenty a úlohami",
-          "Command Center v ukázkovém pracovním prostoru.",
-          1440,
-          898
+          "/assets/presentation/commander-ukazka-fronta.webp",
+          "Společná fronta v Commanderu s úlohami ve stavu Připraveno",
+          "1. Ve frontě: pět připravených kroků. U každého vidíte, na co navazuje.",
+          779,
+          332
+        ],
+        [
+          "/assets/presentation/commander-ukazka-prubeh.webp",
+          "Rozpracovaná úloha v Commanderu s fází Připravuje změny a ukazatelem 33 procent",
+          "2. Průběh: Commander zobrazuje agenta, aktuální fázi a podíl dokončených kroků.",
+          779,
+          450
+        ],
+        [
+          "/assets/presentation/commander-ukazka-hotovo.webp",
+          "Fronta v Commanderu ukazuje šest dokončených úloh",
+          "3. Hotovo: všech šest úloh je dokončených. Výsledky lze otevřít z karet.",
+          779,
+          320
         ]
       ],
       "link": [

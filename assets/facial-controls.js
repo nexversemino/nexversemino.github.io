@@ -28,7 +28,7 @@ export function speechFrame(seconds){
  return {group:current,weights,jaw:(jawOpening[previous]*(1-blend)+jawOpening[current]*blend)*.88,duration:speechDuration};
 }
 // Additive facial controls, applied after the body mixer without replacing its clip.
-export function bindFace(scene,character,blinkInput,talkInput,wrap,emotionInput,angerEyeNames=[],speechSample=()=>null){
+export function bindFace(scene,character,blinkInput,talkInput,wrap,emotionInput,angerEyeNames=[],speechSample=()=>null,animationFace=null){
  const emotionPatterns={joy:/^(mouthSmile(Left|Right)?|happy|joy)$/i,sad:/^(mouthFrown(Left|Right)?|sad)$/i,angry:/^(browDownLeft|browDownRight|angry)$/i,cry:/^(cry|tear)$/i,surprise:/^(surprise|mouthFunnel|jawOpen|browInnerUp|browOuterUpLeft|browOuterUpRight)$/i};
  const bindings=[],eyeBindings=[];let disposed=false,frame,eyeAngry;
  const wantedEyes=new Set(angerEyeNames);
@@ -56,12 +56,19 @@ export function bindFace(scene,character,blinkInput,talkInput,wrap,emotionInput,
   const indices=[...new Set([...blink.map(n=>d[n]),...talk.map(n=>d[n]),...Object.values(visemes),...Object.values(emotions).flat()])];const base=new Map(indices.map(i=>[i,w[i]]));const before=mesh.onBeforeRender;
   const lips=character==='valkyra'?{smile:Object.keys(d).filter(n=>/^mouthSmile(Left|Right)?$/i.test(n)).map(n=>d[n]),press:Object.keys(d).filter(n=>/^mouthPress(Left|Right)?$/i.test(n)).map(n=>d[n])}:{smile:[],press:[]};
   for(const i of Object.values(lips).flat())if(!base.has(i))base.set(i,w[i]);
-  const b={mesh,blink:blink.map(n=>d[n]),talk:talk.map(n=>d[n]),visemes,emotions,lips,base,before};bindings.push(b);
+  const auto=Object.entries(d).map(([name,i])=>[animationFace?.shapeKey(name),i]).filter(([key])=>key);
+  for(const [,i] of auto)if(!base.has(i))base.set(i,w[i]);
+  const b={mesh,auto,blink:blink.map(n=>d[n]),talk:talk.map(n=>d[n]),visemes,emotions,lips,base,before};bindings.push(b);
   mesh.onBeforeRender=function(...args){before?.apply(this,args);apply(b,performance.now()/1000)};
  });
  const blinkCount=bindings.reduce((n,b)=>n+b.blink.length,0),talkCount=bindings.reduce((n,b)=>n+b.talk.length+Object.keys(b.visemes).length,0);
  blinkInput.disabled=!blinkCount;talkInput.disabled=!talkCount;wrap.dataset.faceBlinkTargets=String(blinkCount);wrap.dataset.faceTalkTargets=String(talkCount);wrap.dataset.faceVisemeTargets=String(bindings.reduce((n,b)=>n+Object.keys(b.visemes).length,0));
- if(emotionInput){for(const option of emotionInput.options)if(option.value!=='none')option.disabled=!(bindings.some(b=>b.emotions[option.value]?.length)||(option.value==='angry'&&eyeBindings.length));if(!(bindings.some(b=>b.emotions[emotionInput.value]?.length)||(emotionInput.value==='angry'&&eyeBindings.length)))emotionInput.value='none';emotionInput.disabled=![...emotionInput.options].some(o=>o.value!=='none'&&!o.disabled)}
+ if(emotionInput){
+  const supports=value=>value==='none'||(value==='auto'?!!animationFace&&bindings.some(b=>b.auto.length):bindings.some(b=>b.emotions[value]?.length)||(value==='angry'&&eyeBindings.length));
+  for(const option of emotionInput.options){option.disabled=!supports(option.value);if(option.value==='auto')option.hidden=option.disabled}
+  if(!supports(emotionInput.value))emotionInput.value='none';
+  emotionInput.disabled=![...emotionInput.options].some(o=>o.value!=='none'&&!o.disabled)
+ }
  function amounts(t){
   const phase=t%4.3;
   // Vaelith closes briskly, holds full contact long enough for a low-FPS frame,
@@ -72,7 +79,13 @@ export function bindFace(scene,character,blinkInput,talkInput,wrap,emotionInput,
  }
  function apply(b,t){
   const a=amounts(t),hasVisemes=Object.keys(b.visemes).length>0;
-  if(emotionInput?.value!=='none')for(const i of b.emotions[emotionInput?.value]||[])b.mesh.morphTargetInfluences[i]=.8*(talkInput.checked&&hasVisemes? .25:1);
+  if(emotionInput?.value==='auto'&&animationFace){
+   const weights=animationFace.sample();
+   for(const [key,i] of b.auto){
+    const relax=key==='eyeSquint'&&blinkInput.checked?1-a.blink:1;
+    b.mesh.morphTargetInfluences[i]=Math.max(0,Math.min(1,(weights[key]||0)*relax));
+   }
+  }else if(emotionInput?.value!=='none')for(const i of b.emotions[emotionInput?.value]||[])b.mesh.morphTargetInfluences[i]=.8*(talkInput.checked&&hasVisemes? .25:1);
   if(blinkInput.checked)for(const i of b.blink)b.mesh.morphTargetInfluences[i]=a.blink;
   if(talkInput.checked){
    if(hasVisemes){for(const [group,i] of Object.entries(b.visemes))b.mesh.morphTargetInfluences[i]=a.speech.weights[group]||0;for(const i of b.talk)b.mesh.morphTargetInfluences[i]=b.base.get(i)}
@@ -87,7 +100,7 @@ export function bindFace(scene,character,blinkInput,talkInput,wrap,emotionInput,
   }
  }
  function restore(type){for(const b of bindings)for(const i of b[type])b.mesh.morphTargetInfluences[i]=b.base.get(i);scene.queueRender()}
- const emotionChange=()=>{for(const b of bindings)for(const i of Object.values(b.emotions).flat())b.mesh.morphTargetInfluences[i]=b.base.get(i);scene.queueRender()};emotionInput?.addEventListener('change',emotionChange);
+ const emotionChange=()=>{for(const b of bindings)for(const i of [...Object.values(b.emotions).flat(),...b.auto.map(([,i])=>i)])b.mesh.morphTargetInfluences[i]=b.base.get(i);scene.queueRender()};emotionInput?.addEventListener('change',emotionChange);
  const blinkChange=()=>{if(!blinkInput.checked)restore('blink')},talkChange=()=>{if(!talkInput.checked){restore('talk');for(const b of bindings)for(const i of [...Object.values(b.visemes),...Object.values(b.lips).flat()])b.mesh.morphTargetInfluences[i]=b.base.get(i);emotionChange();wrap.dataset.faceSpeechGroup='off'}};blinkInput.addEventListener('change',blinkChange);talkInput.addEventListener('change',talkChange);
  function tick(){if(disposed)return;colorEyes();wrap.dataset.faceSpeechGroup=talkInput.checked?speechFrame(performance.now()/1000).group:'off';wrap.dataset.faceBlink=blinkInput.checked?'on':'off';wrap.dataset.faceTalk=talkInput.checked?'on':'off';wrap.dataset.faceEmotion=emotionInput?.value||'none';if(blinkInput.checked||talkInput.checked||(emotionInput&&emotionInput.value!=='none')){for(const b of bindings)apply(b,performance.now()/1000);scene.queueRender();wrap.dataset.faceBlink=blinkInput.checked?'on':'off';wrap.dataset.faceTalk=talkInput.checked?'on':'off'}frame=requestAnimationFrame(tick)}tick();
  return ()=>{disposed=true;cancelAnimationFrame(frame);for(const b of eyeBindings){b.mesh.material=b.original;if(b.masked){b.mesh.geometry=b.originalGeometry;b.copy.dispose()}for(const m of b.clones)m.dispose()}emotionInput?.removeEventListener('change',emotionChange);blinkInput.removeEventListener('change',blinkChange);talkInput.removeEventListener('change',talkChange);for(const b of bindings){b.mesh.onBeforeRender=b.before;for(const [i,v] of b.base)b.mesh.morphTargetInfluences[i]=v}};

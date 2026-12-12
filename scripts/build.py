@@ -346,7 +346,9 @@ def render(slug,page):
                 blocks.append(f'<section class="chronicle-chapter-group" aria-labelledby="{key}"><h2 class="chronicle-group-label" id="{key}">{label}</h2>'
                               +''.join(body)+'</section>')
             assert sorted(included)==list(range(1,len(chapter_names)+1)), included
-            parts=[split_chapters[0],'<nav class="chronicle-toc" aria-label="Obsah kroniky">'+''.join(toc)+'</nav>',*blocks]
+            navigation=('<nav class="chronicle-toc" aria-label="Obsah kroniky">'+''.join(toc)+'</nav>'
+                        if page.get('article_toc',True) else '')
+            parts=[split_chapters[0],navigation,*blocks]
         article='<section id="pribeh" class="site-article relative z-10 mx-auto max-w-3xl px-6 py-28">'+intro+(rating_scene() if page.get('rating_scene') else '')+''.join(parts)+'</section>'
     contact=template('contact',heading=page.get('contact_heading','Máte nápad? <em class="text-neon-gradient">Ozvěte se.</em>'),text=escape(page.get('contact_text','Zajímá vás některý z projektů nebo spolupráce? Napište nám.')))
     out=head+'<body><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+'<div class="h-px bg-neon-gradient"></div>'+promo+features+dl+live+pres+showcase+split+article+contact+template('foot')

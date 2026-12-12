@@ -885,6 +885,7 @@
   },
   "blog": {
     "rating_scene": true,
+    "article_toc": false,
     "title": "Firma, která se napsala sama",
     "description": "Příběhy MORFIAI: z hraní a zvědavosti k nástrojům, které mohou dát příležitost i ostatním.",
     "lines": [
@@ -961,14 +962,6 @@
     "cta": "Vybrat příběh",
     "contact_text": "Máte zkušenosti, technologie nebo možnosti, které pomohou s bezpečným spuštěním MinoBuddy? Budeme rádi, když se ozvete.",
     "article": [
-      [
-        "h3",
-        "Příběh o tom, jak jsem si chtěla jen ulehčit práci, ale místo toho zaměstnala umělou inteligenci."
-      ],
-      [
-        "p",
-        "Každý nápad je začátek nového světa..."
-      ],
       [
         "h2",
         "Jak to všechno začalo aneb Já si chtěla jen trochu ulehčit život"

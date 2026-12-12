@@ -1335,40 +1335,6 @@ const armada = {
   }
 };
 
-/* ---------- scene: slozite ---------- */
-
-function tanglePath(cx, cy, n) {
-  const pts = [];
-  for (let i = 0; i < n; i++) {
-    const u = i / n;
-    const a = u * Math.PI * 7;
-    const r = 30 + 16 * Math.sin(u * 9.7) + 9 * Math.cos(u * 5.3);
-    pts.push([cx + Math.cos(a) * r * 1.3, cy + Math.sin(a) * r * 0.9]);
-  }
-  return pts;
-}
-const TANGLE = tanglePath(300, 138, 240);
-
-function apartment(ctx, x, w, h, prog, seed) {
-  ctx.save();
-  const top = GROUND - h;
-  box(ctx, x, top, w, h, 'rgba(255,255,255,.14)', 3);
-  box(ctx, x, top, w, 4, 'rgba(255,255,255,.3)', 2);
-  const rows = Math.floor((h - 14) / 14);
-  const cols = Math.floor((w - 10) / 13);
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const lit = ((r * 7 + c * 5 + seed) % 5) < 2;
-      const p = clamp(prog * rows - r, 0, 1);
-      if (p <= 0) continue;
-      ctx.globalAlpha = p;
-      box(ctx, x + 7 + c * 13, top + 9 + r * 14, 7, 9,
-        lit ? 'rgba(255,220,120,.9)' : 'rgba(255,255,255,.22)', 1);
-    }
-  }
-  ctx.restore();
-}
-
 /* ---------- scene: z dílny do rozsvíceného města ---------- */
 
 function hobiPoly(ctx, points, fill, outline, weight = 1) {
@@ -1664,161 +1630,229 @@ const hobitin = {
   }
 };
 
-const slozite = {
-  dur: 6.5,
-  draw(ctx, t) {
-    const A = seg(t, 0, 0.4);
-    ctx.globalAlpha = A;
-    skyline(ctx);
-    ground(ctx);
+/* ---------- scene: five blocks become a neighborhood ---------- */
 
-    // simple input box
-    box(ctx, 36, 118, 96, 46, 'rgba(255,255,255,.1)', 6);
-    box(ctx, 38, 120, 92, 42, 'rgba(11,15,26,.7)', 5);
-    strokeBox(ctx, 38, 120, 92, 42, 5, C.cyan, 2);
-    txt(ctx, 'VSTUP', 84, 134, 13, C.cyan);
-    txt(ctx, 'jednoduchý', 84, 152, 9, 'rgba(255,255,255,.55)');
+function ppaPoly(ctx, pts, fill, stroke, weight=1) {
+  ctx.beginPath();
+  pts.forEach(([x,y],i)=>i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=weight;ctx.lineJoin='round';ctx.stroke();}
+}
 
-    // the clean line that enters the mess
-    const inP = ease(seg(t, 0.7, 1.5));
-    if (inP > 0) line(ctx, 132, 141, 132 + inP * 70, 141, 3, C.cyan);
+function ppaGlow(ctx,x,y,r,color,a) {
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,'transparent');
+  ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore();
+}
 
-    // the tangle draws itself
-    const tp = ease(seg(t, 1.5, 3.6));
-    if (tp > 0) {
-      const n = Math.max(2, Math.floor(TANGLE.length * tp));
-      ctx.strokeStyle = C.violet;
-      ctx.lineWidth = 3;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.beginPath();
-      for (let i = 0; i < n; i++) {
-        const [px, py] = TANGLE[i];
-        if (i) ctx.lineTo(px, py);
-        else ctx.moveTo(px, py);
-      }
-      ctx.stroke();
-      // a "?" of confusion grows above the mess
-      if (t > 2.4) {
-        const s = back(seg(t, 2.4, 2.9));
-        ctx.globalAlpha = A * seg(t, 2.4, 2.7);
-        txt(ctx, '?', 300, 62 - s * 4, 26 * Math.min(1, s), C.pink);
-        ctx.globalAlpha = A;
-      }
+function ppaFlat(ctx,x,y,w,h,t,district,i) {
+  const start=ease(seg(t,.55+i*.28,1.14+i*.28));
+  if(!start)return;
+  ctx.save();ctx.translate(x,y);ctx.scale(1,start);
+  const c=ctx.createLinearGradient(0,-h,w,0);
+  c.addColorStop(0,district>.5?'#545171':'#343847');c.addColorStop(1,district>.5?'#33374f':'#222534');
+  ppaPoly(ctx,[[0,-h],[10,-h-8],[w+10,-h-8],[w,-h]],'#60546e','#7c7290',.85);
+  ppaPoly(ctx,[[w,-h],[w+10,-h-8],[w+10,-8],[w,0]],'#26283e','#77718a',.9);
+  box(ctx,0,-h,w,h,c,0);strokeBox(ctx,0,-h,w,h,0,district>.5?'#c38fd0':'#8c91a4',1);
+  for(let k=7;k<h-7;k+=11) {
+    line(ctx,2,-h+k+7,w-2,-h+k+7,.6,district>.55?'#9b789f':'#595b6b');
+    for(let j=7;j<w-4;j+=10){
+      const lively=(i*17+j*31+k*11)%24<district*22;
+      box(ctx,j,-h+k,5,5,lively?'#ffcd90':district>.5?'#505574':'#656977',.8);
+      if(lively && (k+j)%5===0)ppaGlow(ctx,j+2,-h+k+2,8,'#ffb579',.4);
+      if(district>.62 && (k+j+i)%3===1)line(ctx,j-1,-h+k+7,j+6,-h+k+7,.75,'#cd95b7');
     }
+    line(ctx,w+2,-h+k,w+8,-h+k-5,.6,'#65637b');
+  }
+  box(ctx,w*.46,-12,9,13,district>.5?'#a8839c':'#5f6372',1);
+  if(district>.75)line(ctx,0,-h+1,w,-h+1,1.1,'#e3a9d8');
+  ctx.restore();
+}
 
-    // exit line to the output
-    const outP = ease(seg(t, 3.6, 4.0));
-    if (outP > 0) line(ctx, 372, 141, 372 + outP * 48, 141, 3, C.lime);
+function ppaVendor(ctx,x,y,show,t) {
+  if(show<=0)return;
+  ctx.save();ctx.globalAlpha*=show;ctx.translate(x,y);
+  const feed=ease(seg(t,8.75,9.20))*(1-ease(seg(t,9.60,10.03)));
+  box(ctx,0,-39,98,41,'#382541',5);
+  strokeBox(ctx,0,-39,98,41,5,'#c38aa9',1.25);
+  box(ctx,11,-31,75,25,'#4e3154',2);
+  box(ctx,13,-30,70,6,'#291e34',1);
+  for(let i=0;i<7;i++){
+    box(ctx,15+9*i,-31,5,5,i%2?'#9da7a1':'#d18a81',1);
+    box(ctx,16+9*i,-21,5,5,i%2?'#9ea2cd':'#edb380',1);
+  }
+  ppaPoly(ctx,[[-4,-37],[1,-50],[94,-50],[102,-37]],'#df9a95','#fcbaaa',1);
+  for(let i=1;i<8;i++)ppaPoly(ctx,[[i*12-1,-50],[i*12+4,-50],[i*12+6,-37],[i*12+1,-37]],'#633d63');
+  box(ctx,22,-62,56,15,'#2d2538',4);strokeBox(ctx,22,-62,56,15,4,'#ffc386',.85);
+  txt(ctx,'OBCHOD',50,-54.4,11,'#ffd3a1');
+  ppaGlow(ctx,47,-25,30,'#ffc884',.23);
+  circle(ctx,62,-23,5,'#f2b396',true);
+  box(ctx,58,-26,8,2,'#483246',1);
+  line(ctx,61,-18,61,-7,7.6,'#7c8bab');
+  line(ctx,64,-15,75+feed*13,-11+feed*6,2.1,'#fac1a5');
+  line(ctx,58,-15,52,-9,2.1,'#fac1a5');
+  box(ctx,0,-8,97,5,'#af786f',1);
+  if(feed>.2){
+    const prog=ease(seg(t,9.19,9.67)),xx=lerp(83,111,prog),yy=lerp(-8,-2,prog)-Math.sin(prog*Math.PI)*10;
+    box(ctx,xx,yy,5,3,'#ffd49a',.6);
+  }
+  ctx.restore();
+}
 
-    // the output: a block of flats
-    const buildP = ease(seg(t, 4.0, 5.0));
-    if (buildP > 0) {
-      ctx.save();
-      ctx.translate(440, GROUND);
-      ctx.scale(1, buildP);
-      ctx.translate(-440, -GROUND);
-      apartment(ctx, 440, 52, 78, buildP * 1.4, 3);
-      apartment(ctx, 500, 58, 100, buildP * 1.4, 7);
-      apartment(ctx, 566, 48, 64, buildP * 1.4, 11);
+function ppaWalker(ctx,x,y,phase,col,flip=1,s=.78) {
+  ctx.save();ctx.translate(x,y);ctx.scale(s*flip,s);
+  const a=Math.sin(phase), b=Math.sin(phase+Math.PI);
+  const h=Math.cos(phase*2)*.75;
+  line(ctx,-3,-13,4*a-.6,Math.min(0,b*4),2.7,'#48364f');
+  line(ctx,4,-13,4*b+1,Math.min(0,a*4),3.0,'#705a73');
+  line(ctx,-1,-31+h,1,-12,7.0,col);
+  line(ctx,1,-29+h,-3+5*a,-22,2.6,'#e7ae9c');
+  line(ctx,3,-27+h,6+5*b,-20,2.5,'#dca08c');
+  circle(ctx,1,-38+h,5,'#e3ad95',true);
+  line(ctx,-4,-39+h,5,-41+h,2.1,'#514058');
+  ctx.restore();
+}
+
+function ppaDog(ctx,x,y,t,s) {
+  ctx.save();ctx.translate(x,y);ctx.scale(-s,s);
+  const tail=Math.sin(t*7)*4.5;
+  ctx.beginPath();ctx.moveTo(-15,-10);ctx.quadraticCurveTo(-19,-18,-24,-14+tail);
+  ctx.strokeStyle='#d2a175';ctx.lineWidth=2.7;ctx.lineCap='round';ctx.stroke();
+  const head=-15+Math.sin(t*5)*.8-3*ease(seg(t,9.05,9.45));
+  line(ctx,-13,-5,-16,1,2.7,'#8e624f');line(ctx,8,-5,9,1,2.9,'#b17f66');
+  ctx.beginPath();ctx.ellipse(-4,-8,13.7,6,0,0,Math.PI*2);ctx.fillStyle='#be886c';ctx.fill();ctx.strokeStyle='#e2b190';ctx.lineWidth=1;ctx.stroke();
+  circle(ctx,9,head,7,'#c99176',true);box(ctx,11,head+1,9,6,'#efbf9c',2);
+  ppaPoly(ctx,[[4,head-3],[7,head-6],[9,head-5],[9,head+5],[5,head+3]],'#916456','#a57463',.55);
+  circle(ctx,12,head-.7,1.05,'#372d3e',true);circle(ctx,20,head+2,1.45,'#4c3445',true);
+  line(ctx,5,head+5,12,head+5,1.45,'#74d5cf');
+  ctx.restore();
+}
+
+function ppaCat(ctx,x,y,t,s) {
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  ctx.beginPath();ctx.moveTo(-11,-5);ctx.bezierCurveTo(-26,-1,-26,-18,-17,-15+Math.sin(t*2.7)*3);
+  ctx.strokeStyle='#c9a0c1';ctx.lineWidth=2.65;ctx.lineCap='round';ctx.stroke();
+  ctx.beginPath();ctx.ellipse(-4,-5,9,6,0,0,Math.PI*2);ctx.fillStyle='#a982b3';ctx.fill();ctx.strokeStyle='#dabbda';ctx.lineWidth=1;ctx.stroke();
+  const b=Math.sin(t*3)*.65;
+  circle(ctx,4,-13+b,6.1,'#c4a0ca',true);
+  ppaPoly(ctx,[[-1,-16+b],[-1,-22+b],[3,-17+b],[8,-22+b],[9,-15+b]],'#c4a0ca','#e5b7d5',.7);
+  circle(ctx,4,-13+b,.73,'#312b41',true);circle(ctx,8,-13+b,.73,'#312b41',true);
+  line(ctx,8,-11+b,13,-10+b,.7,'#eabece');line(ctx,8,-9+b,13,-7+b,.7,'#eabece');
+  ctx.restore();
+}
+
+function ppaPanel(ctx,t,story) {
+  box(ctx,22,47,181,187,'#17182b',9);
+  strokeBox(ctx,22,47,181,187,9,'#4a4b70',1);
+  box(ctx,35,59,155,64,'#201e38',7);
+  strokeBox(ctx,35,59,155,64,7,'#84e8ec',1.05);
+  txt(ctx,'ZADÁNÍ',47,70,10,'#70e1e9','left');
+  txt(ctx,'Přidej do hry',112,91,16,'#f4ecfc');
+  txt(ctx,'pět paneláků.',112,110,16,'#f4ecfc');
+  const con=ease(seg(t,3.55,4.62));
+  box(ctx,37,139,145,30,'#151a2e',5);
+  strokeBox(ctx,37,139,145,30,5,story?'#d993c5':'#8c8bae',.8);
+  const count=clamp(1+Math.floor((t-.90)/.28),0,5);
+  txt(ctx,story?'Agent už mě zná.':count+' / 5 paneláků',108,154,12,story?'#f0a9d2':'#cfdef2');
+  ctx.save();ctx.globalAlpha*=1-con;
+  txt(ctx,'PŘEDTÍM · DOSLOVA',111,193,10,'#9b9fb9');
+  ctx.restore();
+  if(con>0) {
+    ctx.save();ctx.globalAlpha*=con;
+    box(ctx,39,180,28,21,'#39446a',4);strokeBox(ctx,39,180,28,21,4,'#8beced',1);
+    line(ctx,53,179,53,174,1,'#87d9e8');circle(ctx,53,173,1.7,'#f3a5cf',true);
+    for(const x of [47,60])circle(ctx,x,189,2.0,'#8ff5ef',true);
+    const prompt=t<5.55?'A obyvatelé…':t<6.85?'A obchod…':t<8.60?'A prodavač…':t<9.85?'A pes…':'A kočka!';
+    txt(ctx,prompt,78,190,13,'#ffe0ab','left');
+    const chain=clamp(Math.floor((t-4.1)/1.07),0,6);
+    for(let i=0;i<6;i++)box(ctx,42+i*24,219,18,3,i<=chain?'#db93be':'#38324f',1);
+    ctx.restore();
+  }
+}
+
+function ppaNeighborhood(ctx,t,story) {
+  box(ctx,214,47,407,187,'#171829',8);
+  strokeBox(ctx,214,47,407,187,8,story?'#906d9c':'#515171',1);
+  const g=ctx.createLinearGradient(0,50,0,225);
+  g.addColorStop(0,story?'#211a3a':'#202235');g.addColorStop(1,story?'#41314a':'#242536');
+  ctx.save();ctx.beginPath();ctx.roundRect(217,50,401,181,7);ctx.clip();
+  box(ctx,217,50,401,181,g,0);
+  if(story){
+    ppaGlow(ctx,448,141,166,'#a16daa',story*.16);
+    for(let i=0;i<18;i++)circle(ctx,229+(i*109)%383,58+(i*53)%65,i%7===0?1.0:.63,'#a794b0',true);
+  }else{
+    for(let x=232;x<616;x+=18)line(ctx,x,77,x,196,.66,'#454761');
+    for(let y=78;y<198;y+=18)line(ctx,217,y,617,y,.66,'#454761');
+  }
+  const pos=[243,316,389,462,535];
+  const h=[63,72,64,77,69];
+  const base=171;
+  box(ctx,217,base,400,58,story?'#554356':'#313344',0);
+  line(ctx,217,base,618,base,1,story?'#9a7590':'#80819d');
+  for(let i=0;i<5;i++)ppaFlat(ctx,pos[i],base,44,h[i],t,story,i);
+  if(story<.35) {
+    for(let i=0;i<5;i++){
+      const a=ease(seg(t,.66+i*.28,1.14+i*.28));
+      if(a<=0)continue;
+      ctx.save();ctx.globalAlpha*=a;circle(ctx,pos[i]+22,194,10,'#32364e',true);
+      txt(ctx,String(i+1),pos[i]+22,194,11,'#d2d7e8');ctx.restore();
+    }
+  } else {
+    const inf=ease(seg(t,4.15,5.45));
+    ctx.save();ctx.globalAlpha*=inf;
+    box(ctx,217,178,403,19,'#785568',0);box(ctx,217,197,403,34,'#322b45',0);
+    line(ctx,218,197,618,197,1.1,'#c297aa');line(ctx,218,228,618,228,1,'#8c6684');
+    for(let x=217;x<618;x+=29)line(ctx,x,213,x+16,213,1.3,'#9e7a90');
+    for(let i=0;i<6;i++)line(ctx,473+i*5,199,473+i*5,225,2.2,'#b6a2af');
+    for(const x of [239,370,504,601]){
+      line(ctx,x,188,x,160,1.8,'#ba9dac');line(ctx,x,160,x+9,160,2,'#ba9dac');
+      ppaGlow(ctx,x+9,162,20,'#ffc984',.41);circle(ctx,x+9,162,1.9,'#ffe7b0',true);
+    }
+    const crowd=ease(seg(t,4.82,5.9));
+    if(crowd){
+      ctx.save();ctx.globalAlpha*=crowd;
+      const v=seg(t,5.0,10.5);
+      ppaWalker(ctx,lerp(247,373,v),194,t*6,'#9dc5a6');
+      ppaWalker(ctx,lerp(593,524,v),195,t*6.2,'#93b7d6',-1,.72);
+      ppaWalker(ctx,lerp(439,545,v),222,t*6.6,'#d6a0ad',1,.84);
       ctx.restore();
     }
-
-    // cat and dog who live there
-    if (t > 4.9) {
-      const s = back(seg(t, 4.9, 5.3));
-      ctx.save();
-      ctx.translate(408, GROUND);
-      ctx.scale(s, s);
-      // cat
-      ctx.fillStyle = C.pink;
-      ctx.beginPath();
-      ctx.ellipse(0, -9, 13, 8, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(11, -16, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(7, -21); ctx.lineTo(8, -28); ctx.lineTo(12, -22); ctx.closePath();
-      ctx.moveTo(13, -22); ctx.lineTo(16, -28); ctx.lineTo(18, -21); ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = C.pink;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(-12, -10);
-      ctx.quadraticCurveTo(-22, -14, -20, -24);
-      ctx.stroke();
-      ctx.fillStyle = '#0b0f1a';
-      ctx.beginPath();
-      ctx.arc(9, -16, 1.5, 0, Math.PI * 2);
-      ctx.arc(14, -16, 1.5, 0, Math.PI * 2);
-      ctx.fill();
+    ppaVendor(ctx,389,194,ease(seg(t,5.65,6.75)),t);
+    const buyer=ease(seg(t,6.75,7.45));
+    if(buyer){
+      ctx.save();ctx.globalAlpha*=buyer;
+      ppaWalker(ctx,lerp(490,409,ease(seg(t,7.1,8.5))),196,t<8.5?t*7:0,'#a99bd0',-1,.78);
       ctx.restore();
     }
-    if (t > 5.2) {
-      const s = back(seg(t, 5.2, 5.6));
-      ctx.save();
-      ctx.translate(608, GROUND);
-      ctx.scale(s, s);
-      // dog
-      ctx.fillStyle = C.orange;
-      ctx.beginPath();
-      ctx.ellipse(0, -9, 12, 7.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(10, -17, 7.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(6, -21, 3, 5, -0.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = C.orange;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(-11, -11);
-      ctx.quadraticCurveTo(-17, -18, -14, -24);
-      ctx.stroke();
-      ctx.fillStyle = '#0b0f1a';
-      ctx.beginPath();
-      ctx.arc(12, -18, 1.6, 0, Math.PI * 2);
-      ctx.fill();
+    const dog=ease(seg(t,7.8,8.7)),cat=ease(seg(t,9.2,9.8));
+    if(dog){
+      ctx.save();ctx.globalAlpha*=dog;
+      ppaDog(ctx,516+lerp(16,0,dog),192,t,1.14);
       ctx.restore();
     }
-
-    // A miniature neighborhood comes to life around the buildings.
-    const reveal = ease(seg(t, 4.4, 5.7));
-    ctx.save();
-    ctx.globalAlpha = reveal;
-    for (let i = 0; i < 7; i++) {
-      const x = 396 + i * 35;
-      const y = 29 + (i * 17) % 37;
-      const twinkle = 3 + 2 * (1 + Math.sin(t * 6 + i));
-      line(ctx, x - twinkle, y, x + twinkle, y, 1.5, '#ffda8d');
-      line(ctx, x, y - twinkle, x, y + twinkle, 1.5, '#ffda8d');
-    }
-    for (const x of [441, 558]) {
-      const drift = x + (t - 4.4) * 5;
-      box(ctx, drift - 17, 81, 43, 10, '#afc5ec', 5);
-      circle(ctx, drift - 3, 81, 9, '#afc5ec', true);
-      circle(ctx, drift + 9, 79, 11, '#afc5ec', true);
+    if(cat){
+      ctx.save();ctx.globalAlpha*=cat;ppaCat(ctx,561,192,t,1.27);ctx.restore();
     }
     ctx.restore();
-    const walk = ease(seg(t, 5.05, 6.35));
-    if (walk > 0) {
-      person(ctx, { x: lerp(449, 492, walk), y: GROUND, h: 37, color: C.orange, alpha: reveal,
-        legPhase: walk < 1 ? t * 12 : null });
-      person(ctx, { x: lerp(581, 548, walk), y: GROUND, h: 32, color: C.pink, facing: -1,
-        alpha: reveal, legPhase: walk < 1 ? t * 12 : null });
-      line(ctx, 526, 185, 526, GROUND, 4, '#ad7754');
-      circle(ctx, 526, 183, 11, '#84d67a', true);
-      circle(ctx, 533, 177, 8, '#b9ef93', true);
-    }
+  }
+  ctx.restore();
+  if(story>.6)txt(ctx,'POTOM · UŽ JE Z TOHO CELÁ ČTVRŤ',419,62,11,'#f3c4df');
+  else txt(ctx,'PŘEDTÍM · PĚT PANELÁKŮ',418,62,11,'#aebaee');
+}
 
-    // observer watching the neighborhood take shape
-    person(ctx, {
-      author: true, x: 176, y: GROUND, h: 74, facing: 1, color: C.cyan,
-      lean: -0.04, armF: [188, GROUND - 62], armB: [166, GROUND - 40], alpha: A
-    });
-    ctx.globalAlpha = 1;
+const slozite = {
+  dur: 11.35,
+  poster: 10.55,
+  draw(ctx, t) {
+    const bg=ctx.createLinearGradient(0,0,640,260);
+    bg.addColorStop(0,'#101125');bg.addColorStop(1,'#1c192c');
+    box(ctx,0,0,640,260,bg,0);
+    ppaGlow(ctx,484,93,136,'#414465',.24);
+    const story=ease(seg(t,3.6,4.8));
+    ppaPanel(ctx,t,story>.52);
+    ppaNeighborhood(ctx,t,story);
+    txt(ctx,'KDYŽ JEDNODUCHÉ ZADÁNÍ NABOBTNÁ',320,25,15,'#c5edfa');
+    if(t>10.25)txt(ctx,'"Přidej budovy" už neberu na lehkou váhu.',320,246,11,'#ffd39e');
   }
 };
 

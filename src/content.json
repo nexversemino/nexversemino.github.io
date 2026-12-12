@@ -31,6 +31,11 @@
         "/laya/"
       ],
       [
+        "MinoBuddy",
+        "Česká webová dílna pro dětskou tvorbu her, hudby a assetů. Prohlédněte si vývojové ukázky.",
+        "/minobuddy/"
+      ],
+      [
         "Firma, která se napsala sama",
         "Příběhy z vývoje. Co se povedlo, co zatím nefunguje a proč zkoušíme pokračovat.",
         "/blog/"
@@ -49,7 +54,7 @@
       "→ Dát příležitost ostatním"
     ],
     "stats": [
-      "4",
+      "5",
       "samostatných projektů",
       "AI",
       "nástroj pro lidi",
@@ -1169,7 +1174,7 @@
       ],
       [
         "p",
-        "Platforma zatím není veřejně dostupná."
+        "Platforma zatím není veřejně dostupná. [Prohlédněte si projekt MinoBuddy a ukázky rozhraní](/minobuddy/)."
       ],
       [
         "h2",
@@ -1870,5 +1875,94 @@
     ],
     "cta": "Vybrat model",
     "contact_text": "Máš hotový výtisk nebo nápad na další model? Napiš nám."
+  },
+  "minobuddy": {
+    "title": "MinoBuddy",
+    "description": "MinoBuddy je česká webová dílna pro dětskou tvorbu s AI průvodcem Minem. Prohlédněte si vývojové snímky hudby, assetů a her i podmínky bezpečného spuštění.",
+    "intro": "Česká webová dílna, ve které děti s průvodcem Minem promění vlastní nápady v hudbu, postavy a hry.",
+    "sample_note": "Skutečné obrazovky z vývojové verze v testovacím prostředí. Ukazují, jak dílna vypadá; nejde o pozvánku do veřejně spuštěné služby.",
+    "screens": [
+      {
+        "id": "hudba",
+        "title": "Tvorba hudby",
+        "shots": [
+          {
+            "src": "/assets/minobuddy/minobuddy-sound-01.webp",
+            "label": "Zadání skladby a výběr stylu",
+            "alt": "Pole pro zadání hudby a nabídka žánrů Sound Studia",
+            "width": 1482,
+            "height": 894
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-sound-02.webp",
+            "label": "Hudební přehrávač, živé nahrávání a výběr nástrojů",
+            "alt": "Vizualizace zvuku, přehrávání, tempo a živé nahrávání",
+            "width": 1482,
+            "height": 842
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-sound-03.webp",
+            "label": "Mixážní pult a hra přes doprovod",
+            "alt": "Posuvníky jednotlivých stop a hrací pady pro živý doprovod",
+            "width": 1482,
+            "height": 894
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-sound-04.webp",
+            "label": "Vlastní pady a nástrojové sady",
+            "alt": "Výběr nástrojů a panely bicích, basy, melodie a efektů",
+            "width": 1482,
+            "height": 894
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-sound-05.webp",
+            "label": "Krokový sekvencer a nahrávání vlastního zvuku",
+            "alt": "Nastavení sekvence a hlasitosti na padech včetně záznamu vlastního zvuku",
+            "width": 1482,
+            "height": 894
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-sound-06.webp",
+            "label": "Propojovací panel",
+            "alt": "Matice pro přiřazení zvukových efektů jednotlivým nástrojům",
+            "width": 1482,
+            "height": 735
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-sound-07.webp",
+            "label": "Příprava zvuku do hry a export projektu",
+            "alt": "Výstup do hry, export do WAV a ovládání souboru projektu",
+            "width": 1482,
+            "height": 473
+          }
+        ]
+      },
+      {
+        "id": "assety",
+        "title": "Tvorba assetů",
+        "shots": [
+          {
+            "src": "/assets/minobuddy/minobuddy-assets.webp",
+            "label": "Asset Studio: postava, křídla a 3D náhled",
+            "alt": "Výběr variant a křídel postavy Mino v Asset Studiu s 3D náhledem",
+            "width": 1482,
+            "height": 1134
+          }
+        ]
+      },
+      {
+        "id": "hry",
+        "title": "Tvorba her",
+        "shots": [
+          {
+            "src": "/assets/minobuddy/minobuddy-game.webp",
+            "label": "Game Studio: Mini bloky a náhled hry",
+            "alt": "Tvorba hry skládáním barevných příkazů a herní náhled s Minem",
+            "width": 1482,
+            "height": 884
+          }
+        ]
+      }
+    ]
   }
 }

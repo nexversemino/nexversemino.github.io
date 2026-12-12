@@ -244,6 +244,31 @@ def product_promo(p):
             '</video></div></div></section>')
 
 
+def render_minobuddy(head,page):
+    """Dedicated public project overview, not the private creative application."""
+    groups=[]
+    for group in page.get('screens',[]):
+        cards=[]
+        for shot in group['shots']:
+            src=escape(shot['src'],quote=True)
+            label=escape(shot['label'])
+            alt=escape(shot['alt'],quote=True)
+            width,height=int(shot['width']),int(shot['height'])
+            cards.append(f'<figure class="mino-shot"><a href="{src}" aria-label="Otevřít snímek: {label}">'
+                         f'<img src="{src}" alt="{alt}" loading="lazy" decoding="async" width="{width}" height="{height}"></a>'
+                         f'<figcaption>{label}</figcaption></figure>')
+        ident='mino-ukazka-'+group['id']
+        groups.append('<section class="mino-shots" aria-labelledby="'+ident+'"><h3 id="'+ident+'">'+escape(group['title'])+
+                      '</h3><div class="mino-shot-grid">'+''.join(cards)+'</div></section>')
+    hero=template('minobuddy-project',intro=escape(page['intro']),sample_note=escape(page['sample_note']),screens=''.join(groups))
+    head=head.replace('</head>','<link rel="stylesheet" href="/assets/minobuddy-project.css?v=1"/></head>')
+    out=head+'<body><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+template('foot')
+    dest=ROOT/'minobuddy'/'index.html'
+    dest.parent.mkdir(exist_ok=True)
+    assert '{{' not in out
+    dest.write_text(out,'utf-8')
+
+
 def render(slug,page):
     title=page['title']+' — MORFIAI' if slug else 'MORFIAI — české projekty pro 3D tvorbu, AI a hry'
     head=template('head')
@@ -270,6 +295,9 @@ def render(slug,page):
             seo+='<script type="application/ld+json">'+json.dumps(entry,ensure_ascii=False,separators=(',',':'))+'</script>'
         seo+='<meta name="google-site-verification" content="pFOgoUUxXpVIQScUc7Yyd4X-kJipDjxIxF2wGQvLwmE"/>'
     head=head.replace('</head>',seo+'</head>')
+    if slug=='minobuddy':
+        render_minobuddy(head,page)
+        return
     promo=''
     if page.get('promo'):
         head=head.replace('</head>','<link rel="stylesheet" href="assets/product-promo.css?v=1"/></head>')

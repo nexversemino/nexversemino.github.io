@@ -144,11 +144,11 @@ def presentation(p):
 def live_card(l):
     return ('<a class="laya-live-frame" href="%s" aria-label="%s">'
             '<img class="laya-live-game" src="%s" alt="Náhled hry Laya World" width="640" height="360" decoding="async"/>'
-            '<video class="laya-live-game laya-live-flyover" data-src="/svet/media/zimni-prelet.mp4" poster="%s" width="640" height="360" preload="none" muted playsinline loop aria-hidden="true" hidden></video>'
+            '<video class="laya-live-game laya-live-flyover" data-src="%s" poster="%s" width="640" height="360" preload="none" muted playsinline loop aria-hidden="true" hidden></video>'
             '<span class="laya-live-badge" data-live-status="%s">%s</span>'
             '<span class="laya-live-caption">%s</span></a>'
             %(escape(l['link'],quote=True),escape(l['button'],quote=True),escape(l['poster'],quote=True),
-              escape(l['poster'],quote=True),escape(l['status_url'],quote=True),escape(l['badge']),escape(l['caption'])))
+              escape(l['flyover'],quote=True),escape(l['poster'],quote=True),escape(l['status_url'],quote=True),escape(l['badge']),escape(l['caption'])))
 
 
 def live_preview(l):

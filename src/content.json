@@ -816,6 +816,7 @@
       "heading": "Laya je teď <em class=\"text-neon-gradient\">offline</em>",
       "text": "Živý přenos je pozastavený. Mezitím se můžete podívat na přelet vybranými místy hry.",
       "poster": "/svet/media/vybrana-mesta-fullhd.jpg",
+      "flyover": "/svet/media/vybrana-mesta-fullhd.mp4",
       "status_url": "",
       "badge": "Přenos pozastaven",
       "caption": "Přelet vybranými místy →",

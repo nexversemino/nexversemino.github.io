@@ -847,11 +847,11 @@
     "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám.",
     "showcase": {
       "label": "Herní prototyp a veřejná ukázka",
-      "intro": "Laya World není běžná hra navržená od začátku kolem hotového příběhu. Začala jsem místem, kam jsem odkládala vlastní i AI generované modely, stavby a animace. Postupně z nich vyrostl svět, ve kterém můžu zkoušet i to, jak se Laya sama rozhoduje. Hlavní herní cíl zůstává stejný: porazit záporáka.",
+      "intro": "Laya World není běžná hra navržená od začátku kolem hotového příběhu. Začala jsem místem, kam jsem odkládala vlastní i AI generované modely, stavby a animace. Postupně z nich vyrostl svět, ve kterém můžu zkoušet i to, jak se Laya sama rozhoduje. Laya musí najít a porazit záporáka dřív, než zničí svět. Ten musí nejprve zabít všechny starosty. Teprve potom se může pustit do hledání prostředků pro svou ničivou zbraň.",
       "now": [
         [
           "Hratelný základ v Godotu",
-          "Ve hře Laya World zkoušíme, jak Laya prochází prostředím a reaguje na to, co se kolem ní děje."
+          "Laya sama spouští většinu svých animací podle toho, co právě dělá: třeba když se rozběhne za stopou, vzlétne nebo se pustí do boje."
         ],
         [
           "Webový náhled",
@@ -865,7 +865,7 @@
       "next": [
       [
         "Laya jako průvodkyně",
-        "Vedle hlavní mise může Laya projít vybraná města, ukázat, co kde najdete, a vyprávět, co na těch místech vznikalo a proč. Prohlídka nenahrazuje hlavní úkol porazit záporáka."
+        "Když Laya při pátrání zrovna nemá stopu, může cestou provést návštěvníky městy, ukázat, co kde najdou, a vyprávět, co na těch místech vznikalo. Jakmile chytí stopu, pátrání má přednost."
       ],
         [
           "Spolehlivější přenos",

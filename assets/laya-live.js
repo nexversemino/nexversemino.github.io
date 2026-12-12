@@ -4,6 +4,15 @@ for (const badge of document.querySelectorAll('[data-live-status]')) {
   const box = badge.closest('.laya-live-frame');
   const poster = box?.querySelector('img.laya-live-game');
   if (!poster) continue;
+  const endpoint = badge.dataset.liveStatus;
+  // An empty configured endpoint is an intentional training pause.
+  if (!endpoint) {
+    const offline = offlineFlyover(box.querySelector('.laya-live-flyover'), {
+      button: box.parentElement.querySelector('[data-offline-pause]')
+    });
+    offline.show(true);
+    continue;
+  }
   const canvas = document.createElement('canvas');
   canvas.className = 'laya-live-game laya-live-canvas';
   canvas.width = 640; canvas.height = 360;
@@ -11,7 +20,6 @@ for (const badge of document.querySelectorAll('[data-live-status]')) {
   canvas.hidden = true;
   poster.after(canvas);
 
-  const endpoint = badge.dataset.liveStatus;
   const ping = new URL('/api/ping.php', endpoint);
   ping.searchParams.set('s', liveSessionId());
   let visible = false, running = false, lastPing = 0, timer = 0;

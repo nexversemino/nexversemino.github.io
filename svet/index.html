@@ -4,99 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laya World · živý svět</title>
-<meta name="description" content="Živý svět, ve kterém rozhoduje AI Laya. Sleduj ho v přímém přenosu.">
+<meta name="description" content="Momentálně trénujeme modely, proto je Laya živě nedostupná. Mezitím se můžete podívat na zimní přelet.">
 <meta property="og:title" content="Laya World · živý svět">
-<meta property="og:description" content="Živý svět, ve kterém rozhoduje AI Laya. Sleduj ho v přímém přenosu.">
+<meta property="og:description" content="Momentálně trénujeme modely, proto je Laya živě nedostupná. Mezitím se můžete podívat na zimní přelet.">
 <meta property="og:url" content="https://morfiai.eu/svet/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MORFIAI">
 <link rel="canonical" href="https://morfiai.eu/svet/">
 <link rel="stylesheet" href="style.css?v=laya-flyover-1">
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-} }
-</script>
+<style>
+html,body {overflow:auto}
+.bar {z-index:4}
+.sleeping {position:relative;min-height:100svh;padding-top:70px}
+.sleeping-card {width:min(100%,720px);max-width:none}
+.sleeping-still {max-height:56svh;object-fit:contain;background:#070b0d}
+.sleeping-card a {color:var(--accent)}
+</style>
 </head>
 <body>
-<canvas id="scene"></canvas>
-<div id="game-picture" hidden><canvas id="game-frame" width="640" height="360" role="img" aria-label="Živý pohled přímo ze hry Laya World"></canvas></div>
-<div id="picture-controls" role="group" aria-label="Pohled do světa" hidden>
-  <span id="picture-label">Původní obraz hry · živě</span>
-  <button type="button" id="picture-mode" aria-pressed="false">Zobrazit 3D mapu</button>
-  <button type="button" id="picture-fullscreen">Celá obrazovka</button>
-</div>
-
 <header class="bar">
-  <div class="brand"><a href="https://morfiai.eu/">MORFIAI</a> · Laya World <span>· živý svět</span></div>
-  <div id="status" class="status offline"><i></i><b>Připojuji…</b></div>
-  <div id="viewers" class="viewers"></div>
+  <div class="brand"><a href="/">MORFIAI</a> · Laya World</div>
+  <div class="status offline"><i></i><b>Přenos pozastaven</b></div>
 </header>
-
-<section id="local-weather" class="local-weather" aria-label="Skutečné počasí" hidden>
-  <div id="local-weather-line"></div>
-  <div id="local-weather-source" hidden>
-    <a href="https://data.gov.cz/dataset?iri=https%3A%2F%2Fdata.gov.cz%2Fzdroj%2Fdatov%C3%A9-sady%2F00020699%2F2f5c5838ee15a8a7264a04d2b1687ef0">ČHMÚ · Varnsdorf</a>
-    · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
-    · <span id="local-weather-stamp"></span> · herní úprava
-  </div>
-</section>
-<aside class="panel" id="panel">
-  <section>
-    <h2>Sleduješ</h2>
-    <div id="follow-name" class="follow-name">—</div>
-    <div id="follow-detail" class="muted"></div>
-    <div class="follow-buttons" id="follow-buttons">
-      <button data-follow="hero">Hrdina</button>
-      <button data-follow="snake">Had</button>
-      <button data-follow="villain">Záporák</button>
-      <button data-follow="free">Volná kamera</button>
-    </div>
-  </section>
-  <section>
-    <h2>Co se rozhodla Laya</h2>
-    <dl id="laya" class="laya"></dl>
-    <div id="provider" class="muted"></div>
-  </section>
-  <section>
-    <h2>Svět</h2>
-    <div id="world" class="muted"></div>
-  </section>
-  <section>
-    <h2>Obyvatelé <span id="people-count" class="muted"></span></h2>
-    <input id="people-filter" type="search" placeholder="Hledat jméno…" autocomplete="off">
-    <ul id="people" class="people"></ul>
-  </section>
-</aside>
-<button id="panel-toggle" class="panel-toggle" aria-label="Skrýt nebo zobrazit panel">☰</button>
-
-<div id="sleeping" class="sleeping" hidden>
+<main class="sleeping" aria-labelledby="training-title">
   <div class="sleeping-card">
-    <div class="moon">☾</div>
-    <h1>Laya právě spí</h1>
-    <img id="offline-poster" class="sleeping-still" src="media/zimni-prelet.jpg" alt="Vánoční strom ve hře Laya World" width="640" height="360" decoding="async">
-    <video id="offline-flyover" class="sleeping-still" data-src="media/zimni-prelet.mp4" poster="media/zimni-prelet.jpg" width="640" height="360" preload="none" muted playsinline controls aria-label="Záznam ze hry Laya World" hidden></video>
-    <p>Mezitím se podívej na záznam ze hry. Jakmile Laya zase hraje, stránka sama přepne na živý přenos.</p>
+    <h1 id="training-title">Laya je teď offline</h1>
+    <p>Momentálně trénujeme modely, proto je Laya živě nedostupná. Mezitím se můžete podívat na zimní přelet.</p>
+    <video id="offline-flyover" class="sleeping-still" src="media/zimni-prelet.mp4" poster="media/zimni-prelet.jpg" width="640" height="360" preload="none" playsinline controls aria-label="Zimní přelet ze hry Laya World"></video>
+    <p>Záznam ze skutečné hry. <a href="/laya/">Více o Laya World</a></p>
   </div>
-</div>
-
-<script type="module" src="viewer.js?v=laya-flyover-1"></script>
-<details id="laya-task-dock" class="task-dock">
-  <summary>Dát Laye úkol</summary>
-  <div class="task-sheet">
-    <form id="laya-task-form">
-      <label for="laya-task-action">Co má Laya udělat?</label>
-      <select id="laya-task-action">
-        <option value="explore">Prozkoumej okolí</option>
-        <option value="land">Bezpečně přistaň</option>
-        <option value="river">Leť k řece</option>
-      </select>
-      <button id="laya-task-send" type="submit" disabled>Odeslat úkol</button>
-    </form>
-    <p id="laya-task-status" role="status" aria-live="polite">Kontroluji, jestli je Laya online…</p>
-  </div>
-</details>
-<script type="module" src="tasks.js?v=1"></script>
+</main>
 </body>
 </html>

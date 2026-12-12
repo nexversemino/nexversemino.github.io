@@ -41,7 +41,17 @@ player.show(true);video.dispatchEvent(new Event('error'));
 assert(fallback&&video.hidden,'use poster if the offline asset fails');
 for(const file of ['../laya/index.html','../svet/index.html']){
  const html=await readFile(new URL(file,import.meta.url),'utf8');
- assert.match(html,/<video\b[^>]*data-src="[^"]*zimni-prelet\.mp4"[^>]*hidden>/);
- assert.doesNotMatch(html,/<video\b[^>]*\s+src="[^"]*zimni-prelet\.mp4"/);
+ if(file.includes('/svet/')&&html.includes('id="training-title"')){
+  assert.match(html,/<video\b[^>]*\s+src="[^"]*zimni-prelet\.mp4"[^>]*preload="none"[^>]*controls/);
+  assert.match(html,/Momentálně trénujeme modely, proto je Laya živě nedostupná/);
+  assert.doesNotMatch(html,/<script\b|live[.]morfiai[.]eu/);
+ }else{
+  assert.match(html,/<video\b[^>]*data-src="[^"]*zimni-prelet\.mp4"[^>]*hidden>/);
+  assert.doesNotMatch(html,/<video\b[^>]*\s+src="[^"]*zimni-prelet\.mp4"/);
+  if(html.includes('data-live-status=""')){
+   assert.match(html,/Momentálně trénujeme modely, proto je Laya živě nedostupná/);
+   assert.match(html,/laya-live[.]js[?]v=training-pause-1/);
+  }
+ }
 }
 console.log('PASS: offline-only loading, pause, controls, reduced motion, fallback');

@@ -881,6 +881,13 @@
         ]
       ],
       "shots": [
+      [
+        "/svet/media/hlubinny-pozirac.webp",
+        "Hlubinný požírač, hadovitý tvor s ostnatou hlavou a světélkem před čelem",
+        "Hlubinný požírač. Render skutečného herního modelu Laya World mimo živý přenos.",
+        1440,
+        900
+      ],
         [
           "/svet/media/nahled.jpg",
           "Záběr krajiny a postavy ze hry Laya World",

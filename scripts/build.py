@@ -250,8 +250,13 @@ def render(slug,page):
     canonical='https://morfiai.eu/'+(slug+'/' if slug else '')
     seo='<link rel="canonical" href="'+canonical+'"/><meta property="og:url" content="'+canonical+'"/><meta property="og:site_name" content="MORFIAI"/>'
     if not slug:
-        website={"@context":"https://schema.org","@type":"WebSite","name":"MORFIAI","url":canonical,"inLanguage":"cs"}
-        seo+='<script type="application/ld+json">'+json.dumps(website,ensure_ascii=False,separators=(',',':'))+'</script>'
+        seo+='<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"/>'
+        org_id=canonical+'#morfiai'
+        website={"@context":"https://schema.org","@type":"WebSite","name":"MORFIAI","url":canonical,"inLanguage":"cs","publisher":{"@id":org_id}}
+        organization={"@context":"https://schema.org","@type":"Organization","@id":org_id,"name":"MORFIAI","url":canonical,
+                      "logo":{"@type":"ImageObject","url":canonical+"favicon.png","width":192,"height":192}}
+        for entry in (website,organization):
+            seo+='<script type="application/ld+json">'+json.dumps(entry,ensure_ascii=False,separators=(',',':'))+'</script>'
         seo+='<meta name="google-site-verification" content="pFOgoUUxXpVIQScUc7Yyd4X-kJipDjxIxF2wGQvLwmE"/>'
     head=head.replace('</head>',seo+'</head>')
     promo=''

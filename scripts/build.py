@@ -331,6 +331,9 @@ def render(slug,page):
         head=head.replace('</head>','<link rel="stylesheet" href="assets/laya-live.css?v=flyover-1"/><script type="module" src="assets/laya-live.js?v='+('flyover-1' if page['live']['status_url'] else 'training-pause-1')+'"></script></head>')
         live=live_preview(page['live'])
         if slug == 'laya':
+            if page.get('training_notice') and not page['live']['status_url']:
+                hero, count = re.subn(r'<p class="mb-6 font-mono[^"]*">.*?</p>', lambda _: '<p id="stav-treninku" class="mb-6 max-w-md border-l-2 border-neon-pink pl-3 font-mono text-sm text-neon-pink">'+escape(page['training_notice'])+'</p>', hero, count=1)
+                assert count == 1
             head=re.sub(r'<link[^>]*href="assets/hero-(?:CWIhvXXv[.]png|video[.]css[^"]*)"[^>]*>', '', head)
             head=head.replace('https://morfiai.eu/assets/hero-CWIhvXXv.png','https://morfiai.eu'+page['live']['poster'])
             marker='<div class="relative min-h-[60vh] overflow-hidden">'

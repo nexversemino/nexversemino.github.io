@@ -789,11 +789,12 @@
   },
   "laya": {
     "title": "Laya World",
-    "description": "Experimentální autonomní herní AI. V živém světě Laya World zkoušíme rozhodování, učení a reakce postav.",
+    "description": "Laya World začal jako odkladiště a zkušebna herních assetů. Zkouším v něm, co AI dokáže vytvořit a jak její výtvory fungují přímo ve hře.",
     "lines": [
       "Co když hra",
       "myslí sama?"
     ],
+    "training_notice": "Živá Laya je dočasně vypnutá. Právě dotrénovávám AI modely.",
     "eyebrow": "Laya · experiment",
     "heading": "Rozhodnutí, která <em class=\"text-neon-gradient\">můžeš pozorovat</em>",
     "cards": [
@@ -803,18 +804,18 @@
       ],
       [
         "Laya World",
-        "Herní prostředí pro experimenty s Layou. Učení a chování postav se průběžně testuje a upravuje."
+        "Z odkladiště modelů, staveb a animací vyrostla města. Svět pořád slouží jako zkušebna: nové výtvory můžu rovnou zasadit do hry a zjistit, co opravdu funguje."
       ],
       [
         "Přelet ze hry",
-        "Živý přenos je pozastavený. Přelet vybranými místy je k dispozici.",
+        "Živý přenos během dotrénování neběží. Přelet vybranými místy je k dispozici.",
         "/svet/"
       ]
     ],
     "live": {
       "eyebrow": "Pauza živého přenosu",
       "heading": "Laya je teď <em class=\"text-neon-gradient\">offline</em>",
-      "text": "Živý přenos je pozastavený. Mezitím se můžete podívat na přelet vybranými místy hry.",
+      "text": "Výkon počítače teď používám k dotrénování AI modelů, proto je živý přenos vypnutý. Mezitím se můžete podívat na záznam přeletu ze hry.",
       "poster": "/svet/media/vybrana-mesta-fullhd.jpg",
       "flyover": "/svet/media/vybrana-mesta-fullhd.mp4",
       "status_url": "",
@@ -846,7 +847,7 @@
     "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám.",
     "showcase": {
       "label": "Herní prototyp a veřejná ukázka",
-      "intro": "Laya World je moje vlastní hra. Zajímá mě, co postava ve světě skutečně udělá, když nedostane jen jednu předem napsanou cestu.",
+      "intro": "Laya World není běžná hra navržená od začátku kolem hotového příběhu. Začala jsem místem, kam jsem odkládala vlastní i AI generované modely, stavby a animace. Postupně z nich vyrostl svět, ve kterém můžu zkoušet i to, jak se Laya sama rozhoduje. Hlavní herní cíl zůstává stejný: porazit záporáka.",
       "now": [
         [
           "Hratelný základ v Godotu",
@@ -862,6 +863,10 @@
         ]
       ],
       "next": [
+      [
+        "Laya jako průvodkyně",
+        "Vedle hlavní mise může Laya projít vybraná města, ukázat, co kde najdete, a vyprávět, co na těch místech vznikalo a proč. Prohlídka nenahrazuje hlavní úkol porazit záporáka."
+      ],
         [
           "Spolehlivější přenos",
           "Zlepšovat plynulost živého obrazu i při pomalejším připojení."

@@ -16,7 +16,7 @@
       ],
       [
         "AI Command Center",
-        "Místní modely, agenti, nástroje a projekty v jedné desktopové aplikaci. Základní verze bude zdarma.",
+        "Připojte více lokálních i cloudových AI modelů v jedné desktopové aplikaci. Chystáme dvě verze: základní zdarma bez modelů v balení a druhou s modely dotrénovanými autorkou.",
         "/command-center/"
       ],
       [
@@ -436,17 +436,17 @@
   },
   "command-center": {
     "title": "NexVerse AI Command Center",
-    "description": "NexVerse AI Command Center je pracovní centrum pro místní AI modely, projekty, agenty a frontu úloh. Rozdělte zadání, sledujte průběh a schvalte výsledek.",
+    "description": "NexVerse AI Command Center propojuje více lokálních i cloudových AI modelů s projekty a úlohami. Chystáme verzi bez přibalených modelů a verzi s modely dotrénovanými autorkou.",
     "lines": [
       "AI po tvém.",
-      "Na tvém PC."
+      "Lokálně i v cloudu."
     ],
     "eyebrow": "AI Command Center",
     "heading": "Zadejte práci. <em class=\"text-neon-gradient\">Mějte výsledek pod kontrolou.</em>",
     "cards": [
       [
-        "Vyberte model",
-        "Připojte kompatibilní lokální model, například přes Ollamu. V přehledu modelů najdete místní soubory a dostupná rozhraní."
+        "Připojte více modelů",
+        "Připojte si více kompatibilních modelů: lokální přes Ollamu nebo jiné podporované rozhraní a cloudové přes podporované poskytovatele. Vybírejte mezi nimi podle úkolu."
       ],
       [
         "Dejte AI kontext",
@@ -472,19 +472,19 @@
     "split": [
       "Samostatná desktopová aplikace",
       "AI pracuje. <em data-orb=\"drop\" data-orb-color=\"var(--neon-lime)\" class=\"text-neon-gradient\">Vy rozhodujete.</em>",
-      "Command Center organizuje modely, projekty a úlohy. Modely, agenty a oprávnění volíte podle projektu. Co se spustí na druhém počítači, záleží na dostupných nástrojích a konfiguraci. Veřejná základní verze je plánovaná zdarma."
+      "V obou chystaných verzích si můžete připojit více lokálních i cloudových modelů. Základní verze bude zdarma a bez přibalených modelů, takže začnete s vlastními. Ve druhé verzi dostanete navíc výběr modelů, které autorka sama dotrénovala."
     ],
     "workflow": [
       "projekt → kontext a přílohy",
-      "model → zadání a plán",
+      "výběr modelu → zadání a plán",
       "agenti → fronta a průběh",
       "místní nebo připojený pracovní počítač",
       "testy a náhled změn → schválení",
       "hotový výstup → otevřít a zkontrolovat"
     ],
     "stats": [
-      "Lokálně",
-      "kompatibilní AI modely",
+      "Lokálně i v cloudu",
+      "více kompatibilních AI modelů",
       "Fronta",
       "výsledky a průběh",
       "Pod kontrolou",
@@ -498,7 +498,7 @@
       "now": [
         [
           "Vlastní modely a kontexty",
-          "Připojte kompatibilní lokální model a oddělte chaty podle projektů. Pracovní verze uchovává také obrázkové přílohy."
+          "Připojte více kompatibilních lokálních i cloudových modelů a oddělte chaty podle projektů. Pracovní verze uchovává také obrázkové přílohy."
         ],
         [
           "Agenti a fronta úloh",
@@ -519,8 +519,8 @@
           "Dál ladíme volbu záložního modelu a spolehlivost rozdělování podporovaných úloh na připojené počítače."
         ],
         [
-          "První veřejná verze",
-          "Připravit instalaci a návod pro nové uživatele. Základní verze je plánovaná zdarma."
+          "Dvě veřejné verze",
+          "Chystáme instalaci a návod pro dvě verze: základní zdarma bez přibalených modelů a druhou s výběrem modelů dotrénovaných autorkou. V obou si připojíte i svoje modely."
         ]
       ],
       "shots": [
@@ -540,7 +540,7 @@
     "presentation": {
       "eyebrow": "Jak Commander pracuje",
       "heading": "Od jednoho zadání <em class=\"text-neon-gradient\">k hotovému výstupu</em>",
-      "intro": "NexVerse AI Command Center je samostatná desktopová aplikace pro Windows. Model, projekt, přidělené úlohy a výsledky drží na jednom místě. Když je práce větší, nerozpustí se v jednom dlouhém chatu: vidíte, kdo má jaký krok na starosti a co potřebuje vaši kontrolu.",
+      "intro": "NexVerse AI Command Center je samostatná desktopová aplikace pro Windows. Lokální i cloudové modely, projekty, přidělené úlohy a výsledky drží na jednom místě. Když je práce větší, nerozpustí se v jednom dlouhém chatu: vidíte, kdo má jaký krok na starosti a co potřebuje vaši kontrolu.",
       "pipeline": [
         [
           "01",
@@ -549,8 +549,8 @@
         ],
         [
           "02",
-          "Připojte model",
-          "lokální model nebo podporovaný poskytovatel"
+          "Připojte modely",
+          "lokální i cloudové přes podporovaná rozhraní"
         ],
         [
           "03",
@@ -583,19 +583,21 @@
           "pro podporované úlohy"
         ],
         [
-          "Vlastní model",
-          "podle hardwaru a projektu"
+          "Více modelů",
+          "lokální i cloudové podle projektu"
         ]
       ],
       "modules": [
         {
           "title": "Modely podle vaší práce",
-          "lead": "Jednoduchou úlohu nepřidělujte automaticky tomu samému modelu jako velkou změnu projektu.",
+          "lead": "Lokální i cloudové modely můžete mít připojené vedle sebe a pro každý úkol vybrat ten, který se hodí.",
           "points": [
-            "Připojte místní model přes kompatibilní rozhraní, například Ollamu nebo lokální server s podporovaným API.",
+            "Lokální modely připojíte třeba přes Ollamu nebo vlastní server s podporovaným API.",
             "Knihovna modelů pomáhá dohledat používané místní modely a pracovat se soubory GGUF.",
-            "Podle nastavení můžete využít i podporované nástroje nebo cloudového poskytovatele.",
-            "To, co může běžet místně, závisí na velikosti modelu, paměti počítače a dostupném rozhraní."
+            "Cloudové modely připojíte přes rozhraní podporovaných poskytovatelů.",
+            "To, co může běžet lokálně, závisí na velikosti modelu a paměti počítače.",
+            "Základní verze (zdarma): bez přibalených modelů. Připojíte si vlastní lokální nebo cloudové modely.",
+            "Verze s dotrénovanými modely: dostanete výběr modelů, které autorka sama dotrénovala. Vlastní modely si můžete připojit i tady."
           ]
         },
         {
@@ -653,7 +655,7 @@
         }
       ],
       "private": [
-        "Místní model používáte na svém počítači; cloud je samostatně zvolená možnost.",
+        "Lokální model běží na vašem počítači. Při výběru cloudového modelu zpracovává jeho zadání zvolený poskytovatel.",
         "K projektu přiložte jen potřebné podklady a před použitím si prohlédněte změny.",
         "Limitům aktuální vývojové verze se věnuje část Co už funguje a co chystáme."
       ]

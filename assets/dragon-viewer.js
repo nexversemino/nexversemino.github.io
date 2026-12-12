@@ -1,6 +1,6 @@
 import {attachDownloads} from './animation-downloads.js?v=4';
 import {bindFace} from './facial-controls.js?v=9';
-import {attachValkyraFx,VAELITH_FX_CLIP_ORDER} from './valkyra-fx.js?v=4';
+import {attachValkyraFx,VAELITH_FX_CLIP_ORDER} from './valkyra-fx.js?v=5';
 import {characters as catalog,labels as baseLabels} from './character-data.js?v=16';
 import {attachCharacterCamera} from './character-camera.js?v=2';
 import {installVaelithHands} from './vaelith-hands.js?v=1';

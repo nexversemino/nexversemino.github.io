@@ -84,6 +84,17 @@ const COLORS = {
   dust: [163, 148, 130],
   dark: [120, 20, 40],
 };
+// Use world space: the hand and ModelScene camera need not share a parent.
+function fireballFlight(from, camera, size) {
+  const target = camera.getWorldPosition(from.clone());
+  const direction = target.sub(from);
+  const distance = Math.sqrt(direction.lengthSq());
+  if (!Number.isFinite(distance) || distance < .001) return null;
+  const guard = Math.max((camera.near || .1)*4, size*3.4, distance*.25);
+  const travel = Math.max(0, distance - guard);
+  if (!travel) return null;
+  return { direction: direction.normalize(), travel, life: .72 };
+}
 const ADDITIVE = 2;
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -292,6 +303,7 @@ class FxLayer {
     slot.appendChild(this.canvas);
     this.ctx = this.canvas.getContext("2d");
     this.parts = [];
+    this.smoke = [];
     this.beams = [];
     this.scale = 1;
     this.width = 1;
@@ -356,17 +368,51 @@ class FxLayer {
       });
     }
   }
+  landingDust(x, y, power) {
+    // Separate neutral smoke from additive sparks: low outward dust plus
+    // slower, wider puffs that rise and settle like the desktop preview.
+    const S = this.scale, n = Math.min(42, Math.round(18 + power*9));
+    for (let i=0;i<n;i++) {
+      const lifted = i % 3 === 0;
+      const direction = i % 2 ? 1 : -1;
+      this.smoke.push({
+        x:x+rand(-6,6)*S,y:y+rand(-2,3)*S,age:0,
+        vx:direction*rand(lifted?6:34,lifted?31:105)*S,
+        vy:rand(lifted?-39:-12,lifted?-16:-2)*S,
+        life:rand(lifted?1.55:1.15,lifted?2.45:1.9),
+        size:rand(8,21)*S,aspect:lifted?1.14:1.95,
+        color:i%2 ? COLORS.dust : [107,97,87],
+      });
+    }
+    if(this.smoke.length>154)this.smoke.splice(0,this.smoke.length-154);
+    this.dust(x,y,Math.round(9*power),S);
+  }
   beam(from, to, options = {}) {
     this.beams.push({ from, to, age: 0, life: options.life ?? 0.5, color: options.color || COLORS.crimson, width: options.width ?? 4 });
   }
   clear() {
     this.parts.length = 0;
+    this.smoke.length = 0;
     this.beams.length = 0;
     this.ctx.clearRect(0, 0, this.width, this.height);
   }
   update(dt) {
     const ctx = this.ctx;
     ctx.clearRect(0, 0, this.width, this.height);
+    ctx.globalCompositeOperation = "source-over";
+    for (let i=this.smoke.length-1;i>=0;i--) {
+      const p=this.smoke[i];
+      p.age+=dt;
+      if(p.age>=p.life){this.smoke.splice(i,1);continue;}
+      p.x+=p.vx*dt;p.y+=p.vy*dt;
+      p.vx *= Math.exp(-1.9*dt);p.vy *= Math.exp(-.65*dt);
+      const k=p.age/p.life,r=p.size*(.6+1.65*Math.sqrt(k));
+      const a=.43*Math.min(1,k/.07)*(1-k)**1.45;
+      ctx.save();ctx.translate(p.x,p.y);ctx.scale(p.aspect,1);
+      const g=ctx.createRadialGradient(0,0,r*.12,0,0,r);
+      g.addColorStop(0,this.rgb(p.color,a));g.addColorStop(.52,this.rgb(p.color,a*.49));g.addColorStop(1,this.rgb(p.color,0));
+      ctx.fillStyle=g;ctx.fillRect(-r,-r,r*2,r*2);ctx.restore();
+    }
     ctx.globalCompositeOperation = "lighter";
     for (let i = this.parts.length - 1; i >= 0; i -= 1) {
       const p = this.parts[i];
@@ -576,6 +622,44 @@ class SceneFx {
     mesh.scale.setScalar(size0);
     mesh.visible = true;
   }
+  soleSamples(model) {
+    const sets = [];
+    model.traverse(o => {
+      if (!o.isSkinnedMesh || !o.getVertexPosition) return;
+      const foot = new Set(o.skeleton.bones.flatMap((b,i) => /foot|ankle|toe|ball/i.test(b.name) && !/ik|pole|twist/i.test(b.name) ? [i] : []));
+      const {position, skinIndex, skinWeight} = o.geometry.attributes;
+      if (!foot.size || !position || !skinIndex || !skinWeight) return;
+      const matches = [];
+      for(let i=0;i<position.count;i++) {
+        const ids=[skinIndex.getX(i),skinIndex.getY(i),skinIndex.getZ(i),skinIndex.getW(i)];
+        const weights=[skinWeight.getX(i),skinWeight.getY(i),skinWeight.getZ(i),skinWeight.getW(i)];
+        if(ids.reduce((v,k,j)=>v+(foot.has(k)?weights[j]:0),0)>.55) matches.push(i);
+      }
+      const step=Math.max(1,Math.floor(matches.length/192));
+      if(matches.length)sets.push([o,matches.filter((_,k)=>k%step===0)]);
+    });
+    return sets;
+  }
+  floorOf(model) {
+    const rest = this.scene.boundingBox?.min?.y;
+    const target = this.scene.target;
+    const reference = Number.isFinite(rest) && target?.localToWorld
+      ? target.localToWorld(new this.V3(0,rest,0)).y
+      : this.baseGroundY;
+    if (!this.soles) this.soles=this.soleSamples(model);
+    const v=new this.V3();
+    let lower=Infinity;
+    for(const [mesh,idx] of this.soles) {
+      mesh.updateWorldMatrix(true,false);
+      for(const i of idx) {
+        mesh.getVertexPosition(i,v);
+        lower = Math.min(lower,v.applyMatrix4(mesh.matrixWorld).y);
+      }
+    }
+    // Never lift the ground plane with the character or through its footwear.
+    // The thin margin offsets both stacked disc meshes above this floor.
+    return Math.min(reference,lower) - this.height*.016;
+  }
   /** Světové pozice kostí. */
   anchors(model) {
     const find = (names) => {
@@ -600,6 +684,7 @@ class SceneFx {
     if (footL) footL.getWorldPosition(world.ground);
     else if (footR) footR.getWorldPosition(world.ground);
     else world.ground.copy(world.pelvis);
+    this.groundY = this.floorOf(model);
     world.ground.y = this.groundY;
     return world;
   }
@@ -667,15 +752,31 @@ class SceneFx {
         this.shots.splice(i, 1);
         continue;
       }
-      shot.pos.addScaledVector(shot.dir, shot.speed * motionDt);
-      const fade = 1 - k * 0.85;
+      if (shot.type === "fireball") {
+        // Accelerate toward the viewer but fade before the near plane.
+        const progress = k * (.36 + .64*k);
+        shot.pos.copy(shot.from).addScaledVector(shot.dir, shot.travel*progress);
+      } else {
+        shot.pos.addScaledVector(shot.dir, shot.speed * motionDt);
+      }
+      const fade = shot.type === "fireball"
+        ? Math.min(1, k/.055) * (1 - Math.max(0,(k-.73)/.27)**2)
+        : 1 - k * 0.85;
       for (const mesh of shot.objs) {
         this.billboardTo(mesh, shot.pos);
         mesh.material.opacity = (mesh.userData.baseOpacity || 1) * fade;
+        mesh.visible = mesh.material.opacity > .01;
       }
       if (shot.type === "fireball") {
-        shot.objs[0].scale.setScalar(shot.size * (1 + k * 0.5));
-        shot.objs[1].scale.setScalar(shot.size * 1.9 * (1 + k * 0.4));
+        const bloom = shot.size * (1 + k*.5);
+        shot.objs[0].scale.setScalar(bloom*.72);
+        shot.objs[1].scale.setScalar(bloom*1.52);
+        shot.objs[2].scale.setScalar(bloom*2.7);
+        shot.objs[3].scale.setScalar(bloom*1.24);
+        shot.objs[3].rotateZ(shot.age*3.2);
+        // Keep the tail behind the bright core on the actual 3D flight path.
+        shot.objs[4].position.addScaledVector(shot.dir,-bloom*.62);
+        shot.objs[4].scale.set(bloom*1.55,bloom*1.95,bloom);
       } else {
         shot.objs.forEach((mesh, index) => {
           mesh.rotation.set(0, 0, 0);
@@ -693,14 +794,25 @@ class SceneFx {
   /** Ohnivá koule / runa z rukou – stejné složení jako v enginu. */
   castShot(type, from, dir, size, emit) {
     const objs = [];
+    let direction, travel, life;
     if (type === "fireball") {
-      const core = this.add(this.billboard(this.tex.soft, HEX.hot, 25));
-      core.userData.baseOpacity = 1;
-      core.scale.setScalar(size);
-      const halo = this.add(this.billboard(this.tex.soft, HEX.crimson, 25));
-      halo.userData.baseOpacity = 0.9;
-      halo.scale.setScalar(size * 1.9);
-      objs.push(core, halo);
+      const flight = fireballFlight(from, this.camera, size);
+      if (!flight) return;
+      ({ direction, travel, life } = flight);
+      const make = (texture, color, order, opacity) => {
+        const m = this.add(this.billboard(texture, color, order));
+        m.userData.baseOpacity = opacity;
+        m.scale.setScalar(size);
+        m.material.depthTest = true;
+        return m;
+      };
+      objs.push(
+        make(this.tex.spark, HEX.hot, 30, 1),
+        make(this.tex.soft, HEX.gold, 29, 1),
+        make(this.tex.soft, HEX.crimson, 26, .85),
+        make(this.tex.ring, HEX.ember, 28, .9),
+        make(this.tex.spark, HEX.ember, 25, .65),
+      );
     } else {
       const disc = this.add(this.billboard(this.tex.runes, HEX.crimson, 25));
       disc.userData.baseOpacity = 1;
@@ -716,10 +828,12 @@ class SceneFx {
     this.shots.push({
       type,
       pos: from.clone(),
-      dir: dir.clone().normalize(),
+      dir: direction || dir.clone().normalize(),
+      from: from.clone(),
+      travel,
       speed: size * (type === "rune" ? 12 : 17),
       age: 0,
-      life: type === "rune" ? 0.72 : 0.5,
+      life: life || 0.72,
       size,
       objs,
       trail: 0,
@@ -921,11 +1035,14 @@ export function attachValkyraFx({ wrap, api, model }) {
     const p = bone?.getWorldPosition(new fx.V3()) || fx.world.pelvis.clone();
     const screen = projectPoint(p), h = fx.height, style = state.effect;
     if (type === "charge") {
-      if (state.shot) fx.ripple(p, h * 0.06, h * 0.32, 0.30, HEX.crimson, fx.tex.soft, 0.85);
+      if (state.shot === "rune") {
+        fx.ripple(p, h*.14, h*.32, .30, HEX.crimson, fx.tex.runes, .9);
+        fx.ripple(p, h*.10, h*.19, .23, HEX.gold, fx.tex.runes, .85);
+      } else if (state.shot) fx.ripple(p, h * 0.06, h * 0.32, 0.30, HEX.crimson, fx.tex.soft, 0.85);
       return;
     }
-    if (!style || style === "death") return;
-    const energy = style === "magic" || style === "epic";
+    if (!style) return;
+    const energy = style === "magic" || style === "epic" || style === "aura";
     if (type === "strike") {
       if (screen) {
         for (let k=0;k<Math.min(34,26*power);k++) layer.spark(screen.x, screen.y, {vx:rand(-72,72),vy:rand(-60,30),life:rand(.18,.45),color:COLORS.crimson,hot:COLORS.hot});
@@ -940,8 +1057,8 @@ export function attachValkyraFx({ wrap, api, model }) {
       return;
     }
     if (type !== "slam") return;
-    if (style === "impact" || style === "epic") {
-      if (floor) layer.dust(floor.x, floor.y, Math.round(20*power), layer.scale * Math.min(1.9,power));
+    if (style === "impact" || style === "epic" || style === "death") {
+      if (floor) layer.landingDust(floor.x, floor.y, power);
       fx.ripple(p, h*.15, h*(.42+.16*power), 1.10, HEX.ember, fx.tex.crack, .65, true);
     }
     fx.ripple(p, h*.05, h*(.9+.45*power), .55+.1*power, energy ? HEX.crimson : HEX.ember, fx.tex.ring, energy ? .85 : .55, true);
@@ -955,7 +1072,13 @@ export function attachValkyraFx({ wrap, api, model }) {
     const s = fx.height || Math.max(0.2, Math.abs(world.head.y - world.ground.y)) || 1;
     const dir = event.dir?.clone() || hand.clone().sub(world.pelvis);
     if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1);
-    fx.castShot(shot, hand, dir, s * Math.min(.17,.075 + event.power * .019), (position, k) => {
+    const size = shot === "fireball" ? s * Math.min(.28,.155 + event.power * .035) : s * Math.min(.22,.115 + event.power * .027);
+    if (shot === "rune") {
+      // A brief opening seal remains at the same actual hand position as the projectile origin.
+      fx.ripple(hand, size*1.35, size*2.7, .33, HEX.crimson, fx.tex.runes, .9);
+      fx.ripple(hand, size*.95, size*1.75, .26, HEX.gold, fx.tex.runes, .78);
+    }
+    fx.castShot(shot, hand, dir, size, (position, k) => {
       const screen = projectPoint(position);
       if (!screen) return;
       const colors = shot === "fireball" ? [COLORS.hot, COLORS.ember, COLORS.gold] : [COLORS.crimson, COLORS.gold, COLORS.rose];
@@ -1018,7 +1141,7 @@ export function attachValkyraFx({ wrap, api, model }) {
         fx.groundY = analysis.ground;
         wrap.dataset.fxMotionEvents = String(analysis.events.length);
       }
-      fx.anchors(scene.model);
+      if (state.effect || state.shot || fx.needsRender) fx.anchors(scene.model);
       const headScreen = projectPoint(fx.world.head);
       const groundScreen = projectPoint(fx.world.ground);
       if (headScreen && groundScreen) {
@@ -1026,7 +1149,7 @@ export function attachValkyraFx({ wrap, api, model }) {
       }
       const now = action.time, duration = clip?.duration || 1;
       const wrapped = clipTime !== null && now < clipTime && clipTime > duration*.8 && now < duration*.2;
-      const advancing = !model.paused && !action.paused && clipTime !== null && (wrapped || (now >= clipTime && now-clipTime < .25));
+      const advancing = !model.paused && !action.paused && clipTime !== null && (wrapped || now >= clipTime);
       if (!advancing && clipTime !== null && now !== clipTime) {
         fx.clear();
         layer.clear();

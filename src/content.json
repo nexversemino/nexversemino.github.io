@@ -1887,16 +1887,16 @@
         "title": "Přihlášení a komunitní nástěnka",
         "shots": [
           {
-            "src": "/assets/minobuddy/minobuddy-community-landing.webp",
-            "label": "Úvodní stránka MinoBuddy",
-            "alt": "Vesmírná úvodní stránka s robotem Minem a odkazy Tvoř, Objevuj a Uč se",
+            "src": "/assets/minobuddy/minobuddy-community-login.webp",
+            "label": "Přihlášení do MinoBuddy",
+            "alt": "Přihlašovací formulář s prázdnými poli pro e-mail a heslo",
             "width": 1480,
             "height": 960
           },
           {
-            "src": "/assets/minobuddy/minobuddy-community-login.webp",
-            "label": "Přihlášení do MinoBuddy",
-            "alt": "Přihlašovací formulář s prázdnými poli pro e-mail a heslo",
+            "src": "/assets/minobuddy/minobuddy-community-landing.webp",
+            "label": "Úvodní stránka MinoBuddy",
+            "alt": "Vesmírná úvodní stránka s robotem Minem a odkazy Tvoř, Objevuj a Uč se",
             "width": 1480,
             "height": 960
           },
@@ -1996,18 +1996,18 @@
         "title": "Tvorba 2D assetů",
         "shots": [
           {
-            "src": "/assets/minobuddy/minobuddy-assets-2d-01.webp",
-            "label": "Pixelové plátno, kreslicí nástroje, barvy a vrstvy",
-            "alt": "Horní část 2D editoru s kreslením po pixelech, paletou a vrstvami",
+            "src": "/assets/minobuddy/minobuddy-assets-2d-robot-01.webp",
+            "label": "Pixelový robot na plátně",
+            "alt": "Hotový sprite robota na plátně 32 × 32, s paletou, vrstvami a náhledem animace",
             "width": 1482,
-            "height": 894
+            "height": 1024
           },
           {
-            "src": "/assets/minobuddy/minobuddy-assets-2d-02.webp",
-            "label": "Šablony, animační snímky a práce se sprite sheetem",
-            "alt": "Spodní část 2D editoru s šablonami, manipulací se snímky, importem a exportem",
+            "src": "/assets/minobuddy/minobuddy-assets-2d-robot-02.webp",
+            "label": "Snímky, šablony a vložení spritu do hry",
+            "alt": "Miniatura spritu, ovládání snímků, šablony, import a export z 2D editoru",
             "width": 1482,
-            "height": 667
+            "height": 537
           }
         ]
       },

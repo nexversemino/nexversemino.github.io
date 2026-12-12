@@ -46,6 +46,7 @@ SCENE_LABELS={
     'dcera':'Dcera má taky nápad',
     'armada':'Armáda hotových assetů',
     'slozite':'Složité na výstup, jednoduché na vstup',
+    'layastones':'Laya sbírá pět kamenů',
     'layakolo':'Laya a její druhý první pokus na kole',
     'sonnet':'Sonnetův alarm na druhý pokus',
     'milokosik':'MILO posílá košík dál',
@@ -56,6 +57,12 @@ def scene_figure(scene):
     return ('<figure class="article-scene" data-scene="%s" tabindex="0" role="button" '
             'aria-label="Přehrát animaci: %s"><canvas aria-hidden="true"></canvas>'
             '<figcaption>%s</figcaption></figure>')%(escape(scene,quote=True),label,label)
+
+
+def laya_decision_box(data):
+    return ('<p class="quick-decision-lead">'+escape(data['lead'])+'</p>'
+            '<details id="jedno-mysleni" class="quick-decision"><summary>'+escape(data['summary'])+'</summary>'
+            '<div>'+''.join('<p>'+escape(t)+'</p>' for t in data['paragraphs'])+'</div></details>')
 
 
 def rating_scene():
@@ -125,7 +132,7 @@ def presentation(p):
 
 def live_card(l):
     return ('<a class="laya-live-frame" href="%s" aria-label="%s">'
-            '<img class="laya-live-game" src="%s" alt="Náhled původní hry Korálkový lov" width="640" height="360" decoding="async"/>'
+            '<img class="laya-live-game" src="%s" alt="Náhled hry Laya World" width="640" height="360" decoding="async"/>'
             '<span class="laya-live-badge" data-live-status="%s">%s</span>'
             '<span class="laya-live-caption">%s</span></a>'
             %(escape(l['link'],quote=True),escape(l['button'],quote=True),escape(l['poster'],quote=True),
@@ -294,12 +301,19 @@ def render(slug,page):
         head=head.replace('</head>','<link rel="stylesheet" href="assets/project-showcase.css?v=1"/></head>')
         showcase=project_showcase(page['showcase'])
     article=''
+    if slug == 'laya':
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/quick-decision.css?v=1"/></head>')
+        all_pages=json.loads((ROOT/'src/content.json').read_text('utf-8'))
+        showcase=showcase.replace('<h3 class="project-showcase-gallery-title">',laya_decision_box(all_pages['blog']['laya_decision'])+'<h3 class="project-showcase-gallery-title">',1)
     if page.get('article'):
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=4"/><script type="module" src="assets/article-story.js?v=2"></script><script type="module" src="assets/article-scenes.js?v=3"></script></head>')
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/article-story.css?v=4"/><script type="module" src="assets/article-story.js?v=2"></script><script type="module" src="assets/article-scenes.js?v=4"></script><link rel="stylesheet" href="assets/quick-decision.css?v=1"/></head>')
         parts=[]
         section=0
         for i,item in enumerate(page['article']):
             tag,text,*extra=item
+            if tag=='laya-decision':
+                parts.append(laya_decision_box(page['laya_decision']))
+                continue
             if tag=='ad':
                 paragraphs=''.join('<p>'+escape(line)+'</p>' for line in extra[0])
                 parts.append('<aside class="article-ad" aria-label="Vymyšlená reklama">'

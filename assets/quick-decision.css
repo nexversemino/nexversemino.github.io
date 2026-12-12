@@ -1,0 +1,6 @@
+.quick-decision{margin:1rem 0 1.65rem;scroll-margin-top:6rem}
+.quick-decision summary{width:fit-content;max-width:100%;color:var(--neon-cyan,#61f4ff);cursor:pointer;text-decoration:underline;text-underline-offset:.2em;font-size:1rem;line-height:1.55}
+.quick-decision summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.quick-decision div{margin-top:.7rem;max-width:66ch;padding:.85rem 1rem;border-left:2px solid var(--neon-cyan,#61f4ff);background:rgba(48,181,235,.065)}
+.quick-decision div p{margin:0;line-height:1.6}
+.quick-decision div p+p{margin-top:.55rem}

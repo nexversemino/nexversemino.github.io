@@ -200,7 +200,7 @@ function person(ctx, o) {
   const limbC = o.limbColor || col;
   const w = o.limbW || Math.max(3, h * 0.055);
   const lean = o.lean || 0;
-  const hip = [x, y - h * 0.44];
+  const hip = [x, y - h * 0.44 + (o.crouch || 0)];
   const torsoL = h * 0.34;
   const sh = [hip[0] + Math.sin(lean) * torsoL, hip[1] - Math.cos(lean) * torsoL];
   const headR = h * 0.13;
@@ -927,6 +927,66 @@ function bicycle(ctx, x, y, a, angle) {
   ctx.restore();
 }
 
+const layastones = {
+  dur: 10.1,
+  draw(ctx,t) {
+    box(ctx,0,0,640,260,'#0b111f',0);
+    glow(ctx,310,148,182,C.violet,.19);
+    for(const [x,h] of [[37,70],[82,103],[126,65],[185,77],[257,92],[350,75],[432,100],[478,87],[555,104],[609,63]]){
+      const base=GROUND-5;
+      line(ctx,x,base-h*.6,x,base,3,'#222c42');
+      for(let j=0;j<3;j++){
+        const w=10+j*5;
+        ctx.fillStyle=j%2?'#152c38':'#1a3444';ctx.beginPath();
+        ctx.moveTo(x,base-h+j*h*.18);
+        ctx.lineTo(x-w,base-h*.46+j*h*.18);
+        ctx.lineTo(x+w,base-h*.46+j*h*.18);ctx.closePath();ctx.fill();
+      }
+    }
+    ground(ctx);
+    const rocks=[120,205,290,375,460], beats=rocks.map((_,i)=>.30+i*1.72);
+    const step=Math.min(4,Math.max(0,Math.floor((t-.30)/1.72)));
+    const u=t-beats[step];
+    const walk=ease(seg(u,0,.50));
+    const standX=rocks[step]-27;
+    const stop=ease(seg(u,.46,.79))*(1-ease(seg(u,.86,1.35)));
+    const x=lerp(step?rocks[step-1]-27:49,standX,walk);
+    const lean=stop*.82, y=GROUND;
+    const handX=lerp(x+15,rocks[step],ease(seg(u,.53,.80)));
+    const handY=lerp(y-44,GROUND-7,ease(seg(u,.54,.79))*(1-ease(seg(u,.83,1.12))));
+    function pebble(px,py,i,size=1){
+      ctx.save();ctx.translate(px,py);ctx.scale(size,size);
+      ctx.beginPath();ctx.moveTo(-10,2);ctx.lineTo(-7,-5);ctx.lineTo(1,-8);
+      ctx.lineTo(9,-3);ctx.lineTo(11,3);ctx.lineTo(6,5);ctx.lineTo(-7,5);ctx.closePath();
+      ctx.fillStyle=['#7b8faf','#91a3bb','#ab9cb6','#889db0','#8995b2'][i];ctx.fill();
+      line(ctx,-5,-3,1,-5,1.3,'#d7e5ef');
+      ctx.restore();
+    }
+    const count=beats.filter(b=>t>=b+1.23).length;
+    rocks.forEach((p,i)=>{
+      const s=t-beats[i];
+      if(s<.83) pebble(p,GROUND-6,i);
+      if(s>=.83&&s<1.23){
+        const k=ease(seg(s,.83,1.23));
+        pebble(lerp(handX,459+i*28,k),lerp(handY,49,k)-Math.sin(k*Math.PI)*21,i,1-.23*k);
+      }
+    });
+    person(ctx,{x,y,h:82,color:C.pink,lean,legPhase:walk>0&&walk<1?t*25:null,
+      armF:[lerp(x+14,handX,stop),lerp(y-38,handY,stop)],armB:[x-17,y-37],stance:13,crouch:16*stop});
+    box(ctx,415,15,184,80,'#142139',9);
+    strokeBox(ctx,415,15,184,80,9,'#67558d',1.8);
+    txt(ctx,'INVENTÁŘ',430,34,14,C.cyan,'left');
+    txt(ctx,count+' / 5',585,34,14,C.lime,'right');
+    rocks.forEach((_,i)=>{
+      const p=448+i*28+.5;
+      box(ctx,p-12,44,23,29,i<count?'#273452':'#182335',3);
+      if(i<count) pebble(p-.5,59,i,.78);
+    });
+    txt(ctx,count===5?'PĚT. VŠECHNY NAŠLA SAMA.':'JEDEN KÁMEN PO DRUHÉM.',28,32,19,C.pink,'left');
+    if(count===5)txt(ctx,'A pak si všimla kola…',28,55,15,C.white,'left');
+  }
+};
+
 const layakolo = {
   dur: 6.7,
   draw(ctx, t) {
@@ -1143,7 +1203,7 @@ const milokosik = {
   }
 };
 
-const SCENES = { firma, doom, napad, dcera, armada, slozite, layakolo, sonnet, milokosik };
+const SCENES = { firma, doom, napad, dcera, armada, slozite, layastones, layakolo, sonnet, milokosik };
 
 /* ---------- engine ---------- */
 

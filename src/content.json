@@ -839,11 +839,11 @@
     "contact_text": "Zajímá vás některý z projektů nebo spolupráce? Napište nám.",
     "showcase": {
       "label": "Herní prototyp a veřejná ukázka",
-      "intro": "Laya World vzniká z vlastní hry Korálkový lov. Zajímá mě, co postava ve světě skutečně udělá, když nedostane jen jednu předem napsanou cestu.",
+      "intro": "Laya World je moje vlastní hra. Zajímá mě, co postava ve světě skutečně udělá, když nedostane jen jednu předem napsanou cestu.",
       "now": [
         [
           "Hratelný základ v Godotu",
-          "Na Korálkovém lovu zkoušíme, jak Laya prochází prostředím a reaguje na to, co se kolem ní děje."
+          "Ve hře Laya World zkoušíme, jak Laya prochází prostředím a reaguje na to, co se kolem ní děje."
         ],
         [
           "Webový náhled",
@@ -871,8 +871,8 @@
       "shots": [
         [
           "/svet/media/nahled.jpg",
-          "Záběr krajiny a postavy ze hry Korálkový lov",
-          "Záběr z Laya World: Korálkový lov.",
+          "Záběr krajiny a postavy ze hry Laya World",
+          "Záběr ze hry Laya World.",
           1280,
           720
         ]
@@ -885,6 +885,14 @@
   },
   "blog": {
     "rating_scene": true,
+    "laya_decision": {
+      "lead": "Laya je rychlý AI rozhodovací model pro herní svět.",
+      "summary": "(Jak funguje „1 myšlení“?)",
+      "paragraphs": [
+        "V projektu tomu říkáme „1 myšlení“: Laya vyhodnotí aktuální situaci, vybere jeden další krok a po jeho provedení se rozhoduje znovu podle toho, co se změnilo. Třeba si všimne kamene, sebere ho a teprve potom se rozhlédne, co udělat dál.",
+        "Je to jiný způsob práce než u modelu, který si před odpovědí rozepisuje a zvažuje delší plán. Laya místo toho dělá jedno rozhodnutí po druhém, aby mohla reagovat na měnící se hru. „1 myšlení“ je název používaný v projektu, ne obecný typ AI modelu."
+      ]
+    },
     "article_toc": false,
     "title": "Firma, která se napsala sama",
     "description": "Příběhy MORFIAI: z hraní a zvědavosti k nástrojům, které mohou dát příležitost i ostatním.",
@@ -1439,15 +1447,20 @@
       [
         "h2",
         "Laya, pět kamenů a kolo",
+        "layastones"
+      ],
+      [
+        "p",
+        "Ve hře Laya World jsem Laye dala spoustu zbraní a nechala ji používat cokoli, na co ve světě narazí. Po nějaké době se jdu podívat, co dělá. Otevřu inventář a tam pět kamenů. Pět! Ani jeden jí nikdo nedal. Všechny si našla sama."
+      ],
+      [
+        "p",
+        "Při té příležitosti našla taky kolo. Laya má animaci snad na všechno, jen na jízdu na kole jí ji nikdo neudělal. To ji nezastavilo. Nasedla a rozsekala se. Ale Laya to hned nevzdává: nasedla znova a pro jistotu se rozsekala ještě jednou.",
         "layakolo"
       ],
       [
-        "p",
-        "V Korálkovém lovu jsem Laye dala spoustu zbraní a nechala ji používat cokoli, na co ve světě narazí. Po nějaké době se jdu podívat, co dělá. Otevřu inventář a tam pět kamenů. Pět! Ani jeden jí nikdo nedal. Všechny si našla sama."
-      ],
-      [
-        "p",
-        "Při té příležitosti našla taky kolo. Laya má animaci snad na všechno, jen na jízdu na kole jí ji nikdo neudělal. To ji nezastavilo. Nasedla a rozsekala se. Ale Laya to hned nevzdává: nasedla znova a pro jistotu se rozsekala ještě jednou."
+        "laya-decision",
+        "Jak se Laya rozhoduje"
       ],
       [
         "p",

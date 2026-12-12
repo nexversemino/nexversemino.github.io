@@ -36,6 +36,18 @@ const load = (reduced = false) => {
   return { calls, buttons, result, controls,
     texts: () => calls.filter(c => c[0] === 'fillText').map(c => c[1]),
     advance(t) { const cb = frame; calls.length = 0; frame = undefined; cb(t); },
+    farewell(t) {
+      calls.length = 0;
+      const trace = vm.runInContext(
+        '(() => {const a=ratingAndroid,b=farewellSuitcase,c=person,res={}; ' +
+        'try {ratingAndroid=(...args)=>{res.robot=args.slice(1);return a(...args)};' +
+        'farewellSuitcase=(...args)=>{res.suitcase=args.slice(1);return b(...args)};' +
+        'person=(...args)=>{res.human=args[1];return c(...args)};' +
+        'rozlouceni.draw(ctx,' + Number(t) + ');return JSON.stringify(res);' +
+        '} finally { ratingAndroid=a;farewellSuitcase=b;person=c; }})()', sandbox);
+      return {...JSON.parse(trace), tear: calls.some(c => c[0] === 'arc' && c[1] === 147 && c[3] === 3)};
+    },
+    farewellPoster: () => vm.runInContext('rozlouceni.poster', sandbox),
     hasFrame: () => !!frame,
     drawProjects() { calls.length = 0; vm.runInContext('napad.draw(ctx, 8)', sandbox); },
   };
@@ -79,4 +91,31 @@ test('the existing products scene draws all actual projects and splits the long 
     'Laya World', 'MORFIAI', 'MahovicArt.cz', 'MILO', 'Asset Engine', 'Commander',
     'AI kamarád', 'pro autisty', 'MinoBuddy',
   ]);
+});
+
+
+test('farewell packs two belongings, closes and lifts the suitcase, and waits for a wave back', () => {
+  const scene = load();
+  const firstItem = scene.farewell(1.70);
+  assert.deepEqual(firstItem.suitcase.slice(2), [0, 1, false]);
+  const secondItem = scene.farewell(2.90);
+  assert.deepEqual(secondItem.suitcase.slice(2), [0, 2, false]);
+  assert.deepEqual(scene.farewell(3.69).suitcase.slice(2), [1, 2, false]);
+  const robotWave = scene.farewell(4.55);
+  assert.deepEqual(robotWave.suitcase.slice(2), [1, 2, true]);
+  assert.equal(robotWave.robot[0], 410);
+  assert.equal(robotWave.robot[5].right[1], 99);
+  assert.ok(scene.texts().includes('Tak ahoj!'));
+  const wipe = scene.farewell(5.56);
+  assert.equal(wipe.human.armF[0], 151);
+  assert.ok(wipe.tear);
+  const authorWave = scene.farewell(6.23);
+  assert.equal(authorWave.human.armF[1], 116);
+  assert.equal(authorWave.robot[0], 410);
+  assert.ok(scene.texts().includes('Ahoj…'));
+  const leaving = scene.farewell(7.7);
+  assert.ok(leaving.robot[0] > 460 && leaving.robot[0] < 690);
+  assert.equal(leaving.suitcase[0], leaving.robot[0] - 36);
+  assert.equal(scene.farewell(9).robot[0], 692);
+  assert.ok(scene.farewellPoster() > 5.93 && scene.farewellPoster() < 6.65);
 });

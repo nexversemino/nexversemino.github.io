@@ -895,7 +895,7 @@ function chronicleStage(ctx, color) {
 }
 
 // Two deliberately mechanical silhouettes, kept local to the rating sketch.
-function ratingAndroid(ctx, x, col, phase, point, prop) {
+function ratingAndroid(ctx, x, col, phase, point, prop, pose = {}) {
   const y = GROUND;
   const bob = phase == null ? 0 : Math.abs(Math.sin(phase)) * 3;
   const headY = y - 104 - bob;
@@ -923,8 +923,8 @@ function ratingAndroid(ctx, x, col, phase, point, prop) {
     circle(ctx, ...hand, 5, col, true);
   };
   const hand = prop === 'front' ? [x + 32, sh - 4] : [x + 29, sh + 33];
-  arm(1, hand);
-  arm(-1, point || [x - 26, sh + 36]);
+  arm(1, pose.right || hand);
+  arm(-1, point || pose.left || [x - 26, sh + 36]);
   if (point) line(ctx, ...point, point[0] - 5, point[1] - 10, 4, col);
 
   box(ctx, x - 19, sh - 8, 38, 37, '#171e32', 5);
@@ -1351,7 +1351,107 @@ const milokosik = {
   }
 };
 
-const SCENES = { firma, doom, napad, dcera, armada, slozite, layastones, layakolo, sonnet, milokosik };
+function farewellSuitcase(ctx, x, y, lid, packed, carried = false) {
+  // y is the rim; the telescoping arc of the lid shares that fixed hinge.
+  const lidH = Math.max(2, 34 * Math.cos(lid * Math.PI / 2));
+  if (lid < .98) {
+    box(ctx, x - 28, y - lidH, 56, lidH + 3, '#202037', 5);
+    strokeBox(ctx, x - 28, y - lidH, 56, lidH + 3, 5, C.pink, 2);
+    line(ctx, x - 20, y - lidH + 4, x + 20, y - lidH + 4, 2, '#69456f');
+    if (packed > 0) box(ctx, x - 18, y - 9, 20, 9, C.cyan, 2);
+    if (packed > 1) box(ctx, x + 8, y - 10, 11, 10, C.lime, 3);
+  } else {
+    strokeBox(ctx, x - 9, y - 11, 18, 14, 4, C.pink, 3);
+  }
+  box(ctx, x - 29, y, 58, 25, '#341f4b', 5);
+  strokeBox(ctx, x - 29, y, 58, 25, 5, C.pink, 2);
+  for (const dx of [-19, 19]) line(ctx, x + dx, y + 3, x + dx, y + 21, 2, '#a35f9c');
+  box(ctx, x - 3, y + 3, 6, 6, C.orange, 2);
+  if (!carried) line(ctx, x - 22, y + 26, x + 22, y + 26, 2, '#1b2032');
+}
+
+function farewellObject(ctx, x, y, mug) {
+  if (mug) {
+    circle(ctx, x + 6, y, 4, C.lime);
+    box(ctx, x - 6, y - 5, 12, 12, C.lime, 3);
+  } else {
+    box(ctx, x - 10, y - 7, 20, 14, C.cyan, 2);
+    line(ctx, x - 6, y - 3, x + 5, y - 3, 2, '#324666');
+    line(ctx, x - 6, y + 1, x + 3, y + 1, 2, '#324666');
+  }
+}
+
+const rozlouceni = {
+  dur: 9.0,
+  poster: 6.23,
+  draw(ctx, t) {
+    chronicleStage(ctx, C.cyan);
+    const depart = ease(seg(t, 6.65, 8.63));
+    const robotX = lerp(410, 692, depart);
+    const robotWave = t >= 4.24 && t < 5.26;
+    const authorWipe = t >= 5.26 && t < 5.93;
+    const authorWave = t >= 5.93 && t < 6.65;
+
+    box(ctx, 537, 82, 65, 130, '#11192b', 6);
+    strokeBox(ctx, 537, 82, 65, 130, 6, C.cyan, 2);
+    txt(ctx, 'VÝCHOD', 569, 67, 13, C.cyan);
+    line(ctx, 558, 153, 582, 153, 2, C.cyan);
+    line(ctx, 582, 153, 576, 147, 2, C.cyan);
+    line(ctx, 582, 153, 576, 159, 2, C.cyan);
+
+    const human = person(ctx, { x: 139, y: GROUND, h: 94, color: C.lime, facing: 1,
+      armF: authorWipe ? [151, 123 + 6 * ease(seg(t, 5.45, 5.85))] :
+        authorWave ? [176 + Math.sin(t * 18) * 7, 116] : undefined });
+    if (t >= 5.17 && t < 5.93) {
+      const tear = seg(t, 5.29, 5.77);
+      const [x, y] = [human.head[0] + 8, human.head[1] + 4 + tear * 14];
+      line(ctx, x + 1, y - 5, x, y, 3, C.cyan);
+      circle(ctx, x, y, 3, C.cyan, true);
+    }
+    txt(ctx, 'AUTORKA', 139, 227, 12, C.lime);
+
+    // Packing table stays behind when the android leaves.
+    box(ctx, 234, 176, 132, 8, '#5d5477', 3);
+    box(ctx, 244, 182, 5, 29, '#43415f', 2);
+    box(ctx, 352, 182, 5, 29, '#43415f', 2);
+    const packed = t >= 2.82 ? 2 : t >= 1.64 ? 1 : 0;
+    const lid = ease(seg(t, 2.95, 3.64));
+    const lift = ease(seg(t, 3.77, 4.14));
+    const carry = t >= 4.14;
+    const leftCarry = [robotX - 36, 166];
+    let left = [robotX - 32, 173];
+    if (t >= .34 && t < 2.82) {
+      const mug = t >= 1.67;
+      const start = mug ? 1.67 : .34;
+      const pick = start + .39;
+      const handoff = mug ? 2.82 : 1.64;
+      const origin = mug ? 304 : 278;
+      if (t < pick) left = [lerp(376, origin, ease(seg(t, start, pick))), 168];
+      else {
+        const move = ease(seg(t, pick, handoff));
+        left = [lerp(origin, 330, move), 168 - Math.sin(Math.PI * move) * 39 - move * 12];
+        farewellObject(ctx, left[0], left[1], mug);
+      }
+    } else if (t >= 2.82 && t < 3.77) {
+      left = [330, lerp(117, 141, lid)];
+    } else if (t >= 3.77) {
+      left = [lerp(330, leftCarry[0], lift), lerp(141, leftCarry[1], lift) - Math.sin(Math.PI * lift) * 29];
+    }
+    if (t < .73) farewellObject(ctx, 278, 168, false);
+    if (t < 2.06) farewellObject(ctx, 304, 168, true);
+    const right = robotWave ? [robotX + 42 + Math.sin(t * 21) * 10, 99] :
+      t > 5.9 && t < 6.65 ? [robotX + 31, 123] : null;
+    ratingAndroid(ctx, robotX, C.cyan, depart > 0 && depart < 1 ? t * 24 : null, null, null,
+      { left, right });
+    farewellSuitcase(ctx, lift ? left[0] : 330, lift ? left[1] + 10 : 151, lid, packed, carry);
+
+    if (t < 2.92) speech(ctx, 'Na to nejsem naprogramovaná.', 309, 52, 290, C.cyan);
+    else if (robotWave) speech(ctx, 'Tak ahoj!', 410, 52, 145, C.cyan);
+    else if (authorWave) speech(ctx, 'Ahoj…', 139, 71, 135, C.lime);
+  }
+};
+
+const SCENES = { firma, doom, napad, dcera, armada, slozite, layastones, layakolo, sonnet, milokosik, rozlouceni };
 
 /* ---------- engine ---------- */
 
@@ -1365,7 +1465,7 @@ function initFigure(fig) {
     return;
   }
   const ctx = canvas.getContext('2d');
-  let t = scene.dur;
+  let t = scene.poster ?? scene.dur;
   let raf = 0;
   let start = 0;
   let started = false;
@@ -1429,7 +1529,7 @@ function initFigure(fig) {
 
   function replay() {
     if (reduced) {
-      paint(scene.dur);
+      paint(scene.poster ?? scene.dur);
       return;
     }
     started = true;
@@ -1437,7 +1537,7 @@ function initFigure(fig) {
   }
 
   // static final frame for reduced motion, poster frame otherwise
-  paint(scene.dur);
+  paint(t);
   if (reduced) fig.classList.add('is-in');
 
   fig.addEventListener('click', replay);

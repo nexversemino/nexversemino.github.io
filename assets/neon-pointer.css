@@ -1,56 +1,55 @@
-/* One inherited phase keeps the brand's moving gradient and pointer in step. */
+/* Use the browser's real cursor: no second pointer drawn over the page. */
 @property --morfiai-pointer-phase {
   syntax: '<percentage>';
   inherits: true;
   initial-value: 0%;
 }
 @keyframes morfiai-pointer-spectrum { from { --morfiai-pointer-phase:0%; } to { --morfiai-pointer-phase:200%; } }
-:root { animation: morfiai-pointer-spectrum 6s linear infinite; }
+@keyframes morfiai-arrow-spectrum {
+  0% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%2300F7F8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A672FF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+  8.3333% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%2327DDFF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23CB56F5%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+  16.6667% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%2356B4FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FF30D3%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+  25% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%238590FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FF67BA%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+  33.3333% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%23B670FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FF8BA5%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+  41.6667% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%23DB47F8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFAD82%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+  50% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%23FF30D3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFC629%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+  58.3333% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%23FF67BA%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E4D856%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+  66.6667% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%23FF8BA5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23AEE485%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+  75% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%23FFAD82%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2373EFAD%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+  83.3333% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%23FFC629%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300F7F8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+  91.6667% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%2380E480%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2330D9FF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+  100% { --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%2300F7F8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A672FF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+}
+:root {
+  --morfiai-cursor-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2223%22%20height%3D%2229%22%20viewBox%3D%220%200%2023%2029%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%20gradientUnits%3D%22objectBoundingBox%22%3E%3Cstop%20stop-color%3D%22%2300F7F8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A672FF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1%201L21%2016L13.5%2018L18%2025.5L13.2%2028L9%2020L4.1%2024.9Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23050817%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  animation: morfiai-pointer-spectrum 6s linear infinite, morfiai-arrow-spectrum 6s steps(1,end) infinite;
+}
 header .morfiai-brand-word.text-neon-gradient,
 header > div > span.text-neon-gradient {
   animation:none;
   background-size:200% 100%;
   background-position:var(--morfiai-pointer-phase) 50%;
 }
-#morfiai-cursor-ring, #morfiai-cursor-ball, .article-prism-cursor { display:none !important; }
-.morfiai-neon-pointer { display:none; }
-@media (any-hover:hover) and (any-pointer:fine) {
-  /* Preserve a native pointer before the first event, and when scripts cannot run. */
-  html:not(.morfiai-neon-active):not(.morfiai-game-cursor):not(.morfiai-arena-pointer) body { cursor:auto; }
-  html:not(.morfiai-neon-active):not(.morfiai-game-cursor):not(.morfiai-arena-pointer) :is(a,button,summary) { cursor:pointer; }
-  html:not(.morfiai-neon-active):not(.morfiai-game-cursor):not(.morfiai-arena-pointer).article-pointer-active #pribeh,
-  html:not(.morfiai-neon-active):not(.morfiai-game-cursor):not(.morfiai-arena-pointer).article-pointer-active #pribeh * { cursor:auto !important; }
-  html.morfiai-neon-active:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) body,
-  html.morfiai-neon-active:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) body * { cursor:none !important; }
-  html.morfiai-neon-active:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) .morfiai-neon-pointer {
-    display:block;
-    position:fixed;
-    top:0;left:0;z-index:2147483640;
-    width:23px;height:29px;
-    pointer-events:none;
-    filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 3px #30d9ff80);
-    transform:translate3d(-60px,-60px,0);
-    isolation:isolate;
+#morfiai-cursor-ring, #morfiai-cursor-ball, .article-prism-cursor, .morfiai-neon-pointer { display:none !important; }
+@media (any-hover:hover) and (any-pointer:fine) and (forced-colors:none) {
+  html:not(.morfiai-game-cursor):not(.morfiai-arena-pointer),
+  html:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) body :where(*) {
+    cursor:var(--morfiai-cursor-image) 1 1, auto !important;
   }
-  .morfiai-neon-pointer::before,
-  .morfiai-neon-pointer::after { content:'';position:absolute;inset:0; }
-  .morfiai-neon-pointer::before {
-    background:#050817;
-    clip-path:polygon(0 0,97% 60%,62% 65%,78% 92%,57% 100%,42% 73%,16% 93%);
+  html:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) :is(a,button,summary) {
+    cursor:var(--morfiai-cursor-image) 1 1, pointer !important;
   }
-  .morfiai-neon-pointer::after {
-    background:var(--gradient-neon,linear-gradient(100deg,#00f7f8,#a672ff,#ff30d3,#00f7f8));
-    background-size:200% 100%;
-    background-position:var(--morfiai-pointer-phase) 50%;
-    clip-path:polygon(8% 10%,87% 58%,55% 61%,70% 91%,59% 95%,44% 67%,21% 85%);
+  html:not(.morfiai-game-cursor):not(.morfiai-arena-pointer)
+    :is(input,textarea,select,iframe,video[controls],[contenteditable]:not([contenteditable="false"]),model-viewer[ar-status="session-started"]),
+  html:not(.morfiai-game-cursor):not(.morfiai-arena-pointer)
+    :is(select,[contenteditable]:not([contenteditable="false"])) * {
+    cursor:auto !important;
+  }
+  html:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) :is(textarea,[contenteditable]:not([contenteditable="false"])),
+  html:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) [contenteditable]:not([contenteditable="false"]) * {
+    cursor:text !important;
   }
 }
 @media (prefers-reduced-motion:reduce) {
   :root { animation:none; --morfiai-pointer-phase:0%; }
 }
-@media (forced-colors:active) {
-  html.morfiai-neon-active:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) body,
-  html.morfiai-neon-active:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) body * { cursor:revert !important; }
-  html.morfiai-neon-active .morfiai-neon-pointer { display:none !important; }
-}
-

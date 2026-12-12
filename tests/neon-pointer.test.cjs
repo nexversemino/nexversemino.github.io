@@ -21,8 +21,11 @@ assert.equal((css.match(/background-position:var\(--morfiai-pointer-phase\) 50%/
 assert.match(css,/#morfiai-cursor-ring, #morfiai-cursor-ball, \.article-prism-cursor/);
 assert.match(css,/morfiai-game-cursor/);assert.match(css,/morfiai-arena-pointer/);
 assert.doesNotMatch(css,/#morfiai-guide-ball/);
-for(const page of ['index.html','laya/index.html','blog/index.html','engine/index.html','milo/index.html','command-center/index.html','3d-tisky/index.html']){
+for(const page of ['index.html','laya/index.html','blog/index.html','engine/index.html','milo/index.html','command-center/index.html','3d-tisky/index.html','svet/index.html']){
  const html=fs.readFileSync(page,'utf8');
  assert.equal((html.match(/neon-pointer\.js/g)||[]).length,1,page);
 }
 console.log('PASS: shared spectrum, pointer hotspot, ordinary mouse only, native input/high contrast, hidden old ring, game pointer untouched.');
+
+assert.doesNotMatch(fs.readFileSync('assets/site-client.js','utf8'),/morfiai-cursor-(?:ring|ball)/);
+assert.doesNotMatch(fs.readFileSync('assets/article-story.js','utf8'),/article-prism-cursor/);

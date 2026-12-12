@@ -12,9 +12,16 @@
 <meta property="og:site_name" content="MORFIAI">
 <link rel="canonical" href="https://morfiai.eu/svet/">
 <link rel="stylesheet" href="style.css?v=laya-flyover-1">
+<link rel="stylesheet" href="/assets/neon-pointer.css?v=1">
+<script type="module" src="/assets/neon-pointer.js?v=1"></script>
 <style>
 html,body {overflow:auto}
 .bar {z-index:4}
+:root {--gradient-neon:linear-gradient(90deg,oklch(88% .16 195),oklch(68% .22 295),oklch(70% .28 340),oklch(78% .19 55),oklch(90% .24 130))}
+.bar .brand {pointer-events:auto}
+.bar .brand a {background:var(--gradient-neon);background-size:200% 100%;background-position:var(--morfiai-pointer-phase) 50%;background-clip:text;color:transparent}
+@media (forced-colors:active){.bar .brand a{color:LinkText;background:none}}
+
 .sleeping {position:relative;min-height:100svh;padding-top:70px}
 .sleeping-card {width:min(100%,720px);max-width:none}
 .sleeping-still {max-height:56svh;object-fit:contain;background:#070b0d}

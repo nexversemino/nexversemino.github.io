@@ -465,9 +465,22 @@ function bulb(ctx, x, y, r, color, on) {
 }
 
 const PRODUCTS = [
-  ['Hra', 'game'], ['Webovka', 'web'], ['E-shop', 'shop'], ['Nákupní asistent', 'assistant'],
-  ['Android', 'robot'], ['Telefon', 'phone'], ['Hračky', 'toy'], ['Panáček s kloboukem', 'hat']
+  ['Laya World', 'game'], ['MORFIAI', 'web'], ['MahovicArt.cz', 'shop'], ['MILO', 'assistant'],
+  ['Asset Engine', 'asset'], ['Commander', 'command'], ['AI kamarád\npro autisty', 'companion'], ['MinoBuddy', 'mino']
 ];
+
+function projectPolygon(ctx, points, fill, stroke) {
+  ctx.beginPath();
+  points.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x, y));
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+}
 
 function productIcon(ctx, type, color) {
   if (type === 'game') {
@@ -480,25 +493,32 @@ function productIcon(ctx, type, color) {
     box(ctx, -19, -13, 38, 6, color, 2);
     for (let i = 0; i < 3; i++) box(ctx, -14 + i * 10, -3, 8, 10, color, 2);
     if (type === 'shop') box(ctx, -22, -8, 44, 6, C.orange, 2);
-  } else if (type === 'phone') {
-    strokeBox(ctx, -9, -15, 18, 30, 4, color);
-    box(ctx, -5, -9, 10, 16, color, 2);
-    circle(ctx, 0, 11, 1.5, color, true);
-  } else if (type === 'toy') {
-    box(ctx, -15, 0, 16, 13, color, 3);
-    box(ctx, 2, -5, 15, 18, C.pink, 3);
-    circle(ctx, -5, -7, 6, C.orange, true);
+  } else if (type === 'asset') {
+    projectPolygon(ctx, [[0,-15],[17,-7],[17,9],[0,17],[-17,9],[-17,-7]], '#20283f', color);
+    line(ctx, -17, -7, 0, 1, 2, color);
+    line(ctx, 0, 1, 17, -7, 2, color);
+    line(ctx, 0, 1, 0, 17, 2, color);
+  } else if (type === 'command') {
+    strokeBox(ctx, -20, -13, 40, 26, 5, color, 2);
+    for (const [i, w] of [15, 23, 18].entries()) {
+      circle(ctx, -13, -7 + i * 7, 2, color, true);
+      box(ctx, -7, -8 + i * 7, w, 2, color, 1);
+    }
+  } else if (type === 'assistant') {
+    box(ctx, -17, -9, 34, 20, color, 7);
+    circle(ctx, -6, 0, 3, '#121729', true);
+    circle(ctx, 6, 0, 3, '#121729', true);
+    line(ctx, 0, -8, 0, -16, 2, color);
+    circle(ctx, 0, -16, 3, color, true);
   } else {
-    box(ctx, -14, -9, 28, 18, color, 5);
-    circle(ctx, -6, 0, 2, '#121729', true);
-    circle(ctx, 6, 0, 2, '#121729', true);
-    if (type === 'hat') {
-      box(ctx, -9, -18, 18, 10, C.orange, 2);
-      box(ctx, -18, -10, 36, 4, C.orange, 2);
+    strokeBox(ctx, -19, -13, 38, 24, 8, color, 2);
+    line(ctx, -9, 11, -13, 16, 2, color);
+    if (type === 'mino') {
+      star(ctx, 0, -1, color, 9);
     } else {
-      line(ctx, 0, -8, 0, -16, 2, color);
-      circle(ctx, 0, -16, 2.5, color, true);
-      if (type === 'assistant') box(ctx, -17, 12, 34, 4, color, 2);
+      circle(ctx, -4, -3, 5, color, true);
+      circle(ctx, 4, -3, 5, color, true);
+      projectPolygon(ctx, [[-8,-2],[8,-2],[0,7]], color);
     }
   }
 }
@@ -530,7 +550,8 @@ const napad = {
         box(ctx, -62, -26, 124, 66, '#181d32', 8);
         strokeBox(ctx, -62, -26, 124, 66, 8, color, 1.2);
         productIcon(ctx, type, color);
-        txt(ctx, name, 0, 27, name.length > 17 ? 10 : 12, C.white);
+        const label = name.split('\n');
+        label.forEach((text, row) => txt(ctx, text, 0, label.length === 1 ? 27 : 21 + row * 14, 14, C.white));
       }
       ctx.restore();
     });
@@ -873,41 +894,101 @@ function chronicleStage(ctx, color) {
   ground(ctx);
 }
 
+// Two deliberately mechanical silhouettes, kept local to the rating sketch.
+function ratingAndroid(ctx, x, col, phase, point, prop) {
+  const y = GROUND;
+  const bob = phase == null ? 0 : Math.abs(Math.sin(phase)) * 3;
+  const headY = y - 104 - bob;
+  const sh = y - 74 - bob;
+  const hip = y - 43 - bob;
+  for (const side of [-1, 1]) {
+    const stride = phase == null ? 0 : Math.sin(phase) * 13 * side;
+    const lift = phase == null ? 0 : Math.max(0, Math.cos(phase) * side) * 8;
+    const knee = [x + side * 11 + stride / 2, y - 24];
+    const foot = [x + side * 12 + stride, y - lift];
+    line(ctx, x + side * 8, hip, ...knee, 8, '#323c5a');
+    line(ctx, ...knee, ...foot, 7, '#44506d');
+    circle(ctx, ...knee, 4, col, true);
+    box(ctx, foot[0] - 8, foot[1] - 5, 16, 5, col, 2);
+  }
+
+  const arm = (side, hand) => {
+    const shoulder = [x + side * 18, sh];
+    const elbow = [shoulder[0] * .53 + hand[0] * .47 + side * 6,
+      shoulder[1] * .53 + hand[1] * .47 + 7];
+    line(ctx, ...shoulder, ...elbow, 9, '#35405d');
+    line(ctx, ...elbow, ...hand, 8, '#505b79');
+    circle(ctx, ...shoulder, 6, col, true);
+    circle(ctx, ...elbow, 4, col, true);
+    circle(ctx, ...hand, 5, col, true);
+  };
+  const hand = prop === 'front' ? [x + 32, sh - 4] : [x + 29, sh + 33];
+  arm(1, hand);
+  arm(-1, point || [x - 26, sh + 36]);
+  if (point) line(ctx, ...point, point[0] - 5, point[1] - 10, 4, col);
+
+  box(ctx, x - 19, sh - 8, 38, 37, '#171e32', 5);
+  strokeBox(ctx, x - 19, sh - 8, 38, 37, 5, col, 2);
+  line(ctx, x - 9, sh + 19, x + 9, sh + 19, 3, col);
+  circle(ctx, x, sh + 7, 4, col, true);
+  box(ctx, x - 23, headY - 13, 46, 32, '#191f35', 7);
+  strokeBox(ctx, x - 23, headY - 13, 46, 32, 7, col, 2);
+  box(ctx, x - 17, headY - 7, 34, 15, '#080c1a', 5);
+  for (const dx of [-8, 8]) box(ctx, x + dx - 3, headY - 4, 6, 8, col, 2);
+  line(ctx, x + 11, headY - 13, x + 16, headY - 23, 3, col);
+  circle(ctx, x + 16, headY - 23, 4, col, true);
+
+  if (prop) ratingToy(ctx, hand[0], hand[1], prop === 'front');
+}
+
+function ratingToy(ctx, x, y, front) {
+  // Oversized rounded carnival prop; never flashes or fires.
+  const coral = '#ffae64';
+  if (front) {
+    box(ctx, x - 6, y, 13, 17, C.pink, 5);
+    circle(ctx, x, y - 8, 18, C.pink, true);
+    circle(ctx, x, y - 8, 13, coral, true);
+    circle(ctx, x, y - 8, 9, '#191027', true);
+    star(ctx, x, y - 8, '#ffe086', 6);
+  } else {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(.67);
+    box(ctx, -8, -4, 13, 15, C.pink, 4);
+    box(ctx, -12, -16, 33, 17, C.pink, 6);
+    box(ctx, 14, -17, 10, 19, coral, 5);
+    star(ctx, 2, -8, '#ffe086', 5);
+    ctx.restore();
+  }
+}
+
 const hodnoceni = {
   dur: 4.7,
   draw(ctx, t, vote = 0) {
     chronicleStage(ctx, vote === 5 ? C.lime : C.pink);
+    const walk = vote ? ease(seg(t, 1.10, 2.45)) : 0;
+    const showPoint = vote && t >= 2.45;
     box(ctx, 177, 24, 286, 77, '#101725', 11);
     strokeBox(ctx, 177, 24, 286, 77, 11, C.cyan, 1.4);
     txt(ctx, 'FORMULÁŘ 05/05', 320, 44, 13, C.cyan);
+    if (showPoint) circle(ctx, 404, 74, 20, C.lime, false);
     for (let i = 0; i < 5; i++) {
-      const drop = vote > 0 && vote < 5 ? ease(seg(t, 2.45 + i * .06, 3.2 + i * .06)) : 0;
-      star(ctx, 236 + i * 42 + (i - 2) * 15 * drop, 74 + (28 + (i % 3) * 7) * drop,
-        i < vote || !vote ? '#ffe086' : '#59617a');
+      star(ctx, 236 + i * 42, 74, i < vote || !vote || (i === 4 && showPoint) ? '#ffe086' : '#59617a');
     }
-    const rush = ease(seg(t, .12, 1.29));
-    for (const [i, color] of [C.lime, C.pink, C.cyan].entries()) {
-      const park = vote ? rush : 1;
-      const x = i === 2 ? lerp(697, 497, park) : lerp(-86 - i * 28, 145 + i * 58, park);
-      const h = [67, 91, 73][i];
-      const y = GROUND;
-      const face = i === 2 ? -1 : 1;
-      const f = person(ctx, { x, y, h, color, facing: face,
-        legPhase: vote && rush < 1 ? t * 26 + i : null, armF:[x + face * 24, y - h * .64] });
-      if (i === 1) {
-        const [hx,hy] = f.handF;
-        box(ctx, hx - 12, hy - 26, 47, 21, C.pink, 3);
-        txt(ctx, '5!', hx + 11, hy - 15, 15, '#180926');
-        line(ctx, hx + 8, hy - 6, hx + 8, hy + 8, 3, C.pink);
-      }
+
+    person(ctx, { x: 101, y: GROUND, h: 82, color: C.lime, facing: 1 });
+    txt(ctx, 'AUTORKA', 101, GROUND + 18, 12, C.lime);
+    const x = lerp(265, 448, walk);
+    ratingAndroid(ctx, x, C.pink, walk > 0 && walk < 1 ? t * 23 : null,
+      showPoint ? [411, 100] : null, !vote || t < 1.10 ? 'front' : 'side');
+    ratingAndroid(ctx, 545, C.cyan, null, null, null);
+
+    if (showPoint) {
+      speech(ctx, vote === 5 ? 'VÝBORNĚ. STANDARD SPLNĚN.' : 'PÁTÁ JE TADY. TAHLE!',
+        335, 234, 278, vote === 5 ? C.lime : C.pink);
+    } else {
+      speech(ctx, 'Útvar kontroly hvězdiček', 335, 234, 270, C.lime);
     }
-    if (!vote) speech(ctx, 'Útvar kontroly hvězdiček', 347, 147, 288, C.lime);
-    else if (t >= 1.26 && t < 2.55) speech(ctx,
-      vote === 5 ? 'VÝBORNĚ. STANDARD SPLNĚN.' : 'NE, NE, NE! TUDY CESTA NEVEDE!',
-      330, 134, 354, vote === 5 ? C.lime : C.pink);
-    else if (t >= 2.55) speech(ctx,
-      vote === 5 ? 'PĚT. JINÁK TO ANI NEUMÍME.' : 'TENTO WEB SE NEDÁ HODNOTIT.',
-      330, 141, 344, vote === 5 ? C.lime : C.pink);
   }
 };
 

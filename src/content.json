@@ -1970,6 +1970,20 @@
         "title": "Tvorba 3D assetů",
         "shots": [
           {
+            "src": "/assets/minobuddy/minobuddy-holograficky-mino.webp",
+            "label": "Holografický Mino: 3D náhled postavy a variant křídel",
+            "alt": "Holografický model Mina ve 3D náhledu s možností vyzkoušet dračí a andělská křídla",
+            "width": 2048,
+            "height": 1195
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-vyber-pohybu-mino.webp",
+            "label": "Výběr animací pro zobrazeného Mina",
+            "alt": "Výběr pohybů právě zobrazené postavy v MinoBuddy, včetně chůze a skoku",
+            "width": 2048,
+            "height": 1236
+          },
+          {
             "src": "/assets/minobuddy/minobuddy-ai-studio-s-minem.webp",
             "label": "Mino v AI Studiu: od předlohy přes 3D model až k animaci",
             "alt": "Mino v AI Studiu s nastavením lokálního generování a přehledem úloh; výpočetní počítač je na snímku offline",

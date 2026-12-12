@@ -1,0 +1,56 @@
+/* One inherited phase keeps the brand's moving gradient and pointer in step. */
+@property --morfiai-pointer-phase {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+@keyframes morfiai-pointer-spectrum { from { --morfiai-pointer-phase:0%; } to { --morfiai-pointer-phase:200%; } }
+:root { animation: morfiai-pointer-spectrum 6s linear infinite; }
+header .morfiai-brand-word.text-neon-gradient,
+header > div > span.text-neon-gradient {
+  animation:none;
+  background-size:200% 100%;
+  background-position:var(--morfiai-pointer-phase) 50%;
+}
+#morfiai-cursor-ring, #morfiai-cursor-ball, .article-prism-cursor { display:none !important; }
+.morfiai-neon-pointer { display:none; }
+@media (any-hover:hover) and (any-pointer:fine) {
+  /* Preserve a native pointer before the first event, and when scripts cannot run. */
+  html:not(.morfiai-neon-active):not(.morfiai-game-cursor):not(.morfiai-arena-pointer) body { cursor:auto; }
+  html:not(.morfiai-neon-active):not(.morfiai-game-cursor):not(.morfiai-arena-pointer) :is(a,button,summary) { cursor:pointer; }
+  html:not(.morfiai-neon-active):not(.morfiai-game-cursor):not(.morfiai-arena-pointer).article-pointer-active #pribeh,
+  html:not(.morfiai-neon-active):not(.morfiai-game-cursor):not(.morfiai-arena-pointer).article-pointer-active #pribeh * { cursor:auto !important; }
+  html.morfiai-neon-active:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) body,
+  html.morfiai-neon-active:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) body * { cursor:none !important; }
+  html.morfiai-neon-active:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) .morfiai-neon-pointer {
+    display:block;
+    position:fixed;
+    top:0;left:0;z-index:2147483640;
+    width:23px;height:29px;
+    pointer-events:none;
+    filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 3px #30d9ff80);
+    transform:translate3d(-60px,-60px,0);
+    isolation:isolate;
+  }
+  .morfiai-neon-pointer::before,
+  .morfiai-neon-pointer::after { content:'';position:absolute;inset:0; }
+  .morfiai-neon-pointer::before {
+    background:#050817;
+    clip-path:polygon(0 0,97% 60%,62% 65%,78% 92%,57% 100%,42% 73%,16% 93%);
+  }
+  .morfiai-neon-pointer::after {
+    background:var(--gradient-neon,linear-gradient(100deg,#00f7f8,#a672ff,#ff30d3,#00f7f8));
+    background-size:200% 100%;
+    background-position:var(--morfiai-pointer-phase) 50%;
+    clip-path:polygon(8% 10%,87% 58%,55% 61%,70% 91%,59% 95%,44% 67%,21% 85%);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root { animation:none; --morfiai-pointer-phase:0%; }
+}
+@media (forced-colors:active) {
+  html.morfiai-neon-active:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) body,
+  html.morfiai-neon-active:not(.morfiai-game-cursor):not(.morfiai-arena-pointer) body * { cursor:revert !important; }
+  html.morfiai-neon-active .morfiai-neon-pointer { display:none !important; }
+}
+

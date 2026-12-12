@@ -899,24 +899,44 @@ function nvrGlow(ctx,x,y,r,color,alpha) {
   ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore();
 }
 
-function nvrWing(ctx,side,sweep,rig) {
-  ctx.save();ctx.scale(side,1);
-  const a=[13,-102], b=[43,-133-sweep*22], c=[83,-140-sweep*33], d=[109,-111-sweep*23];
-  const lower=[82,-76+sweep*16], mid=[62,-91+sweep*13], last=[45,-75+sweep*12], shoulder=[29,-86];
-  const m=ctx.createLinearGradient(22,-149,83,-82);
-  m.addColorStop(0,'#1b152d');m.addColorStop(.55,'#482b66');m.addColorStop(1,'#0f2743');
-  ctx.beginPath();ctx.moveTo(...a);ctx.quadraticCurveTo(22,-122-sweep*14,...b);
-  ctx.quadraticCurveTo(64,-152-sweep*36,...c);ctx.quadraticCurveTo(107,-143-sweep*23,...d);
-  ctx.quadraticCurveTo(91,-116-sweep*19,102,-91+sweep*4);
-  ctx.quadraticCurveTo(84,-111-sweep*9,...lower);
-  ctx.quadraticCurveTo(77,-99+sweep*7,...mid);ctx.quadraticCurveTo(57,-87+sweep*6,...last);
-  ctx.quadraticCurveTo(38,-99+sweep*9,...shoulder);ctx.closePath();
-  ctx.fillStyle=m;ctx.fill();ctx.strokeStyle='#b784ca';ctx.lineWidth=1.35;ctx.stroke();
-  for (const [q,r] of [[b,last],[b,mid],[c,lower],[c,[102,-91+sweep*4]],[a,shoulder]]) {
-    ctx.beginPath();ctx.moveTo(...q);ctx.quadraticCurveTo((q[0]+r[0])*.48+10,(q[1]+r[1])*.5-9,...r);
-    ctx.strokeStyle='#a867ae';ctx.lineWidth=.85;ctx.stroke();
+// Power stroke, then a slower, folded return. Tip sampling trails the shoulder.
+const NVR_WING_KEYS = [
+  [0,.82,.85,0], [.12,.61,1.04,.42], [.28,-.48,1.12,1],
+  [.40,-.68,1.03,.56], [.57,-.25,.78,.12], [.77,.49,.72,0], [1,.82,.85,0]
+];
+function nvrWingStroke(t, lag=0) {
+  const phase=((t-lag)%1+1)%1;
+  const i=NVR_WING_KEYS.findIndex(k=>k[0]>phase);
+  const a=NVR_WING_KEYS[i-1],b=NVR_WING_KEYS[i];
+  const p=ease(seg(phase,a[0],b[0]));
+  const lift=ease(seg(phase,.17,.37))*(1-ease(seg(phase,.45,.82)));
+  return {sweep:lerp(a[1],b[1],p), spread:lerp(a[2],b[2],p), load:lerp(a[3],b[3],p), lift};
+}
+function nvrWing(ctx,side,sweep,rig,tip=sweep,spread=1,load=0,torso=0) {
+  ctx.save();ctx.scale(side,1);ctx.translate(0,torso);
+  // Preserve the shoulder joint. Fold the outer span and let the tip trail the leading edge.
+  const pt=(x,y,billow=0)=>{
+    const span=clamp((x-13)/96,0,1.1), root=span*span;
+    return [13+(x-13)*lerp(1,spread,Math.pow(span,.55)),
+      y-sweep*(47+67*Math.max(0,-sweep))*span-(tip-sweep)*42*root+load*billow*span];
+  };
+  const a=pt(13,-102),b=pt(43,-133),c=pt(83,-140),d=pt(109,-111);
+  const tipRim=pt(102,-91,9), lower=pt(82,-76,12),mid=pt(62,-91,9),last=pt(45,-75,6),shoulder=pt(29,-86,4);
+  const m=ctx.createLinearGradient(22,-149,83,-69);
+  m.addColorStop(0,'#1b152d');m.addColorStop(.54,`rgb(${Math.round(72+31*load)},${Math.round(43+22*load)},${Math.round(102+3*load)})`);m.addColorStop(1,'#0f2743');
+  ctx.beginPath();ctx.moveTo(...a);ctx.quadraticCurveTo(...pt(22,-122),...b);
+  ctx.quadraticCurveTo(...pt(64,-152),...c);ctx.quadraticCurveTo(...pt(107,-143),...d);
+  ctx.quadraticCurveTo(...pt(91,-116,1),...tipRim);
+  ctx.quadraticCurveTo(...pt(84,-111,3),...lower);
+  ctx.quadraticCurveTo(...pt(77,-99,5),...mid);ctx.quadraticCurveTo(...pt(57,-87,5),...last);
+  ctx.quadraticCurveTo(...pt(38,-99,2),...shoulder);ctx.closePath();
+  ctx.fillStyle=m;ctx.fill();ctx.strokeStyle='#c087cd';ctx.lineWidth=1.35;ctx.stroke();
+  for (const [q,r] of [[b,last],[b,mid],[c,lower],[c,tipRim],[a,shoulder]]) {
+    ctx.beginPath();ctx.moveTo(...q);ctx.quadraticCurveTo((q[0]+r[0])*.48+10,(q[1]+r[1])*.5-7-load*5,...r);
+    ctx.strokeStyle='#b981be';ctx.lineWidth=.85;ctx.stroke();
   }
-  for(const [x,y] of [b,c])circle(ctx,x,y,1.2,'#e1aeca',true);
+  ctx.beginPath();ctx.moveTo(...a);ctx.quadraticCurveTo(...pt(22,-122),...b);
+  ctx.quadraticCurveTo(...pt(64,-152),...c);ctx.strokeStyle='#ead0ea';ctx.lineWidth=1.2+load*.65;ctx.stroke();
   if (rig>0) {
     ctx.save();ctx.globalAlpha*=rig;
     for(const [q,r] of [[a,b],[b,c],[c,d],[b,mid],[c,lower]]) {
@@ -932,15 +952,20 @@ function nvrWing(ctx,side,sweep,rig) {
   ctx.restore();
 }
 
-function nvrCharacter(ctx,x,y,s,{sweep=0,pose=0,rig=0,wingRig=0,land=0,lean=0}={}) {
+function nvrCharacter(ctx,x,y,s,{sweep=0,pose=0,rig=0,wingRig=0,land=0,lean=0,
+  wings=null,drive=0}={}) {
   ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.rotate(lean);
-  nvrWing(ctx,-1,sweep-.08,wingRig*.87);
-  nvrWing(ctx,1,sweep+.05,wingRig);
-  const dark='#171c35', silver='#8185a6', border='#be9ed3', pink='#eb8fec', blue='#5ae3ef';
   const flying=pose, tuck=land*5.5;
+  for(const [i,side] of [[0,-1],[1,1]]){
+    const w=wings?.[i]??{sweep:sweep+side*.055,tip:sweep,spread:1,load:0};
+    nvrWing(ctx,side,w.sweep,wingRig*(i===0?.87:1),w.tip,w.spread,w.load,tuck);
+  }
+  const dark='#171c35', silver='#8185a6', border='#be9ed3', pink='#eb8fec', blue='#5ae3ef';
   const pelvis=[0,-57+tuck], neck=[0,-106+tuck], sternum=[0,-93+tuck], waist=[0,-72+tuck], head=[0,-124+tuck];
-  const leftK=[-14-6*flying,-28+7*flying+tuck*.4], rightK=[13+5*flying,-27-5*flying+tuck*.4];
-  const leftA=[-16-3*flying,-3+11*flying],rightA=[14+2*flying,-3+4*flying];
+  const leftK=[-14-6*flying,-28+7*flying+tuck*.4-drive*5],
+    rightK=[13+5*flying,-27-5*flying+tuck*.4-drive*3];
+  const leftA=[-16-3*flying-drive*3,-3+11*flying-drive*4],
+    rightA=[14+2*flying+drive*2,-3+4*flying-drive*3];
   const ls=[-15,-99+tuck],rs=[15,-99+tuck], le=[-27-9*flying,-76+9*flying+tuck],re=[26+9*flying,-76+13*flying+tuck];
   const lw=[-24-11*flying,-58+10*flying+tuck],rw=[24+11*flying,-58+10*flying+tuck];
   const cloth=ctx.createLinearGradient(-28,-88,27,-16);
@@ -1057,9 +1082,23 @@ function nvrGame(ctx,t) {
     nvrPoly(ctx,[[a-6,b+1],[a+10,b-8],[a+14,b+1],[a-4,b+8]],'#65516f','#97798b',.72);
     for(let i=0;i<4;i++)line(ctx,a-3,b+18+i*9,a+(i%2?7:10),b+15+i*9,.65,'#805f76');
   }
-  const up=ease(seg(t,5.62,7.15)),down=ease(seg(t,7.85,9.42));
-  const xc=lerp(240,322,ease(seg(t,5.65,8.52)));
-  const yc=216-70*up*(1-down);
+  const contact=9.42;
+  const up=ease(seg(t,6.03,7.27)),down=ease(seg(t,7.98,contact));
+  const fly=up*(1-down);
+  const flight=(t-5.84)/1.07;
+  const drive=nvrWingStroke(flight);
+  const active=ease(seg(t,5.71,6.06))*(1-ease(seg(t,8.70,9.34)));
+  const flare=ease(seg(t,8.43,9.02))*(1-ease(seg(t,contact,10.32)));
+  const settle=ease(seg(t,contact,10.50));
+  const wings=[-.022,.022].map((lag,i)=>{
+    const root=nvrWingStroke(flight,lag),tip=nvrWingStroke(flight,lag+.115);
+    const rest=lerp(.13,.25,flare)-.20*settle;
+    return {sweep:lerp(rest,root.sweep,active),tip:lerp(rest,tip.sweep,active),
+      spread:lerp(lerp(.84-.16*settle,1.04,flare),root.spread,active)*(i===0?.97:1),
+      load:root.load*active};
+  });
+  const xc=lerp(240,322,ease(seg(t,5.89,8.72)));
+  const yc=216-(53+8*drive.lift*active)*fly;
   const ring=ease(seg(t,5.92,7.12))*(1-.26*ease(seg(t,9.35,10.7)));
   nvrGlow(ctx,322,218,87,'#946bf3',.21*ring);
   ctx.save();ctx.translate(322,216);ctx.scale(1,.27);
@@ -1075,10 +1114,24 @@ function nvrGame(ctx,t) {
     ctx.restore();
   }
   ctx.restore();
-  const fly=up*(1-down);
-  const hit=Math.sin(seg(t,9.1,10.08)*Math.PI)*.82;
-  const fall=ease(seg(t,9.18,10.65));
-  nvrCharacter(ctx,xc,yc,.99-fly*.12,{sweep:fly*.74*Math.sin((t-5.7)*7)+(1-fly)*.13,pose:fly,land:hit,lean:fly*.10*Math.cos(t*2)});
+  // A hint of air under a loaded downstroke. No wind on the recovery.
+  const wind=drive.load*active*fly;
+  if(wind>.16){
+    ctx.save();ctx.globalAlpha*=.34*wind;
+    for (const side of [-1,1]) for (let i=0;i<3;i++){
+      const ax=xc+side*(42+18*i), ay=yc-64+i*6+drive.lift*7;
+      ctx.beginPath();ctx.moveTo(ax,ay);
+      ctx.quadraticCurveTo(ax+side*(11+i*2),ay+9,ax+side*(13+i*3),ay+17);
+      ctx.strokeStyle=i===1?'#e7b5ee':'#a994cf';ctx.lineWidth=1.15;ctx.stroke();
+    }
+    ctx.restore();
+  }
+  const prepare=.62*ease(seg(t,5.53,5.85))*(1-ease(seg(t,6.00,6.23)));
+  const hit=.85*Math.sin(seg(t,contact,10.06)*Math.PI);
+  const fall=ease(seg(t,contact,10.72));
+  nvrCharacter(ctx,xc,yc,.99-fly*.18,{wings,pose:fly,
+    drive:drive.lift*fly*active,land:prepare+hit,
+    lean:fly*(.09*drive.load*active-.045+.035*Math.sin(t*2.7))});
   if(fall>0&&fall<1) {
     for(let i=0;i<20;i++){
       const sign=i%2?1:-1,d=.25+((i*37)%85)/100;
@@ -1088,7 +1141,7 @@ function nvrGame(ctx,t) {
       circle(ctx,x,y,1.1+d*.7,'#e6bfdb',true);ctx.restore();
     }
   }
-  nvrTitle(ctx,t<9.36?'Ve scéně · let':'Ve scéně · měkké přistání',30,21,'#ffc47b');
+  nvrTitle(ctx,t<contact?'Ve scéně · let':'Ve scéně · měkké přistání',30,21,'#ffc47b');
 }
 
 const nexverserig = {

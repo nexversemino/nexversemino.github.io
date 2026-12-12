@@ -78,7 +78,11 @@ def rating_scene():
             '<h3 id="chronicle-rating-title">Motivační oddělení MORFIAI</h3>'
             '<p>Jak se vám líbil příběh, který jste ještě nezačali číst?</p>'
             '<figure class="article-scene is-in" data-scene="hodnoceni"><canvas aria-hidden="true"></canvas></figure>'
-            '<div class="chronicle-rating-stars" role="group" aria-label="Hvězdičky pro scénku" hidden>'+stars+'</div>'
+            '<div class="chronicle-rating-stars" role="group" aria-label="Hvězdičky pro scénku" aria-describedby="chronicle-rating-hint" style="flex-wrap:wrap" hidden>'
+            '<span id="chronicle-rating-hint" style="display:grid;justify-items:center;flex:0 0 100%;color:#85f3fa;font-weight:700;line-height:1.15">'
+            'Zde ohodnoť<svg aria-hidden="true" focusable="false" width="21" height="19" viewBox="0 0 21 19" fill="none" style="margin-top:3px">'
+            '<path d="M10.5 2v13m-5-5 5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+            +stars+'</div>'
             '<p class="chronicle-rating-result" aria-live="polite"></p>'
             '<p class="chronicle-rating-note">Satira. Hvězdičky spouštějí scénku, nic se neodesílá.</p>'
             '<noscript><p>Čtyři hvězdičky? „Ne, ne, ne! Tudy cesta nevede!“</p></noscript></aside>')

@@ -1881,7 +1881,7 @@
     "title": "MinoBuddy",
     "description": "MinoBuddy je česká webová dílna pro dětskou tvorbu s AI průvodcem Minem. Prohlédněte si vývojové snímky hudby, assetů a her i podmínky bezpečného spuštění.",
     "intro": "Česká webová dílna, ve které děti s průvodcem Minem promění vlastní nápady v hudbu, postavy a hry.",
-    "sample_note": "Úvod a přihlášení jsou přímo z webu nehtove-studiom.eu. Komunitní nástěnka a tvůrčí nástroje jsou zachycené ve zkušební verzi, bez skutečných uživatelských údajů. Snímky si můžete rozkliknout v plné velikosti.",
+    "sample_note": "První snímky ukazují úvod a přihlášení do MinoBuddy. Komunitní nástěnka a tvůrčí nástroje jsou zachycené ve zkušební verzi, bez skutečných uživatelských údajů. Snímky si můžete rozkliknout v plné velikosti.",
     "screens": [
       {
         "id": "komunita",

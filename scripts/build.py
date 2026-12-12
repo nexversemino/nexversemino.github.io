@@ -260,9 +260,12 @@ def render_minobuddy(head,page):
         ident='mino-ukazka-'+group['id']
         groups.append('<section class="mino-shots" aria-labelledby="'+ident+'"><h3 id="'+ident+'">'+escape(group['title'])+
                       '</h3><div class="mino-shot-grid">'+''.join(cards)+'</div></section>')
-    hero=template('minobuddy-project',intro=escape(page['intro']),sample_note=escape(page['sample_note']),screens=''.join(groups))
-    head=head.replace('</head>','<link rel="stylesheet" href="/assets/minobuddy-project.css?v=2"/></head>')
-    out=head+'<body><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+template('foot')
+    cover=next(group for group in page['screens'] if group['id']=='komunita')['shots'][0]
+    hero=template('minobuddy-project',intro=escape(page['intro']),sample_note=escape(page['sample_note']),
+                  screens=''.join(groups),hero_src=escape(cover['src'],quote=True),hero_alt=escape(cover['alt'],quote=True),
+                  hero_width=str(int(cover['width'])),hero_height=str(int(cover['height'])))
+    head=head.replace('</head>','<link rel="stylesheet" href="/assets/minobuddy-project.css?v=3"/></head>')
+    out=head+'<body class="mino-site"><div class="min-h-screen bg-background"><div id="site-interactions"></div>'+template('header')+hero+template('foot')
     dest=ROOT/'minobuddy'/'index.html'
     dest.parent.mkdir(exist_ok=True)
     assert '{{' not in out

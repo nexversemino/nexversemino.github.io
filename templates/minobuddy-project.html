@@ -1,23 +1,29 @@
 <main class="mino-project" id="mino-projekt">
-  <section class="mino-hero grid-bg" aria-labelledby="mino-title">
-    <div>
-      <p class="mino-kicker font-mono">// projekt MORFIAI · vývoj</p>
-      <h1 id="mino-title" class="font-display font-light">Mino<em class="font-semibold text-neon-gradient">Buddy</em></h1>
+  <section class="mino-hero relative z-10 grid lg:grid-cols-2" aria-labelledby="mino-title">
+    <div class="mino-hero-copy grid-bg">
+      <p class="mino-kicker font-mono text-neon-lime">&gt; system.init(minobuddy)<span class="blink" aria-hidden="true">_</span></p>
+      <h1 id="mino-title" class="font-display font-light">Mino<em class="text-neon-gradient">Buddy</em></h1>
       <p class="mino-tagline font-display font-light">Každý nápad je začátek nového světa…</p>
       <p class="mino-lead">{{intro}}</p>
-      <div class="mino-actions"><a class="mino-btn mino-primary bg-neon-gradient font-mono text-primary-foreground" href="#ukazky">Prohlédnout rozhraní <span aria-hidden="true">↓</span></a><a class="mino-btn font-mono" href="#co-hledam">Pomoci se spuštěním</a></div>
+      <div class="mino-actions"><a class="mino-btn mino-primary bg-neon-gradient font-mono text-primary-foreground" href="/minobuddy/#ukazky">Prohlédnout rozhraní <span aria-hidden="true">↓</span></a><a class="mino-btn font-mono" href="/minobuddy/#co-hledam">Pomoci se spuštěním</a></div>
     </div>
-    <aside class="mino-status" aria-label="Stav projektu">
+    <div class="mino-hero-visual">
+      <figure class="mino-hero-shot">
+        <a href="/minobuddy/#mino-ukazka-komunita" aria-label="Prohlédnout přihlášení a komunitu"><img src="{{hero_src}}" width="{{hero_width}}" height="{{hero_height}}" alt="{{hero_alt}}" decoding="async" fetchpriority="high"></a>
+        <figcaption class="font-mono">// přímo z MinoBuddy</figcaption>
+      </figure>
+      <aside class="mino-status" aria-label="Stav projektu">
       <span class="mino-kicker font-mono">// stav projektu</span>
       <strong>Zatím neveřejný</strong>
       <p>Rozhraní už máme. Než se dílna otevře dětem, potřebujeme ověřit bezpečnost a zajistit provoz.</p>
       <a href="/blog/#pribeh-4">Jak MinoBuddy vznikl <span aria-hidden="true">↗</span></a>
-    </aside>
+      </aside>
+    </div>
   </section>
   <div class="mino-content">
     <section class="mino-section" id="co-je" aria-labelledby="co-je-title">
       <p class="mino-kicker font-mono">// 01 · Co to je</p>
-      <h2 id="co-je-title" class="font-display font-light">Dílna na vlastní hry, hudbu a světy</h2>
+      <h2 id="co-je-title" class="font-display font-light">Dílna na vlastní <em class="text-neon-gradient">hry, hudbu a světy</em></h2>
       <p>MinoBuddy je české webové prostředí, kde si děti s AI průvodcem Minem mohou vyzkoušet tvorbu her, hudby, postav a animací. Je navržené i pro společnou tvorbu s rodiči nebo ve škole.</p>
       <h3 id="komunitni-cast" class="mino-subtitle font-mono">Tvůrčí sociální síť</h3>
       <p>MinoBuddy není jen místo, kde výtvor vznikne. Je navržený i jako tvůrčí sociální síť, kde si děti mohou navzájem ukázat vlastní hry, obrázky, videa a rozpracované projekty. Na hlavní nástěnce mohou objevovat, co vytvořili ostatní. Veřejný provoz pro děti zatím není spuštěný.</p>
@@ -30,26 +36,26 @@
     </section>
     <section class="mino-section" id="ukazky" aria-labelledby="ukazky-title">
       <p class="mino-kicker font-mono">// 02 · Skutečné obrazovky</p>
-      <h2 id="ukazky-title" class="font-display font-light">Jak MinoBuddy vypadá</h2>
+      <h2 id="ukazky-title" class="font-display font-light">Jak <em class="text-neon-gradient">MinoBuddy vypadá</em></h2>
       <p>{{sample_note}}</p>
       <nav class="mino-actions" aria-label="Přejít na ukázky">
-        <a class="mino-btn font-mono" href="#mino-ukazka-komunita">Přihlášení a komunita</a>
-        <a class="mino-btn font-mono" href="#mino-ukazka-hudba">Hudba</a>
-        <a class="mino-btn font-mono" href="#mino-ukazka-assety">3D assety</a>
-        <a class="mino-btn font-mono" href="#mino-ukazka-assety-2d">2D assety</a>
-        <a class="mino-btn font-mono" href="#mino-ukazka-hry">Mini bloky</a>
+        <a class="mino-btn font-mono" href="/minobuddy/#mino-ukazka-komunita">Přihlášení a komunita</a>
+        <a class="mino-btn font-mono" href="/minobuddy/#mino-ukazka-hudba">Hudba</a>
+        <a class="mino-btn font-mono" href="/minobuddy/#mino-ukazka-assety">3D assety</a>
+        <a class="mino-btn font-mono" href="/minobuddy/#mino-ukazka-assety-2d">2D assety</a>
+        <a class="mino-btn font-mono" href="/minobuddy/#mino-ukazka-hry">Mini bloky</a>
       </nav>
       {{screens}}
     </section>
     <section class="mino-section" id="proc-ceka" aria-labelledby="proc-ceka-title">
       <p class="mino-kicker font-mono">// 03 · Proč je v šuplíku</p>
-      <h2 id="proc-ceka-title" class="font-display font-light">Zkušební verze ještě není připravená pro děti</h2>
+      <h2 id="proc-ceka-title" class="font-display font-light">Zkušební verze ještě není <em class="text-neon-gradient">připravená pro děti</em></h2>
       <p>Nechci dílnu otevřít, dokud nebude ověřené, jak chráníme dětská data, jak zapojíme rodiče a jak se bude řešit nevhodný obsah. V komunitní části počítám jen s moderovanými místnostmi, bez soukromých zpráv mezi uživateli.</p>
       <p>Pro MinoBuddy mám vlastní vytrénované AI modely. Můj současný výpočetní výkon ale nestačí na to, aby s nimi mohlo tvořit a generovat víc dětí najednou. Proto hledám partnera, který pomůže s výpočetním výkonem a provozem. Základní tvorbu bych chtěla nabídnout zdarma v rozumných limitech, pokud se podaří provoz pokrýt.</p>
     </section>
     <section class="mino-section" id="co-hledam" aria-labelledby="co-hledam-title">
       <p class="mino-kicker font-mono">// 04 · Co potřebujeme ke spuštění</p>
-      <h2 id="co-hledam-title" class="font-display font-light">S kým bych projekt ráda otevřela</h2>
+      <h2 id="co-hledam-title" class="font-display font-light">S kým bych projekt <em class="text-neon-gradient">ráda otevřela</em></h2>
       <ul class="mino-partners">
         <li><strong>Bezpečnost a soukromí.</strong> Hledám odborníky, kteří pomohou ověřit ochranu dětských dat, navrhnout rodičovské ověřování a nastavit moderaci.</li>
         <li><strong>Zpětná vazba z praxe.</strong> Ráda se spojím s pedagogy a rodiči, kteří pomohou připravit malý pilot, až bude bezpečnost ověřená.</li>

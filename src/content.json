@@ -1880,8 +1880,35 @@
     "title": "MinoBuddy",
     "description": "MinoBuddy je česká webová dílna pro dětskou tvorbu s AI průvodcem Minem. Prohlédněte si vývojové snímky hudby, assetů a her i podmínky bezpečného spuštění.",
     "intro": "Česká webová dílna, ve které děti s průvodcem Minem promění vlastní nápady v hudbu, postavy a hry.",
-    "sample_note": "Skutečné obrazovky z vývojové verze v testovacím prostředí. Každou ukázku si můžete rozkliknout v plné velikosti. Samotná aplikace zatím není veřejně spuštěná.",
+    "sample_note": "Úvod a přihlášení jsou přímo z webu nehtove-studiom.eu. Komunitní nástěnka a tvůrčí nástroje jsou zachycené ve zkušební verzi, bez skutečných uživatelských údajů. Snímky si můžete rozkliknout v plné velikosti.",
     "screens": [
+      {
+        "id": "komunita",
+        "title": "Přihlášení a komunitní nástěnka",
+        "shots": [
+          {
+            "src": "/assets/minobuddy/minobuddy-community-landing.webp",
+            "label": "Úvodní stránka MinoBuddy",
+            "alt": "Vesmírná úvodní stránka s robotem Minem a odkazy Tvoř, Objevuj a Uč se",
+            "width": 1480,
+            "height": 960
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-community-login.webp",
+            "label": "Přihlášení do MinoBuddy",
+            "alt": "Přihlašovací formulář s prázdnými poli pro e-mail a heslo",
+            "width": 1480,
+            "height": 960
+          },
+          {
+            "src": "/assets/minobuddy/minobuddy-community-feed.webp",
+            "label": "Hlavní nástěnka: sdílení výtvorů (ukázkové příspěvky)",
+            "alt": "Komunitní nástěnka s možností přidat obrázek, video či projekt a s ukázkovými výtvory",
+            "width": 1540,
+            "height": 1040
+          }
+        ]
+      },
       {
         "id": "hudba",
         "title": "Tvorba hudby",

@@ -883,8 +883,8 @@
       "shots": [
         {
           "id": "pozirac-v-pohybu",
-          "video": "/svet/media/hlubinny-pozirac-pohyb.mp4",
-          "poster": "/svet/media/hlubinny-pozirac-cerne.webp",
+          "video": "/svet/media/hlubinny-pozirac-pohyb-v2.mp4",
+          "poster": "/svet/media/hlubinny-pozirac-cerne-v2.webp",
           "width": 832,
           "height": 468,
           "alt": "Hlubinný požírač v pohybu",
@@ -893,8 +893,8 @@
         },
         {
           "id": "obsidian-v-pohybu",
-          "video": "/svet/media/obsidian-pohyb.mp4",
-          "poster": "/svet/media/obsidian-strazce-hlubin-front.webp",
+          "video": "/svet/media/obsidian-strazni-pohyb.mp4",
+          "poster": "/svet/media/obsidian-strazni-poster.webp",
           "width": 768,
           "height": 480,
           "alt": "Obsidian, Strážce Hlubin, v čelním záběru",

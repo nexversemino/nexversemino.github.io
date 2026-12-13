@@ -1,0 +1,13 @@
+/* Desktop captures, scoped to the Asset Engine gallery. */
+.engine-desktop-shots{margin:2.5rem 0 1.5rem;scroll-margin-top:6rem}
+.engine-desktop-shots>p{margin:.5rem 0 1.25rem;color:#c0ccda}
+.engine-desktop-shots-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.engine-desktop-shots figure{margin:0;min-width:0;overflow:hidden;border:1px solid #26424c;border-radius:.75rem;background:#0d1218}
+.engine-desktop-shots figure a{display:block;background:#090c10}
+.engine-desktop-shots figure a:is(:hover,:focus-visible){outline:2px solid #72eff9;outline-offset:-2px}
+.engine-desktop-shots figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
+.engine-desktop-shots figcaption{padding:.8rem 1rem;color:#c0ccda;font-size:.88rem;line-height:1.45}
+.engine-desktop-shots figcaption strong{display:block;margin-bottom:.3rem;color:#83f5fb;font-size:.97rem}
+.engine-desktop-shots figcaption span{display:block}
+@media(max-width:900px){.engine-desktop-shots-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.engine-desktop-shots-grid{grid-template-columns:minmax(0,1fr)}}

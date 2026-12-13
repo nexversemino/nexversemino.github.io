@@ -816,11 +816,11 @@
       "eyebrow": "Pauza živého přenosu",
       "heading": "Laya je teď <em class=\"text-neon-gradient\">offline</em>",
       "text": "Výkon počítače teď používám k dotrénování AI modelů, proto je živý přenos vypnutý. Mezitím se můžete podívat na záznam přeletu ze hry.",
-      "poster": "/svet/media/abyssarion-smycka.jpg",
-      "flyover": "/svet/media/abyssarion-smycka.mp4",
+      "poster": "/svet/media/vybrana-mesta-fullhd.jpg",
+      "flyover": "/svet/media/vybrana-mesta-fullhd.mp4",
       "status_url": "",
       "badge": "Přenos pozastaven",
-      "caption": "Abyssarion v pohybu →",
+      "caption": "Přelet vybranými místy →",
       "link": "/svet/",
       "button": "Pustit přelet",
       "note": "Záznam ze skutečné hry Laya World. Není to živý přenos."
@@ -899,6 +899,16 @@
           "height": 480,
           "alt": "Obsidian, Strážce Hlubin, v čelním záběru",
           "caption": "Obsidian, Strážce Hlubin (500 životů). Původní Robot B a jeho animace z NexVerse Arény.",
+          "loop_preview": true
+        },
+        {
+          "id": "abyssarion",
+          "video": "/svet/media/abyssarion-smycka.mp4",
+          "poster": "/svet/media/abyssarion-smycka.jpg",
+          "width": 832,
+          "height": 468,
+          "alt": "Abyssarion, přelet kolem mrakodrapů",
+          "caption": "Abyssarion: krátký záběr z přeletu přímo ve hře.",
           "loop_preview": true
         },
         [

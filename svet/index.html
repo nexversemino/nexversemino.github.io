@@ -39,6 +39,7 @@ html,body {overflow:auto}
 .world-villain figcaption{padding:.75rem 0;color:var(--muted)}
 </style>
 <script type="module" src="/assets/laya-motion.js?v=1"></script>
+<link rel="stylesheet" href="/assets/laya-foes-3d.css?v=1"/><script type="module" src="/assets/laya-foes-3d.js?v=1"></script>
 </head>
 <body>
 <header class="bar">
@@ -62,12 +63,12 @@ html,body {overflow:auto}
     </section>
     <div class="world-foes">
     <figure class="world-villain" id="pozirac">
-      <video data-preview-loop controls playsinline muted loop preload="none" width="832" height="468" poster="/svet/media/hlubinny-pozirac-cerne-v2.webp" aria-label="Hlubinný požírač v pohybu"><source src="/svet/media/hlubinny-pozirac-pohyb-v2.mp4" type="video/mp4"/><a href="/svet/media/hlubinny-pozirac-pohyb-v2.mp4">Otevřít animovanou ukázku</a></video>
-      <figcaption>Hlubinný požírač, hlavní záporák (1 000 životů). Animovaný render herního modelu.</figcaption>
+      <button type="button" class="foe-launch" aria-label="Prohlédnout ve 3D: Hlubinný požírač" data-foe-title="Hlubinný požírač" data-foe-model="/svet/media/hlubinny-pozirac-ukazka-3d.glb" data-animation="attack_tail_whip" data-orbit="-34deg 76deg 115%" data-fallback="/svet/media/hlubinny-pozirac-pohyb-v2.mp4"><img src="/svet/media/hlubinny-pozirac-cerne-v2.webp" alt="" width="832" height="468" loading="lazy" decoding="async"/><span>Prohlédnout ve 3D</span></button><noscript><a href="/svet/media/hlubinny-pozirac-pohyb-v2.mp4">Přehrát video ukázky</a></noscript>
+      <figcaption>Hlubinný požírač, hlavní záporák (1 000 životů). Otočný herní model s úderem ocasem.</figcaption>
     </figure>
     <figure class="world-villain" id="obsidian">
-      <video data-preview-loop controls playsinline muted loop preload="none" width="768" height="480" poster="/svet/media/obsidian-strazni-poster.webp" aria-label="Obsidian, Strážce Hlubin, v čelním záběru"><source src="/svet/media/obsidian-strazni-pohyb.mp4" type="video/mp4"/><a href="/svet/media/obsidian-strazni-pohyb.mp4">Otevřít animovanou ukázku</a></video>
-      <figcaption>Obsidian, Strážce Hlubin (500 životů). Původní Robot B a jeho animace z NexVerse Arény.</figcaption>
+      <button type="button" class="foe-launch" aria-label="Prohlédnout ve 3D: Obsidian, Strážce Hlubin" data-foe-title="Obsidian, Strážce Hlubin" data-foe-model="/svet/media/obsidian-ukazka-3d.glb" data-animation="08 Sek levou rukou" data-orbit="12deg 78deg 110%" data-fallback="/svet/media/obsidian-strazni-pohyb.mp4"><img src="/svet/media/obsidian-strazni-poster.webp" alt="" width="768" height="480" loading="lazy" decoding="async"/><span>Prohlédnout ve 3D</span></button><noscript><a href="/svet/media/obsidian-strazni-pohyb.mp4">Přehrát video ukázky</a></noscript>
+      <figcaption>Obsidian, Strážce Hlubin (500 životů). Otočný Robot B s animací seku levou rukou.</figcaption>
     </figure>
     <figure class="world-villain world-city-loop" id="abyssarion">
       <video data-preview-loop controls playsinline muted loop preload="none" width="832" height="468" poster="/svet/media/abyssarion-smycka.jpg" aria-label="Abyssarion, přelet kolem mrakodrapů"><source src="/svet/media/abyssarion-smycka.mp4" type="video/mp4"/><a href="/svet/media/abyssarion-smycka.mp4">Otevřít animovanou ukázku</a></video>

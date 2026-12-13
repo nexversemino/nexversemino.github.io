@@ -883,22 +883,30 @@
       "shots": [
         {
           "id": "pozirac-v-pohybu",
+          "title": "Hlubinný požírač",
+          "model": "/svet/media/hlubinny-pozirac-ukazka-3d.glb",
+          "animation": "attack_tail_whip",
+          "orbit": "-34deg 76deg 115%",
           "video": "/svet/media/hlubinny-pozirac-pohyb-v2.mp4",
           "poster": "/svet/media/hlubinny-pozirac-cerne-v2.webp",
           "width": 832,
           "height": 468,
           "alt": "Hlubinný požírač v pohybu",
-          "caption": "Hlubinný požírač, hlavní záporák (1 000 životů). Animovaný render herního modelu.",
+          "caption": "Hlubinný požírač, hlavní záporák (1 000 životů). Otočný herní model s úderem ocasem.",
           "loop_preview": true
         },
         {
           "id": "obsidian-v-pohybu",
+          "title": "Obsidian, Strážce Hlubin",
+          "model": "/svet/media/obsidian-ukazka-3d.glb",
+          "animation": "08 Sek levou rukou",
+          "orbit": "12deg 78deg 110%",
           "video": "/svet/media/obsidian-strazni-pohyb.mp4",
           "poster": "/svet/media/obsidian-strazni-poster.webp",
           "width": 768,
           "height": 480,
           "alt": "Obsidian, Strážce Hlubin, v čelním záběru",
-          "caption": "Obsidian, Strážce Hlubin (500 životů). Původní Robot B a jeho animace z NexVerse Arény.",
+          "caption": "Obsidian, Strážce Hlubin (500 životů). Otočný Robot B s animací seku levou rukou.",
           "loop_preview": true
         },
         {

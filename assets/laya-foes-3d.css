@@ -1,0 +1,19 @@
+.foe-launch{position:relative;display:grid;place-items:center;isolation:isolate;width:100%;padding:0;aspect-ratio:8/5;background:#000;border:1px solid #546876;border-radius:.5rem;overflow:hidden;color:#efffff;font:inherit;cursor:pointer;text-align:center}
+.foe-launch img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:contain;opacity:.86;border:0!important;border-radius:0!important}
+.foe-launch span{z-index:1;align-self:end;margin:.55rem;padding:.38rem .66rem;border:1px solid #61e6eb;background:#090e16f5;border-radius:.35rem;color:#c4feff;font-size:.81rem;font-weight:650;line-height:1.2}
+.foe-launch:hover span{background:#14545b}
+.foe-launch:focus-visible,.foe-dialog :focus-visible{outline:2px solid #6afffc;outline-offset:3px}
+.foe-modal-open{overflow:hidden!important}
+.foe-dialog{margin:auto;padding:0;width:min(95vw,1100px);max-width:95vw;max-height:94dvh;border:1px solid #64def2;border-radius:.75rem;color:#e8f7ff;background:#0d141e;overflow:auto;box-shadow:0 12px 58px #000b}
+.foe-dialog::backdrop{background:#000d}
+.foe-dialog header{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.62rem .85rem}
+.foe-dialog h2{margin:0;color:#e8f7ff;font-size:clamp(1rem,3vw,1.35rem)}
+.foe-dialog button,.foe-fallback{color:#d8fdff;background:#172b3b;border:1px solid #668fa0;border-radius:.35rem;padding:.38rem .7rem;min-height:40px;font:inherit;font-size:.9rem;cursor:pointer}
+.foe-dialog button:disabled{opacity:.55;cursor:default}
+.foe-stage{position:relative;background:#05070a;height:clamp(240px,65dvh,670px);overflow:hidden}
+.foe-stage model-viewer{display:block;width:100%;height:100%;background:radial-gradient(ellipse at center,#182735 0%,#080d13 61%,#030607 100%);--progress-bar-color:#5ae7ee}
+.foe-status{position:absolute;inset:auto 10% 12%;z-index:2;margin:0;color:#ddfafa;text-align:center;pointer-events:none}
+.foe-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;padding:.68rem .85rem;font-size:.84rem;color:#c3d5df}
+.foe-toolbar span{margin-inline-start:.35rem}
+.foe-dialog [hidden]{display:none!important}
+@media(max-width:580px){.foe-toolbar span{flex-basis:100%;margin:0}.foe-stage{height:56dvh}}

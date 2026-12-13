@@ -190,12 +190,28 @@ def downloads(d):
     out.append('</section>')
     return ''.join(out)
 
+def foe_preview(shot):
+    def attr(key):
+        return escape(shot[key], quote=True)
+    label=escape('Prohlédnout ve 3D: '+shot['title'],quote=True)
+    return ('<button type="button" class="foe-launch" aria-label="%s" data-foe-title="%s" '
+            'data-foe-model="%s" data-animation="%s" data-orbit="%s" data-fallback="%s">'
+            '<img src="%s" alt="" width="%d" height="%d" loading="lazy" decoding="async"/>'
+            '<span>Prohlédnout ve 3D</span></button>'
+            '<noscript><a href="%s">Přehrát video ukázky</a></noscript>'
+            %(label,attr('title'),attr('model'),attr('animation'),attr('orbit'),attr('video'),
+              attr('poster'),shot['width'],shot['height'],attr('video')))
+
 def project_showcase(p):
     def group(title, rows):
         items=''.join('<li><h4>'+escape(t)+'</h4><p>'+escape(x)+'</p></li>' for t,x in rows)
         return '<div class="project-status-col"><h3>'+title+'</h3><ul>'+items+'</ul></div>'
     shots=[]
     for shot in p['shots']:
+        if isinstance(shot,dict) and shot.get('model'):
+            shots.append('<figure id="%s" style="scroll-margin-top:6rem">%s<figcaption>%s</figcaption></figure>'
+                         %(escape(shot['id'],quote=True),foe_preview(shot),escape(shot['caption'])))
+            continue
         if isinstance(shot,dict) and shot.get('video'):
             video=escape(shot['video'],quote=True)
             poster=escape(shot['poster'],quote=True)
@@ -358,7 +374,7 @@ def render(slug,page):
         showcase=project_showcase(page['showcase'])
     article=''
     if slug == 'laya':
-        head=head.replace('</head>','<link rel="stylesheet" href="assets/quick-decision.css?v=1"/><script type="module" src="/assets/laya-motion.js?v=1"></script></head>')
+        head=head.replace('</head>','<link rel="stylesheet" href="assets/quick-decision.css?v=1"/><script type="module" src="/assets/laya-motion.js?v=1"></script><link rel="stylesheet" href="/assets/laya-foes-3d.css?v=1"/><script type="module" src="/assets/laya-foes-3d.js?v=1"></script></head>')
         all_pages=json.loads((ROOT/'src/content.json').read_text('utf-8'))
         showcase=showcase.replace('<h3 class="project-showcase-gallery-title">',laya_decision_box(all_pages['blog']['laya_decision'])+'<h3 class="project-showcase-gallery-title">',1)
     if page.get('article'):

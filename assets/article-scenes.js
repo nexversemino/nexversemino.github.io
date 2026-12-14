@@ -2609,30 +2609,109 @@ function shoppingChat(ctx,x,hand,t) {
   robotArm(ctx,[x-17,y-78],[x-27,y-59],hand,c,-1);
 }
 
+function miloDoomDesk(ctx, t, playing) {
+  const x = 33, y = 93;
+  box(ctx,x-8,168,113,6,'#323044',2);
+  line(ctx,x,175,x-4,212,3,'#57475b');
+  line(ctx,x+96,175,x+101,212,3,'#57475b');
+  box(ctx,x,y,93,61,'#111116',5);
+  strokeBox(ctx,x,y,93,61,5,playing?C.orange:'#635869',1.8);
+  box(ctx,x+6,y+6,81,48,playing?'#180a0a':'#080808',3);
+  line(ctx,x+46,155,x+46,162,4,'#625169');
+  box(ctx,x+30,162,34,4,'#625169',2);
+  box(ctx,x+53,166,35,3,playing?C.lime:'#6d6271',1);
+  if (!playing) {txt(ctx,'PC',x+46,y+31,13,'#83798d');return;}
+  const phase=t*11;
+  line(ctx,x+7,y+50,x+39+Math.sin(phase)*4,y+29,1.5,'#803238');
+  line(ctx,x+86,y+50,x+53+Math.sin(phase)*4,y+29,1.5,'#803238');
+  box(ctx,x+7,y+40,79,13,'#311113',2);
+  txt(ctx,'DOOM',x+46,y+25,15,C.orange);
+  if(Math.sin(phase)>.12){circle(ctx,x+46,y+47,5,'#ffb35a',true);circle(ctx,x+46,y+47,2,'#fff2b0',true);}
+}
+
+function basketGrocery(ctx, i, x, y, scale = 1) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(scale,scale);
+  if (i===0) {
+    box(ctx,-4,-7,8,14,'#dcf7ff',1);
+    line(ctx,-4,-1,4,-1,2,C.cyan);
+    line(ctx,-3,-9,3,-9,2,'#dcf7ff');
+  } else if (i===1) {
+    circle(ctx,0,0,5,'#ff626e',true);
+    line(ctx,1,-5,4,-7,1.5,C.lime);
+  } else if (i===2) {
+    box(ctx,-6,-3,12,7,'#e7a65a',3);
+    line(ctx,-2,-2,-1,1,1,'#ffe1a0');
+    line(ctx,2,-2,3,1,1,'#ffe1a0');
+  } else {
+    box(ctx,-3,-7,6,14,'#77c457',3);
+    line(ctx,0,-4,0,4,1,'#c7ee9c');
+  }
+  ctx.restore();
+}
+
 const milokosik = {
-  dur: 5.6,
+  dur: 10.1,
+  poster: 8.65,
   draw(ctx,t) {
     chronicleStage(ctx,C.lime);
-    const handoff=ease(seg(t,1.25,2.2));
-    const retreat=ease(seg(t,2.65,4.27));
-    const m=254-retreat*100, g=376+22*retreat;
-    const b=lerp(m+30,g-34,handoff);
+    const handoff=ease(seg(t,1.1,2.25));
+    const retreat=ease(seg(t,3.0,4.55));
+    const m=259-retreat*90, g=425;
+    const b=lerp(300,g-48,handoff);
+    const atDesk=t>=4.5;
     const sliding=retreat>0&&retreat<1;
-    const pass=(1-handoff)*.6;
-    const mh=[m+30+pass*13,GROUND-49+retreat*23];
-    const gh=[g-34+pass*12,GROUND-49-pass*15];
-    shoppingMilo(ctx,m,mh,t,sliding);
-    shoppingChat(ctx,g,gh,t);
+    const handY=GROUND-49;
+    miloDoomDesk(ctx,t,atDesk);
+    if(retreat){
+      ctx.save();
+      ctx.translate(m*2,0);
+      ctx.scale(-1,1);
+      const hand=[m+34+Math.sin(t*21)*3,atDesk?GROUND-45:GROUND-31];
+      shoppingMilo(ctx,m,hand,t,sliding);
+      ctx.restore();
+    }else{
+      shoppingMilo(ctx,m,[b,handY],t,false);
+    }
+    shoppingChat(ctx,g,[g-48,handY],t);
     txt(ctx,'MILO',m,232,13,C.lime);
     txt(ctx,'CHATGPT',g,232,13,C.pink);
-    strokeBox(ctx,b-18,GROUND-43,36,23,3,C.orange,2.5);
-    line(ctx,b-12,GROUND-49,b+9,GROUND-49,3,C.orange);
-    line(ctx,b-12,GROUND-49,b-17,GROUND-43,2,C.orange);
-    line(ctx,b+9,GROUND-49,b+15,GROUND-43,2,C.orange);
-    for(const j of [-9,0,9])line(ctx,b+j,GROUND-37,b+j,GROUND-26,1.4,C.orange);
-    if(t>.55) speech(ctx,t<2.17?'MILO DOSTAL KOŠÍK.':t<3.8?'TADY. JEN NA CHVILKU.':'A TY TAŠKY CHCETE?',320,61,267,t<2.17?C.lime:C.pink);
+    for(let i=0;i<5;i++){
+      const alpha=ease(seg(t,2.15+i*.13,2.45+i*.13))*(1-.55*seg(t,5.8,8.7));
+      if(alpha<=0)continue;
+      ctx.save();ctx.globalAlpha*=alpha;
+      txt(ctx,'?',g-52+i*26,47+(i%2)*18+Math.sin(t*6+i)*4,19+(i%3)*3,C.pink);
+      ctx.restore();
+    }
+    const items=[['MLÉKO',0],['JABLKO',1],['PEČIVO',2],['OKURKA',3]];
+    if(t>4.45){
+      box(ctx,496,120,110,68,'#101010',6);
+      strokeBox(ctx,496,120,110,68,6,'#514555',1);
+      line(ctx,506,157,596,157,1.4,'#65596c');
+      for(let i=0;i<4;i++){
+        const start=4.75+i*.91, p=seg(t,start,start+.68), f=ease(p);
+        if(p>=1)continue;
+        const sx=514+i*23, sy=148;
+        const x=lerp(sx,b-15+i*10,f),y=lerp(sy,GROUND-34,f)-38*Math.sin(Math.PI*p);
+        basketGrocery(ctx,i,x,y,1);
+        if(p>0) robotArm(ctx,[g+17,GROUND-79],[g+28,GROUND-66],[x,y],C.pink,1);
+      }
+    }
+    box(ctx,b-25,GROUND-44,50,24,'#17100b',3);
+    strokeBox(ctx,b-25,GROUND-44,50,24,3,C.orange,2.5);
+    line(ctx,b-13,GROUND-49,b+11,GROUND-49,3,C.orange);
+    line(ctx,b-13,GROUND-49,b-20,GROUND-44,2,C.orange);
+    line(ctx,b+11,GROUND-49,b+19,GROUND-44,2,C.orange);
+    for(let i=0;i<4;i++)if(t>=5.43+i*.91)basketGrocery(ctx,i,b-15+i*10,GROUND-34,.85);
+    for(const j of [-19,-8,3,14])line(ctx,b+j,GROUND-28,b+j,GROUND-23,1.35,C.orange);
+    if(t>.38 && t<2.88)speech(ctx,'NA TADY, JEN NA CHVILKU TO PODRŽ.',295,34,340,C.lime);
+    if(t>=3 && t<4.6)txt(ctx,'DOOM ČEKÁ!',146,66,14,C.lime);
+    if(t>8.6)speech(ctx,'POČKAT… JÁ UŽ NAKUPUJU?',405,21,266,C.pink);
   }
 };
+
+
 
 function farewellSuitcase(ctx, x, y, lid, packed, carried = false) {
   // y is the rim; the telescoping arc of the lid shares that fixed hinge.

@@ -1980,7 +1980,7 @@ const hodnoceni = {
     const showPoint = vote && t >= 2.45;
     const cheer = vote === 5 && showPoint;
     if (cheer) ratingFireworks(ctx, t);
-    box(ctx, 177, 24, 286, 77, '#101725', 11);
+    box(ctx, 177, 24, 286, 77, '#080808', 11);
     strokeBox(ctx, 177, 24, 286, 77, 11, C.cyan, 1.4);
     txt(ctx, 'FORMULÁŘ 05/05', 320, 44, 13, C.cyan);
     if (showPoint) circle(ctx, 404, 74, 20, C.lime, false);

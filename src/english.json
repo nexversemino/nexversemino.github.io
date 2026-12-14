@@ -1,0 +1,294 @@
+{
+  "": [
+    "MORFIAI",
+    "Build worlds. Bring them to life.",
+    "A Czech workshop for 3D creation, games and AI. Explore NexVerse, visit Laya World, and discover models you can print yourself.",
+    "/assets/dragon-loop-poster.jpg",
+    [
+      [
+        "NexVerse Asset Engine",
+        "Create and rig characters, animate creatures, and design game worlds in a desktop studio.",
+        "/en/engine/"
+      ],
+      [
+        "AI Command Center",
+        "Connect local and cloud models to your projects and split work into manageable tasks.",
+        "/en/command-center/"
+      ],
+      [
+        "Laya World",
+        "A game world where autonomous characters test what AI can create and do.",
+        "/en/laya/"
+      ],
+      [
+        "MinoBuddy",
+        "A creative workshop for children to make games, music and assets, with Mino as their guide.",
+        "/en/minobuddy/"
+      ],
+      [
+        "MILO",
+        "A Czech shopping assistant for Tesco Online, special offers and household supplies.",
+        "/en/milo/"
+      ],
+      [
+        "3D print models",
+        "Download original models for personal, non-commercial printing.",
+        "/en/3d-tisky/"
+      ],
+      [
+        "Development chronicle",
+        "Stories from the workshop: experiments, mistakes, and what came out of them.",
+        "/en/blog/"
+      ]
+    ]
+  ],
+  "engine": [
+    "NexVerse Asset Engine",
+    "From a first sketch to an animated world.",
+    "A desktop studio for characters, creatures, 2D and 3D assets, animation, environments, stories and sound.",
+    "/assets/presentation/nexverse-desktop/rig-vaelith.webp",
+    [
+      [
+        "Create assets and characters",
+        "Make 2D and 3D assets, generate or adjust textures, organise a private library, or assemble and dress a character in Character Creator without generating one."
+      ],
+      [
+        "Rig and animate",
+        "Inspect bones, joints and skin weights, retarget motion, and refine action across a multi-track timeline. The growing library includes more than 50,000 animations for characters, creatures and motion in nature."
+      ],
+      [
+        "Build a world",
+        "Shape terrain, biomes, weather and time of day. Assemble modular houses, interiors, villages, cities and castles."
+      ],
+      [
+        "Write and compose",
+        "Develop your game script, edit or generate dialogue, and compose and arrange music in the integrated studio."
+      ],
+      [
+        "Bring your own models",
+        "Two editions are planned: one without bundled models, for your own local models or API connections, and one with models fine-tuned by the creator. A hosted MORFIAI API is a longer-term goal."
+      ],
+      [
+        "Export your work",
+        "Take assets to a game engine such as Godot. Full-scene workflows for Unity and Unreal and webcam-driven facial capture are still being refined."
+      ],
+      [
+        "See the actual studio",
+        "See detailed desktop screenshots and interactive showcases on the Czech page.",
+        "/engine/#snimky-z-enginu"
+      ]
+    ]
+  ],
+  "command-center": [
+    "NexVerse AI Command Center",
+    "Put the right model on each task.",
+    "Connect multiple local and cloud AI models to projects, context, attachments and a task queue.",
+    "/assets/presentation/commander-ukazka-fronta.webp",
+    [
+      [
+        "Break work into steps",
+        "The Command Center splits a request into tasks and routes them according to model suitability and availability."
+      ],
+      [
+        "Follow progress",
+        "See work move through the queue, in progress and completed. Review proposed project changes before applying them."
+      ],
+      [
+        "Connect the tools you use",
+        "Continue asset tasks in NexVerse Asset Engine. A version without bundled models and a version with creator-fine-tuned models are planned."
+      ],
+      [
+        "Still being refined",
+        "Multi-device coordination and voice commands and responses are under development."
+      ],
+      [
+        "See the desktop screenshots",
+        "The Czech page includes examples of queued, running and completed tasks.",
+        "/command-center/"
+      ]
+    ]
+  ],
+  "milo": [
+    "MILO",
+    "A shopping assistant for everyday supplies.",
+    "MILO is a Czech shopping assistant. It can complete authorised Tesco Online purchases, read offers and warn when household supplies might be running low.",
+    "/assets/presentation/milo-kosik-dark.webp",
+    [
+      [
+        "Shop with current offers",
+        "Browse Tesco Online, use Clubcard offers and available coupons, and review flyers with visual AI."
+      ],
+      [
+        "Anticipate what will run out",
+        "MILO can review prior orders and flag products such as nappies before they run out. It can ask whether a size still fits before ordering."
+      ],
+      [
+        "Compare the real total",
+        "MILO can look for the same product at another online shop and compare the price including delivery. Other shops require your permission."
+      ],
+      [
+        "What has been tested",
+        "The integrated shopping flow is currently for Tesco Online. The only tested bank card is the mBank eCard."
+      ],
+      [
+        "See MILO in light and dark mode",
+        "Both original desktop views are available on the Czech project page.",
+        "/milo/"
+      ]
+    ]
+  ],
+  "laya": [
+    "Laya World",
+    "A game world built as an experiment.",
+    "Laya World began as a place to try out game assets and see what AI could make and use inside a game. It is an experiment, not a conventional game.",
+    "/svet/media/vybrana-mesta-fullhd.jpg",
+    [
+      [
+        "Meet Laya",
+        "Laya is a fast decision-making AI. She drives much of the action and character animation herself as she travels through the world."
+      ],
+      [
+        "Explore the story",
+        "Laya looks for the villain before the world is destroyed. Along the way she can visit cities, interact with characters, and show how the world came together."
+      ],
+      [
+        "Watch the world",
+        "See the game and its flyover. When Laya is offline, the game page can show a recorded tour instead; it is not a live feed.",
+        "/en/svet/"
+      ],
+      [
+        "See the original project showcase",
+        "Character previews and the full project description are available on the Czech page.",
+        "/laya/"
+      ]
+    ]
+  ],
+  "svet": [
+    "Laya World · Game view",
+    "A window into Laya’s world.",
+    "Watch the experimental game and discover the places and characters that were built to test AI and game assets.",
+    "/svet/media/vybrana-mesta-fullhd.jpg",
+    [
+      [
+        "Open the game view",
+        "The original Czech viewer has the current availability status, video and viewer controls.",
+        "/svet/"
+      ],
+      [
+        "Learn what Laya is trying to do",
+        "Read the project overview in English.",
+        "/en/laya/"
+      ]
+    ]
+  ],
+  "minobuddy": [
+    "MinoBuddy",
+    "A creative workshop for young makers.",
+    "A Czech web project where children can learn to make games, music and assets. Mino is a small companion that guides them through the tools and has a life of its own when idle.",
+    "/assets/minobuddy/minobuddy-ai-studio-s-minem.webp",
+    [
+      [
+        "Create in 2D and 3D",
+        "Make sprites, assets, animated characters and parallax backgrounds. The library has more than 10,000 animations and is planned to grow."
+      ],
+      [
+        "Make music and games",
+        "Make music by hand in the studio or use AI assistance. Start building with blocks and use Mino to learn how scripts, movement and physics work."
+      ],
+      [
+        "Continue in Godot or Blender",
+        "Export work for free, open-source tools. A Godot project ZIP lets children continue building with the full desktop editor."
+      ],
+      [
+        "A safe launch needs partners",
+        "The full public launch is on hold. The creator is looking for collaboration on safe operation, legal requirements and the computing costs of serving AI models to more children."
+      ],
+      [
+        "What is planned",
+        "The full World Lab from NexVerse is a possible future expansion, not a feature already available."
+      ],
+      [
+        "Browse the development gallery",
+        "See the real music, game and asset screens, including Mino.",
+        "/minobuddy/"
+      ]
+    ]
+  ],
+  "3d-tisky": [
+    "3D print models",
+    "Print something from the workshop.",
+    "Models from MORFIAI are available to download for personal, non-commercial use.",
+    "",
+    [
+      [
+        "Egg organiser for 32 eggs",
+        "An organiser for storing up to 32 eggs.",
+        "/3d-tisky/#vajecniky"
+      ],
+      [
+        "Lunchbox for two Czech rolls",
+        "Shaped to hold two rolls.",
+        "/3d-tisky/#box-rohliky"
+      ],
+      [
+        "Lunchbox for two Kaiser rolls",
+        "Sized for two round rolls.",
+        "/3d-tisky/#box-kaiserky"
+      ],
+      [
+        "Modular lunchbox with clips",
+        "Stackable sections with clips.",
+        "/3d-tisky/#box-modularni"
+      ],
+      [
+        "Palette rings",
+        "Four printable designs.",
+        "/3d-tisky/#paletkove-prsteny"
+      ],
+      [
+        "Little dragon",
+        "A printable dragon model.",
+        "/3d-tisky/#dracek"
+      ],
+      [
+        "Hobbit reading nook",
+        "A model inspired by a cosy fantasy world.",
+        "/3d-tisky/#hobiti-cteci-koutek"
+      ],
+      [
+        "Modular drawers",
+        "Stackable storage modules.",
+        "/3d-tisky/#modularni-supliky"
+      ]
+    ]
+  ],
+  "blog": [
+    "The development chronicle",
+    "The company that wrote itself.",
+    "A collection of stories from the MORFIAI workshop: how a little curiosity turned into tools, characters and worlds.",
+    "",
+    [
+      [
+        "A task that was supposed to be simple",
+        "The workshop began with experiments. One idea led to another, and a growing team of AI tools helped turn sketches into projects."
+      ],
+      [
+        "Laya, five stones and a bicycle",
+        "Given all kinds of things to work with, Laya found five stones nobody had given her. Then she found a bike with no riding animation and crashed. For good measure, she tried again."
+      ],
+      [
+        "MILO and the first shop",
+        "Could an AI handle a real grocery order? The creator braced for a rotten cucumber. The first shop turned out fine."
+      ],
+      [
+        "What success means",
+        "If it inspires someone to make something amazing, that counts as success even if the creator never hears about it."
+      ],
+      [
+        "Read the full illustrated chronicle",
+        "Full chapters and animations are currently in Czech.",
+        "/blog/"
+      ]
+    ]
+  ]
+}

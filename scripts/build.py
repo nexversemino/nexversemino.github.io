@@ -6,6 +6,10 @@ Templates are extracted verbatim from deployed commit 9dd6b7d4 (see docs/OVERENI
 from pathlib import Path
 from html import escape
 import json, re
+try:
+    from scripts.build_english import build_english, integrate_czech_content
+except ModuleNotFoundError:
+    from build_english import build_english, integrate_czech_content
 
 ROOT=Path(__file__).resolve().parents[1]
 def template(name, **values):
@@ -442,10 +446,11 @@ def render(slug,page):
     out=out.replace('</head>','<noscript><style>.opacity-0{opacity:1!important}.translate-y-8{transform:none!important}</style></noscript></head>')
     path=ROOT/slug/'index.html' if slug else ROOT/'index.html'
     path.parent.mkdir(exist_ok=True)
-    path.write_text(out,'utf-8')
+    path.write_text(integrate_czech_content(slug,out),'utf-8')
     assert '{{' not in out, f'Unresolved template token: {slug}'
 
 if __name__=='__main__':
     pages=json.loads((ROOT/'src/content.json').read_text('utf-8'))
     for slug,page in pages.items():render(slug,page)
+    build_english()
     print('Built '+', '.join('/'+slug for slug in pages)+' using shared deployed components.')

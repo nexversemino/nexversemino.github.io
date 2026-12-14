@@ -2,3 +2,5 @@ body.kaja-page{color-scheme:dark;--kaja-bg:#08090d;--kaja-ink:#f2f3f7;--kaja-mut
 .kaja-page .family-scene,.chronicle-kaja-scene{margin:1rem auto 1.6rem;max-width:100%;width:900px}.family-scene img,.family-scene svg,.chronicle-kaja-scene img{display:block;width:100%;height:auto}.family-scene figcaption,.chronicle-kaja-scene figcaption{text-align:center;font:.76rem/1.5 "JetBrains Mono",monospace;color:#c5bdcf;margin-top:.7rem}.chronicle-kaja-scene a{color:#70edda;text-underline-offset:.2em}
 
 .kaja-page .top .brand{display:inline-flex;align-items:center;gap:.55rem}.kaja-page .top .brand span{color:#ff86da;background:linear-gradient(100deg,#a387ff,#fb56c6,#ffc466);background-clip:text;-webkit-text-fill-color:transparent}.kaja-page .top .brand img{display:block;flex:0 0 36px}
+
+.kaja-scene-replay{margin:.5rem .3rem 0;padding:.42rem .65rem;background:#0a0a0a;color:#70edda;border:1px solid #536578;border-radius:4px;font:inherit;cursor:pointer}.kaja-scene-replay:focus-visible{outline:2px solid #70edda;outline-offset:3px}.kaja-scene-replay[hidden]{display:none}

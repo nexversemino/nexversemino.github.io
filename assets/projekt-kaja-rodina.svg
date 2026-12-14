@@ -1,81 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="530" viewBox="0 0 900 530" role="img" aria-labelledby="t d">
-<title id="t">Rodinná chvilka</title><desc id="d">Maminka s miminkem v náručí se směje s dcerou a synem. Na koberci si hrají s vláčkem a stavějí domeček z kostek.</desc>
-<defs>
- <linearGradient id="wall" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#161735"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#815d9e" stop-opacity=".55"/><stop offset="1" stop-color="#4f377b" stop-opacity="0"/></radialGradient>
- <linearGradient id="rug" x2="1" y2="1"><stop stop-color="#3b2856"/><stop offset="1" stop-color="#28254b"/></linearGradient>
- <linearGradient id="dress" x2="1" y2="1"><stop stop-color="#71376c"/><stop offset="1" stop-color="#39244f"/></linearGradient>
- <linearGradient id="baby" x2="1" y2="1"><stop stop-color="#ad99ef"/><stop offset="1" stop-color="#686ad0"/></linearGradient>
-</defs>
+<title id="t">Rodinná chvilka v Kronice</title><desc id="d">Neonoví stickmani: maminka chová miminko, dcera si hraje na notebooku a syn na tabletu. Před nimi jezdí vláček.</desc>
+<defs><pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#131a25" stroke-width="1"/></pattern></defs>
 <style>
- .rock,.daughter,.son,.blink,.train,.spark,.block{transform-box:view-box}
- .rock{transform-origin:451px 307px;animation:rock 3.6s ease-in-out 4}
- .daughter{transform-origin:278px 369px;animation:sway 3.7s ease-in-out 4}
- .son{transform-origin:646px 374px;animation:sway 3.7s .25s ease-in-out 4 reverse}
- .blink{animation:blink 4.5s ease-in-out 3;transform-box:fill-box;transform-origin:center}
- .train{animation:train 5s ease-in-out 3}
- .spark{animation:spark 3s ease-in-out 5;transform-box:fill-box;transform-origin:center}
- .spark:nth-of-type(even){animation-delay:.75s}
- .block{animation:place 5s ease-in-out 3}
- @keyframes rock{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg) translateY(-2px)}}
- @keyframes sway{0%,100%{transform:rotate(0)}45%{transform:rotate(4deg) translateY(-3px)}}
- @keyframes blink{0%,88%,100%{transform:scaleY(1)}91%{transform:scaleY(.14)}}
- @keyframes train{0%,100%{transform:translateX(0)}50%{transform:translateX(56px)}}
- @keyframes spark{0%,100%{opacity:.42;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
- @keyframes place{0%,100%{transform:translate(0)}24%,54%{transform:translate(1px,-10px) rotate(1deg)}}
- @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+*{stroke-linecap:round;stroke-linejoin:round}.stick{fill:none;stroke:currentColor;stroke-width:6;filter:drop-shadow(0 0 5px currentColor)}.face{stroke-width:3}.mom{color:#ff64be}.daughter{color:#bd9bff}.son{color:#56efd7}.baby{color:#ffe28c}.spark{transform-box:fill-box;transform-origin:center;animation:twinkle 2.8s ease-in-out 5}.spark.late{animation-delay:.7s}.cradle{transform-origin:451px 328px;animation:rock 3.6s ease-in-out 4}.left{transform-origin:261px 349px;animation:lean 4.4s ease-in-out 3}.right{transform-origin:663px 354px;animation:lean 5s ease-in-out 3 reverse}.keys{animation:tap 1.1s ease-in-out 12;transform-origin:255px 294px}.touch{animation:tap 1.7s ease-in-out 8;transform-origin:654px 294px}.baby-wave{animation:wave 2.4s ease-in-out 6;transform-origin:478px 284px}.pixel{animation:twinkle 1.8s ease-in-out 8;transform-box:fill-box;transform-origin:center}.train{animation:roll 5s ease-in-out 3}
+@keyframes rock{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg) translateY(-2px)}}
+@keyframes lean{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
+@keyframes tap{0%,100%{transform:rotate(0)}35%{transform:rotate(4deg)}65%{transform:rotate(-2deg)}} @keyframes wave{0%,100%{transform:rotate(0)}42%{transform:rotate(-20deg)}72%{transform:rotate(8deg)}}
+@keyframes roll{0%,100%{transform:translateX(0)}50%{transform:translateX(108px)}}
+@keyframes twinkle{0%,100%{opacity:.55;transform:scale(.88)}50%{opacity:1;transform:scale(1.13)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<rect width="900" height="530" rx="26" fill="url(#wall)"/>
-<ellipse cx="451" cy="252" rx="388" ry="239" fill="url(#glow)"/>
-<!-- Evening window and shelves -->
-<g fill="none" stroke="#424268" stroke-width="2">
- <rect x="98" y="58" width="160" height="134" rx="12" fill="#141937"/><path d="M178 58v134M98 125h160M89 199h178"/>
- <path d="M640 139h154m-150 64h156M0 375h900" opacity=".77"/>
+<rect width="900" height="530" rx="19" fill="#060709"/><rect x="1" y="1" width="898" height="528" rx="18" fill="url(#grid)" stroke="#4f365c" stroke-width="2"/>
+<path d="M72 390h756m-711 62h666m-583 41h500" stroke="#253049" stroke-width="2"/><ellipse cx="451" cy="394" rx="325" ry="81" fill="#0d0a15" stroke="#503663" stroke-width="2"/><ellipse cx="451" cy="395" rx="301" ry="64" fill="none" stroke="#47365f" stroke-width="2" stroke-dasharray="2 8"/>
+<path d="M105 67h104a8 8 0 0 1 8 8v94a8 8 0 0 1-8 8H105a8 8 0 0 1-8-8V75a8 8 0 0 1 8-8Zm51 0v110M97 124h120" stroke="#31435d" stroke-width="3" fill="#0b1019"/>
+<path d="M122 84q-9 12 0 23 10 5 18-3-15-1-18-20Z" fill="#ffeea2"/><path d="M188 89v12m-6-6h12m-6 44v9m-4.5-4.5h9" fill="none" stroke="#80deeb" stroke-width="2"/>
+<path d="M692 114h114m-114 54h114" stroke="#293b52" stroke-width="3"/><g fill="none" stroke-width="3"><path d="M705 111V83h11v28m5 0V90h8v21m6-22 8-2 7 24" stroke="#9e70d2"/><path d="M767 100h20l-4 11h-12Zm10-1q-2-14-12-17m12 17q4-14 14-17" stroke="#62c6ab"/><path d="M710 166v-12h25v12m14 0v-17h33v17" stroke="#555682"/></g>
+<g class="cradle">
+ <g class="stick mom"><circle cx="430" cy="184" r="32" fill="#0c0a10"/><path d="M430 217v96l-46 56h-27m73-56 44 55h31m-79-137-33 42 46 32m-10-73 33 21 43 40"/>
+ <path class="face" d="M413 182q4-5 8 0m18 0q4-5 8 0m-26 13q10 10 20 0"/><path d="M400 190q-8-21 7-39 19-16 40-3 15 11 15 31m-61-4q19 1 36-19 10 12 24 11m-59 19-8 36" stroke="#ffe18c" stroke-width="4"/></g>
+ <g class="stick baby" stroke-width="4"><path d="M442 289q7-28 35-30l34 26q6 12-10 20l-38 10q-16-2-21-26Z" fill="#22202d" stroke-width="4"/><circle cx="483" cy="257" r="17" fill="#170f14" stroke-width="4"/><path class="face" d="M475 257q3 3 6 0m5 0q3 3 6 0m-10 7q3 3 7 0m-9-24q-2-6 4-7"/><path d="M451 295q21 4 35 13m-29-24q19 2 43 19" stroke-width="2.5"/></g>
+ <path class="stick baby baby-wave" d="M478 284q9-4 12-14" style="stroke-width:3"/><path d="M392 273q20 23 53 33m56-5 12-9" class="stick mom"/>
 </g>
-<path d="M133 85a23 23 0 1 0 26 31 25 25 0 0 1-26-31Z" fill="#ffe5aa"/>
-<g fill="#a4ebf3"><path class="spark" d="M218 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><circle cx="228" cy="144" r="2"/><circle cx="122" cy="147" r="2"/></g>
-<g><rect x="651" y="105" width="12" height="31" rx="2" fill="#cc7aa7"/><rect x="668" y="99" width="12" height="37" rx="2" fill="#7373c2"/><path d="M684 106l10-3 10 31-10 3Z" fill="#56b5bc"/><path d="M742 124Q740 97 725 97q-2 17 17 27m1-5q17-24 25-16-3 16-25 16" fill="#79bdad"/><path d="M732 123h23l-4 14h-15Z" fill="#bc7fab"/><rect x="663" y="182" width="41" height="17" rx="5" fill="#886699"/><rect x="719" y="177" width="35" height="22" rx="5" fill="#598895"/></g>
-<ellipse cx="450" cy="446" rx="356" ry="66" fill="url(#rug)" stroke="#916ca5" stroke-width="2"/><ellipse cx="450" cy="447" rx="330" ry="51" fill="none" stroke="#b48bc7" stroke-opacity=".43" stroke-dasharray="2 7" stroke-width="2"/>
-<!-- Mother and infant, one natural rocking group -->
-<g class="rock">
- <path d="M384 229q-29-44 4-91 19-28 55-22 34 6 40 38 7 28-7 58-5 24 11 47l-101 4q10-20-2-34Z" fill="#d9a171"/>
- <path d="M401 243q23-19 64-7 33 12 50 54l22 70q-59 30-158 3l8-70q3-31 14-50Z" fill="url(#dress)" stroke="#c375a3" stroke-width="3"/>
- <path d="M399 326q-11 38-41 56-10 18 24 21l78-7 29-19 46 20q26 5 38-11-26-31-59-52" fill="#443563" stroke="#9278b0" stroke-width="3" stroke-linecap="round"/>
- <path d="M413 220v20q12 13 30 3v-24" fill="#edb393"/>
- <path d="M400 175q3-30 37-30 29 1 32 31v21q-5 29-34 31-29-3-34-26Z" fill="#ffd0ad"/>
- <path d="M395 187q-6-44 22-53 35-12 52 16 7 10 7 25-18-6-31-22-12 23-45 26v14Z" fill="#f3bf86"/>
- <path d="M423 186q4-5 8 0m18 0q4-5 8 0" fill="none" stroke="#593749" stroke-width="3" stroke-linecap="round" class="blink"/>
- <path d="M433 201q7 9 14 0" fill="none" stroke="#a95769" stroke-width="2.7" stroke-linecap="round"/><circle cx="417" cy="198" r="4" fill="#f3a5a1"/><circle cx="460" cy="198" r="4" fill="#f3a5a1"/>
- <path d="M443 288q-11-18 17-34 22-8 43 7l29 31q9 19-16 29-35 15-61-11Z" fill="url(#baby)" stroke="#d7a8ef" stroke-width="2.5"/><path d="M461 279q29 8 49 36m-63-22q28 13 41 29" fill="none" stroke="#dec8fa" stroke-opacity=".55" stroke-width="2.5"/>
- <circle cx="484" cy="260" r="20" fill="#ffd4b5"/><path d="M480 242q-5-9 4-10m-9 29q3 4 6 0m5 7q4 4 8 0m-1-8q3 4 6 0" fill="none" stroke="#9e596c" stroke-width="2" stroke-linecap="round"/>
- <path d="M409 269q-4 37 51 49m46 4q32-6 28-30" fill="none" stroke="#f2bc9e" stroke-width="13" stroke-linecap="round"/>
-</g>
-<!-- Daughter -->
-<g class="daughter">
- <path d="M239 304q-17-18-6-49 14-26 48-15 24 8 25 39l-15 29Z" fill="#9d6658"/>
- <path d="M237 279q-28 14-28 44 14 4 29-13 9-12 10-25" fill="#b47b60"/><circle cx="237" cy="288" r="6" fill="#fd9ad4"/>
- <path d="M245 321q22-23 51 2 15 13 19 45l-82 10q-8-35 12-57Z" fill="#ae638c" stroke="#ee9dc3" stroke-width="2.5"/>
- <path d="M249 367q-27 21-55 27-9 5-5 14 21 9 78-14l26-8 18 18q21 5 29-7l-30-29" fill="#5a477b" stroke="#a680bd" stroke-width="2.5"/>
- <path d="M243 276q2-23 27-23 25 2 24 27l-2 16q-8 17-23 16-24-2-25-23Z" fill="#f9c5a4"/>
- <path d="M241 286q-8-15 1-29 17-19 43-7l12 15q-16 0-25-8-11 11-27 17v12Z" fill="#b67b63"/>
- <path d="M253 281q3-4 7 0m15 0q4-4 7 0" stroke="#623c54" stroke-width="2.7" fill="none" stroke-linecap="round" class="blink"/>
- <path d="M262 293q6 8 13 0" fill="none" stroke="#a75973" stroke-width="2.8" stroke-linecap="round"/>
- <path d="M292 332q10 18 34 20" fill="none" stroke="#f9c5a4" stroke-width="10" stroke-linecap="round"/>
-</g>
-<!-- Son -->
-<g class="son">
- <path d="M623 320q29-13 53 6 13 14 12 51l-85-2q3-40 20-55Z" fill="#347e91" stroke="#82d8d1" stroke-width="2.5"/>
- <path d="M618 374l-44 27q-11 8 3 14 34 0 65-19l22 13q31 8 38-8l-24-25" fill="#4a4778" stroke="#959ad7" stroke-width="2.5"/>
- <path d="M618 281q2-27 31-28 27 1 28 28l-3 14q-4 20-27 22-24-1-29-24Z" fill="#f1bc9e"/>
- <path d="M617 287q-10-25 7-37l7-1-1-7q13 4 16 8l11-8 2 9q21 2 20 29l-7 10-4-18q-19 1-30-10l-18 17Z" fill="#584056"/>
- <path d="M630 285q4-4 8 0m13 0q4-4 8 0" fill="none" stroke="#523850" stroke-width="2.7" stroke-linecap="round" class="blink"/>
- <path d="M638 297q7 8 15 0" fill="none" stroke="#9f5068" stroke-width="2.7" stroke-linecap="round"/>
- <path d="M622 333q-10 22-34 25" stroke="#f1bc9e" stroke-width="10" stroke-linecap="round" fill="none"/>
-</g>
-<!-- Shared game -->
-<g stroke-width="2" stroke-linejoin="round"><rect x="323" y="367" width="27" height="34" rx="3" fill="#e1a468" stroke="#ffd19e"/><rect x="350" y="367" width="21" height="34" rx="3" fill="#a378cb" stroke="#d8a8fc"/><path class="block" d="M317 368l30-25 31 25Z" fill="#d56d9c" stroke="#ffa2ce"/><rect x="336" y="381" width="12" height="20" rx="2" fill="#634267"/><rect x="522" y="405" width="19" height="18" rx="3" fill="#b66bb9" stroke="#e59fe0"/></g>
-<path d="M348 455q63 24 202 0" fill="none" stroke="#de9bcc" stroke-opacity=".55" stroke-dasharray="5 6" stroke-width="2.2"/>
-<g class="train"><path d="M404 439h48l13 12h-64Z" fill="#78d8c6"/><rect x="406" y="420" width="23" height="24" rx="4" fill="#b792de"/><rect x="411" y="425" width="10" height="8" rx="2" fill="#322450"/><rect x="442" y="428" width="7" height="14" rx="2" fill="#ffc187"/><circle cx="415" cy="452" r="6" fill="#322450" stroke="#ecd2ec" stroke-width="2"/><circle cx="447" cy="452" r="6" fill="#322450" stroke="#ecd2ec" stroke-width="2"/></g>
-<g fill="#ffc5e2"><path class="spark" d="M354 270l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/><path class="spark" d="M563 249l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path class="spark" d="M535 212q-5-7-11-2-6 6 11 16 16-10 10-16-5-5-10 2Z" fill="#ff9fc6"/></g>
-<rect x="1" y="1" width="898" height="528" rx="25" fill="none" stroke="#66618e" stroke-opacity=".65" stroke-width="2"/>
+<g class="left stick daughter"><circle cx="256" cy="254" r="28" fill="#0e0b15"/><path class="face" d="M245 253q3-4 7 0m10 0q3-4 7 0m-22 11q9 8 17 0"/><path d="M233 243q-15 0-23 23 15 3 24-9m-4-7q13 1 31-15 9 10 18 12" stroke="#ffa7de" stroke-width="4"/><path d="M254 283v65l-45 31h-23m68-31 34 31h22m-56-86-27 31-13 12m41-42 30 30 34 5"/></g>
+<g class="right stick son"><circle cx="654" cy="255" r="28" fill="#090f12"/><path class="face" d="M643 254q3-4 7 0m10 0q3-4 7 0m-22 11q9 8 17 0"/><path d="M630 241l8-10 5 3 7-10 7 7 12-3 6 13" stroke-width="4"/><path d="M654 284v67l-37 29h-24m61-29 40 29h21m-61-86-44 23-26 30m71-49 32 30 14 5"/></g>
+<g id="notebook" stroke="#fd9cde" stroke-width="3" fill="#100c1b"><path d="M316 328h60l-6 34h-62Z"/><path d="M308 362h62l12 9h-94Z"/><path class="pixel" d="m329 355 8-11 7 6 9-12 9 14" stroke="#abe7ee" fill="none"/></g><path class="stick daughter keys" d="M255 299l24 43 29 12" style="stroke-width:4"/><g id="tablet" transform="rotate(-13 587 338)" stroke="#77ebf8" stroke-width="3" fill="#0b1720"><rect x="564" y="319" width="47" height="36" rx="5"/><path class="pixel" d="M576 339h8m-4-4v8m12 0 4-5 4 5" stroke="#f8a7de"/></g><path class="stick son touch" d="M654 297l-41 22-21 17" style="stroke-width:4"/>
+<path d="M484 405q75 5 163-3" stroke="#40676d" stroke-width="2" stroke-dasharray="5 8" fill="none"/>
+<g class="train" fill="#0e1418" stroke="#60e9d8" stroke-width="4"><path d="M490 391h48l12-1-11-13h-14v-19h-21v24h-14Z"/><path d="M529 377v-11h7" fill="none" stroke="#ffe489"/><circle cx="503" cy="393" r="6" stroke="#bda7ff"/><circle cx="536" cy="393" r="6" stroke="#bda7ff"/><path d="M510 367h9" stroke="#bda7ff" stroke-width="2"/></g>
+<g class="spark" fill="none" stroke="#ff88cc" stroke-width="3"><path d="M520 202q-7-11-15-4-9 8 15 23 24-15 15-23-8-7-15 4Z"/></g><g class="spark late" fill="none" stroke="#77ebf8" stroke-width="3"><path d="M325 236v17m-8.5-8.5h17m230-15v18m-9-9h18"/><circle cx="574" cy="259" r="1"/></g>
 </svg>

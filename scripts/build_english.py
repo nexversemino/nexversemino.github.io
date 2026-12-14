@@ -93,4 +93,13 @@ def build_english():
         items=''.join(f'  <url><loc>{ORIGIN}/en{route(slug)}</loc></url>\n' for slug in pages)
         path.write_text(xml.replace('</urlset>',items+'</urlset>'),'utf-8')
 
+    try:
+        from .build_locales import build_locales
+    except ImportError:
+        try:
+            from scripts.build_locales import build_locales
+        except ModuleNotFoundError:
+            from build_locales import build_locales
+    build_locales(render,pages)
+
 if __name__=='__main__':build_english()

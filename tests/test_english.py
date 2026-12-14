@@ -1,15 +1,13 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-import json
-import re
-import sys
-import unittest
 from xml.etree import ElementTree
+import json,re,sys,unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from build_english import integrate_czech_content, render, route
+from build_english import render
+from build_locales import LANGS, ORIGIN, decorate, dest, translate_chrome, translated_page
 
 class Doc(HTMLParser):
     def __init__(self,src):
@@ -20,45 +18,50 @@ class Doc(HTMLParser):
     def handle_starttag(self,tag,attrs):
         self.tags.append((tag,dict(attrs)))
 
-class EnglishTests(unittest.TestCase):
+class LocaleTests(unittest.TestCase):
     def setUp(self):
         self.pages=json.loads((ROOT/'src/english.json').read_text('utf8'))
+        self.data=json.loads((ROOT/'src/locales.json').read_text('utf8'))
 
-    def test_paired_pages_and_reproducible_english(self):
+    def test_paired_pages_and_reproducibility(self):
         urls=set(e.text for e in ElementTree.parse(ROOT/'sitemap.xml').iter()
                  if e.tag.endswith('}loc'))
         for slug,page in self.pages.items():
-            cs=ROOT/slug/'index.html'
-            en=ROOT/'en'/slug/'index.html'
-            for path,lang,other in ((cs,'cs','en'),(en,'en','cs')):
+            for lang in LANGS:
+                path=ROOT/dest(lang,slug).lstrip('/')/'index.html'
                 s=path.read_text('utf8')
                 d=Doc(s)
-                a=[a for t,a in d.tags if t=='a' and 'locale-toggle' in a.get('class','').split()]
-                self.assertEqual(len(a),1,(path,a))
-                self.assertEqual(a[0]['hreflang'],other)
-                otherpath=('/en' if other=='en' else '')+route(slug)
-                self.assertEqual(a[0]['href'],otherpath)
                 self.assertIn(('html',{'lang':lang}),d.tags)
-                self.assertIn(('link',{'rel':'alternate','hreflang':other,'href':'https://morfiai.eu'+otherpath}),d.tags)
-            self.assertEqual(en.read_text('utf8'),render(slug,page))
-            self.assertEqual(cs.read_text('utf8'),integrate_czech_content(slug,cs.read_text('utf8')))
-            self.assertIn('https://morfiai.eu/en'+route(slug),urls)
+                self.assertEqual(len([a for t,a in d.tags if t=='details' and 'data-morfiai-locales' in a]),1,(slug,lang))
+                self.assertEqual(decorate(lang,slug,s),s)
+                for other in LANGS:
+                    route=dest(other,slug)
+                    self.assertIn(('link',{'rel':'alternate','hreflang':other,'href':ORIGIN+route}),d.tags)
+                    if other!=lang:
+                        self.assertTrue(any(t=='a' and a.get('href')==route and a.get('hreflang')==other for t,a in d.tags))
+                if lang=='cs':continue
+                draft=render(slug,page if lang=='en' else translated_page(slug,lang,page,self.data))
+                if lang!='en':draft=translate_chrome(draft,slug,lang,self.data['ui'][lang])
+                self.assertEqual(s,decorate(lang,slug,draft))
+                self.assertIn(('link',{'rel':'canonical','href':ORIGIN+dest(lang,slug)}),d.tags)
+                self.assertIn(ORIGIN+dest(lang,slug),urls)
 
-    def test_english_media_and_links(self):
+    def test_locale_media_and_links(self):
         for slug in self.pages:
-            file=ROOT/'en'/slug/'index.html'
-            d=Doc(file.read_text('utf8'))
-            self.assertEqual(1,sum(t=='h1' for t,_ in d.tags))
-            for tag,a in d.tags:
-                for attr in ('src','href','poster'):
-                    value=a.get(attr)
-                    if not value:continue
-                    u=urlsplit(value)
-                    if u.scheme or value.startswith('//'):continue
-                    dest=ROOT/u.path.lstrip('/') if u.path else file
-                    if dest.is_dir():dest/='index.html'
-                    self.assertTrue(dest.is_file(),(slug,value))
-                    if u.fragment:
-                        self.assertRegex(dest.read_text('utf8'),r'id=["\']'+re.escape(u.fragment)+r'["\']')
-                    if tag=='a' and u.path and not u.path.startswith(('/en/','/svet/media/')):
-                        self.assertEqual(a.get('hreflang'),'cs',(slug,value))
+            for lang in ('en','de','pl'):
+                file=ROOT/dest(lang,slug).lstrip('/')/'index.html'
+                d=Doc(file.read_text('utf8'))
+                self.assertEqual(1,sum(t=='h1' for t,_ in d.tags))
+                for tag,a in d.tags:
+                    for attr in ('src','href','poster'):
+                        value=a.get(attr)
+                        if not value:continue
+                        u=urlsplit(value)
+                        if u.scheme or value.startswith('//'):continue
+                        resolved=ROOT/u.path.lstrip('/') if u.path else file
+                        if resolved.is_dir():resolved/='index.html'
+                        self.assertTrue(resolved.is_file(),(slug,lang,value))
+                        if u.fragment:
+                            self.assertRegex(resolved.read_text('utf8'),r'id=["\']'+re.escape(u.fragment)+r'["\']')
+                        if tag=='a' and u.path and not u.path.startswith(('/en/','/de/','/pl/','/svet/media/')):
+                            self.assertEqual(a.get('hreflang'),'cs',(slug,lang,value))

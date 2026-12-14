@@ -1,0 +1,568 @@
+{
+  "entries": {
+    "": [
+      [
+        "Welten erschaffen. Zum Leben erwecken.",
+        "Eine tschechische Werkstatt für 3D-Kreation, Spiele und KI. Entdecke NexVerse, besuche Laya World und finde Modelle zum Selbstdrucken.",
+        [
+          "Figuren erstellen, mit Skeletten versehen und animieren. Gestalte eigene Spielwelten im Desktop-Studio.",
+          "Verbinde lokale und cloudbasierte Modelle und teile Projekte in überschaubare Aufgaben auf.",
+          "Eine Spielwelt, in der autonome Figuren erproben, was KI erschaffen und tun kann.",
+          "Eine Kreativwerkstatt für Kinder: Spiele, Musik und Assets erstellen, begleitet von Mino.",
+          "Ein tschechischer Einkaufsassistent für Tesco Online, Angebote und Haushaltsvorräte.",
+          "Lade eigene Modelle für den privaten, nicht kommerziellen Druck herunter.",
+          "Geschichten aus der Werkstatt: Experimente, Fehler und was daraus entstand."
+        ]
+      ],
+      [
+        "Twórz światy. Tchnij w nie życie.",
+        "Czeska pracownia tworzenia 3D, gier i AI. Poznaj NexVerse, odwiedź Laya World i znajdź modele do samodzielnego wydruku.",
+        [
+          "Twórz postacie i ich szkielety, animuj stworzenia i projektuj światy w aplikacji komputerowej.",
+          "Podłącz modele lokalne i chmurowe, a projekty podziel na mniejsze zadania.",
+          "Świat gry, w którym autonomiczne postacie sprawdzają, co AI potrafi stworzyć i zrobić.",
+          "Pracownia dla dzieci: twórz gry, muzykę i zasoby z Minem w roli przewodnika.",
+          "Czeski asystent zakupowy do Tesco Online, promocji i domowych zapasów.",
+          "Pobieraj autorskie modele do prywatnego, niekomercyjnego druku.",
+          "Historie z pracowni: eksperymenty, pomyłki i to, co z nich wynikło."
+        ]
+      ]
+    ],
+    "engine": [
+      [
+        "Von der ersten Skizze zur animierten Welt.",
+        "Ein Desktop-Studio für Figuren, Kreaturen, 2D- und 3D-Assets, Animation, Umgebungen, Geschichten und Ton.",
+        [
+          [
+            "Assets und Figuren erstellen",
+            "Erstelle 2D- und 3D-Assets, passe Texturen an und ordne deine Bibliothek. Mit dem Character Creator kannst du Figuren auch ohne KI-Generierung zusammenstellen und einkleiden."
+          ],
+          [
+            "Rigging und Animation",
+            "Prüfe Knochen, Gelenke und Gewichte, übertrage Bewegungen und verfeinere sie auf der mehrspurigen Zeitleiste. Die Bibliothek wächst und umfasst über 50.000 Animationen für Figuren, Kreaturen und Bewegungen in der Natur."
+          ],
+          [
+            "Eine Spielwelt bauen",
+            "Gestalte Gelände, Biome, Wetter und Tageszeit. Baue aus Modulen Häuser, Innenräume, Dörfer, Städte und Burgen."
+          ],
+          [
+            "Schreiben und komponieren",
+            "Entwickle Drehbücher und Dialoge und komponiere oder arrangiere Musik im integrierten Studio."
+          ],
+          [
+            "Eigene Modelle verwenden",
+            "Geplant sind zwei Editionen: ohne gebündelte Modelle für eigene lokale Modelle oder API-Zugänge sowie mit von der Entwicklerin feinabgestimmten Modellen. Eine gehostete MORFIAI-API ist ein längerfristiges Ziel."
+          ],
+          [
+            "Arbeit exportieren",
+            "Übertrage Assets etwa nach Godot. Export ganzer Szenen nach Unity und Unreal sowie Gesichtserfassung per Webcam werden noch weiterentwickelt."
+          ],
+          [
+            "Das tatsächliche Studio ansehen",
+            "Ausführliche Desktop-Screenshots und interaktive Beispiele findest du auf der tschechischen Seite."
+          ]
+        ]
+      ],
+      [
+        "Od pierwszego szkicu do animowanego świata.",
+        "Aplikacja komputerowa do tworzenia postaci, stworzeń, zasobów 2D i 3D, animacji, otoczenia, historii i dźwięku.",
+        [
+          [
+            "Twórz zasoby i postacie",
+            "Twórz zasoby 2D i 3D, poprawiaj tekstury i porządkuj bibliotekę. W Character Creator możesz też złożyć i ubrać postać bez generowania przez AI."
+          ],
+          [
+            "Szkielet i animacja",
+            "Sprawdzaj kości, stawy i wagi, przenoś ruch między postaciami i dopracuj go na wielościeżkowej osi czasu. Biblioteka rośnie i obejmuje ponad 50 000 animacji postaci, stworzeń i ruchu w przyrodzie."
+          ],
+          [
+            "Buduj świat gry",
+            "Projektuj teren, biomy, pogodę i porę dnia. Buduj z modułów domy, wnętrza, wsie, miasta i zamki."
+          ],
+          [
+            "Pisz i komponuj",
+            "Twórz scenariusze i dialogi oraz komponuj i aranżuj muzykę w zintegrowanym studiu."
+          ],
+          [
+            "Podłącz własne modele",
+            "Planowane są dwie wersje: bez dołączonych modeli, z obsługą własnych modeli lokalnych lub API, oraz z modelami dostrojonymi przez autorkę. Własne API MORFIAI to dalszy plan."
+          ],
+          [
+            "Eksportuj pracę",
+            "Przenoś zasoby na przykład do Godota. Eksport całych scen do Unity i Unreala oraz przechwytywanie mimiki z kamery są wciąż dopracowywane."
+          ],
+          [
+            "Zobacz prawdziwe studio",
+            "Szczegółowe zrzuty i interaktywne przykłady są dostępne po czesku."
+          ]
+        ]
+      ]
+    ],
+    "command-center": [
+      [
+        "Das passende KI-Modell für jede Aufgabe.",
+        "Verbinde lokale und cloudbasierte KI-Modelle mit Projekten, Kontext, Anhängen und einer Aufgabenwarteschlange.",
+        [
+          [
+            "Arbeit in Schritte teilen",
+            "Das Command Center zerlegt Aufträge und verteilt Teilaufgaben anhand von Eignung und Verfügbarkeit."
+          ],
+          [
+            "Fortschritt verfolgen",
+            "Sieh, was wartet, läuft und abgeschlossen ist. Prüfe vorgeschlagene Projektänderungen, bevor du sie übernimmst."
+          ],
+          [
+            "Werkzeuge verbinden",
+            "Setze Asset-Aufgaben in NexVerse fort. Geplant sind eine Edition ohne gebündelte Modelle und eine mit von der Entwicklerin feinabgestimmten Modellen."
+          ],
+          [
+            "Noch in Entwicklung",
+            "Koordination über mehrere Geräte sowie Sprachbefehle und Sprachausgaben werden weiterentwickelt."
+          ],
+          [
+            "Desktop-Screenshots ansehen",
+            "Die tschechische Seite zeigt die Warteschlange, laufende und abgeschlossene Aufgaben."
+          ]
+        ]
+      ],
+      [
+        "Właściwy model AI do każdego zadania.",
+        "Połącz lokalne i chmurowe modele AI z projektami, kontekstem, załącznikami oraz kolejką zadań.",
+        [
+          [
+            "Dziel pracę na kroki",
+            "Command Center dzieli polecenie na zadania i przydziela je według przydatności i dostępności modeli."
+          ],
+          [
+            "Śledź postępy",
+            "Sprawdź, co czeka, trwa i jest ukończone. Przejrzyj proponowane zmiany projektu przed ich zatwierdzeniem."
+          ],
+          [
+            "Połącz narzędzia",
+            "Kontynuuj zadania dotyczące zasobów w NexVerse. Planowane są wersje bez dołączonych modeli oraz z modelami dostrojonymi przez autorkę."
+          ],
+          [
+            "Wciąż w rozwoju",
+            "Rozwijamy pracę na kilku urządzeniach oraz komendy i odpowiedzi głosowe."
+          ],
+          [
+            "Zobacz zrzuty aplikacji",
+            "Czeska strona pokazuje zadania w kolejce, w trakcie i po zakończeniu."
+          ]
+        ]
+      ]
+    ],
+    "milo": [
+      [
+        "Ein Einkaufsassistent für den Haushalt.",
+        "MILO erledigt freigegebene Tesco-Online-Einkäufe, liest Angebote und warnt, wenn Haushaltsvorräte knapp werden.",
+        [
+          [
+            "Angebote nutzen",
+            "Bei Tesco Online kann MILO Clubcard-Angebote und Coupons nutzen und Prospekte mit visueller KI lesen."
+          ],
+          [
+            "Vorräte im Blick behalten",
+            "MILO wertet frühere Einkäufe aus, warnt etwa vor knappen Windeln und kann vor der Bestellung nach der richtigen Größe fragen."
+          ],
+          [
+            "Gesamtpreis vergleichen",
+            "MILO kann dasselbe Produkt anderswo suchen und Preise samt Versand vergleichen. Andere Shops erfordern deine Erlaubnis."
+          ],
+          [
+            "Was getestet wurde",
+            "Der integrierte Einkauf ist derzeit für Tesco Online. Getestet wurde nur die mBank eCard."
+          ],
+          [
+            "Hellen und dunklen Modus ansehen",
+            "Beide Desktop-Ansichten sind auf der tschechischen Projektseite zu sehen."
+          ]
+        ]
+      ],
+      [
+        "Asystent codziennych zakupów.",
+        "MILO realizuje zatwierdzone zakupy w Tesco Online, czyta promocje i ostrzega, gdy mogą kończyć się zapasy.",
+        [
+          [
+            "Korzystaj z promocji",
+            "MILO może korzystać z ofert Clubcard i kuponów w Tesco Online oraz czytać gazetki dzięki analizie obrazu."
+          ],
+          [
+            "Pilnuj zapasów",
+            "MILO analizuje poprzednie zakupy, ostrzega np. o kończących się pieluchach i może przed zamówieniem zapytać o rozmiar."
+          ],
+          [
+            "Porównuj łączną cenę",
+            "MILO szuka identycznego produktu gdzie indziej i porównuje ceny z dostawą. Inne sklepy wymagają Twojej zgody."
+          ],
+          [
+            "Zakres testów",
+            "Zintegrowane zakupy są obecnie dostępne dla Tesco Online. Przetestowano tylko kartę mBank eCard."
+          ],
+          [
+            "Zobacz jasny i ciemny motyw",
+            "Oba widoki aplikacji są na czeskiej stronie projektu."
+          ]
+        ]
+      ]
+    ],
+    "laya": [
+      [
+        "Eine Spielwelt als Experiment.",
+        "Laya World begann als Testumgebung für Spiel-Assets und KI. Es ist ein Experiment, kein herkömmliches Spiel.",
+        [
+          [
+            "Laya kennenlernen",
+            "Laya ist eine KI, die schnelle Entscheidungen trifft. Sie steuert viele Aktionen und Figurenanimationen selbst."
+          ],
+          [
+            "Der Geschichte folgen",
+            "Laya sucht den Gegenspieler, bevor er die Welt zerstören kann. Auf dem Weg kann sie Städte besuchen, mit Figuren sprechen und zeigen, wie die Welt entstand."
+          ],
+          [
+            "In die Spielwelt schauen",
+            "Auf der Spielseite siehst du die Welt und ihren Überflug. Wenn Laya offline ist, kann dort eine Aufzeichnung statt einer Liveübertragung laufen."
+          ],
+          [
+            "Originale Projektseite ansehen",
+            "Figurenvorschauen und die vollständige Projektbeschreibung sind auf Tschechisch verfügbar."
+          ]
+        ]
+      ],
+      [
+        "Świat gry jako eksperyment.",
+        "Laya World powstał jako miejsce testowania zasobów i AI. To eksperyment, nie tradycyjna gra.",
+        [
+          [
+            "Poznaj Layę",
+            "Laya to AI, która podejmuje szybkie decyzje. Sama steruje dużą częścią akcji i animacji postaci."
+          ],
+          [
+            "Poznaj historię",
+            "Laya szuka przeciwnika, zanim zniszczy on świat. Po drodze może zwiedzać miasta, rozmawiać z postaciami i pokazywać, jak powstawał świat."
+          ],
+          [
+            "Zobacz świat gry",
+            "Na stronie gry znajdziesz świat i przelot. Gdy Laya jest offline, zamiast transmisji może być dostępne nagranie."
+          ],
+          [
+            "Otwórz oryginalną stronę projektu",
+            "Podglądy postaci i pełny opis projektu są dostępne po czesku."
+          ]
+        ]
+      ]
+    ],
+    "svet": [
+      [
+        "Ein Fenster zu Layas Welt.",
+        "Sieh dir das Spiel und die Orte und Figuren an, die zum Testen von KI und Spiel-Assets entstanden sind.",
+        [
+          [
+            "Spielansicht öffnen",
+            "Der originale tschechische Viewer zeigt den aktuellen Status, das Video und die Bedienelemente."
+          ],
+          [
+            "Layas Ziel kennenlernen",
+            "Lies die Projektübersicht auf Deutsch."
+          ]
+        ]
+      ],
+      [
+        "Okno na świat Layi.",
+        "Zobacz grę i miejsca oraz postacie stworzone do testowania AI i zasobów do gier.",
+        [
+          [
+            "Otwórz podgląd gry",
+            "Oryginalny czeski odtwarzacz pokazuje aktualny status, wideo i elementy sterowania."
+          ],
+          [
+            "Poznaj cel Layi",
+            "Przeczytaj opis projektu po polsku."
+          ]
+        ]
+      ]
+    ],
+    "minobuddy": [
+      [
+        "Eine Kreativwerkstatt für junge Entwicklerinnen und Entwickler.",
+        "Ein tschechisches Webprojekt zum Erstellen von Spielen, Musik und Assets. Mino führt durch die Werkzeuge und macht in Pausen sein eigenes Ding.",
+        [
+          [
+            "In 2D und 3D gestalten",
+            "Erstelle Sprites, Assets, animierte Figuren und Parallax-Hintergründe. Die Bibliothek mit über 10.000 Animationen soll weiter wachsen."
+          ],
+          [
+            "Musik und Spiele erstellen",
+            "Komponiere selbst oder mit KI-Hilfe. Baue mit Blöcken und lerne mit Mino, wie Code, Bewegung und Physik funktionieren."
+          ],
+          [
+            "In Godot oder Blender weiterarbeiten",
+            "Exportiere Projekte für kostenlose Open-Source-Werkzeuge. Ein Godot-Projekt als ZIP lässt sich im Desktop-Editor weiterbearbeiten."
+          ],
+          [
+            "Sicherer Start mit Partnern",
+            "Der öffentliche Start ist zurückgestellt. Gesucht werden Partner für sicheren Betrieb, rechtliche Anforderungen und die Rechenkosten der KI für mehr Kinder."
+          ],
+          [
+            "Was geplant ist",
+            "Das vollständige World Lab aus NexVerse ist eine mögliche Erweiterung, keine bereits verfügbare Funktion."
+          ],
+          [
+            "Entwicklungsgalerie ansehen",
+            "Die tschechische Galerie zeigt echte Musik-, Spiele- und Asset-Ansichten mit Mino."
+          ]
+        ]
+      ],
+      [
+        "Twórcza pracownia dla młodych twórców.",
+        "Czeski projekt do tworzenia gier, muzyki i zasobów. Mino oprowadza po narzędziach, a w przerwach żyje własnym życiem.",
+        [
+          [
+            "Twórz w 2D i 3D",
+            "Twórz sprite’y, zasoby, animowane postacie i tła paralaksy. Biblioteka obejmuje ponad 10 000 animacji i ma się powiększać."
+          ],
+          [
+            "Twórz muzykę i gry",
+            "Komponuj samodzielnie lub z pomocą AI. Buduj z bloków i ucz się z Minem, jak działają kod, ruch i fizyka."
+          ],
+          [
+            "Pracuj dalej w Godocie lub Blenderze",
+            "Eksportuj pracę do darmowych narzędzi open source. Dzięki plikowi ZIP można dokończyć projekt w komputerowym edytorze Godota."
+          ],
+          [
+            "Bezpieczny start wymaga współpracy",
+            "Publiczny start jest wstrzymany. Autorka szuka partnerów do bezpiecznej obsługi, spraw prawnych i pokrycia kosztów obliczeń potrzebnych, by udostępnić AI większej liczbie dzieci."
+          ],
+          [
+            "Co jest w planach",
+            "Pełny World Lab z NexVerse to możliwe rozszerzenie, a nie funkcja już dostępna."
+          ],
+          [
+            "Zobacz galerię projektu",
+            "Czeska galeria pokazuje autentyczne widoki muzyki, gier i zasobów oraz Mina."
+          ]
+        ]
+      ]
+    ],
+    "3d-tisky": [
+      [
+        "Druck dir etwas aus der Werkstatt.",
+        "MORFIAI-Modelle stehen zur privaten, nicht kommerziellen Nutzung zum Download bereit.",
+        [
+          [
+            "Eierorganizer für 32 Eier",
+            "Ein Organizer mit Platz für bis zu 32 Eier."
+          ],
+          [
+            "Brotdose für zwei tschechische Brötchen",
+            "Für zwei längliche Brötchen geformt."
+          ],
+          [
+            "Brotdose für zwei Kaiserbrötchen",
+            "Für zwei runde Brötchen."
+          ],
+          [
+            "Modulare Brotdose mit Clips",
+            "Stapelbare Elemente mit Clips."
+          ],
+          [
+            "Palettenringe",
+            "Vier druckbare Varianten."
+          ],
+          [
+            "Kleiner Drache",
+            "Ein druckbares Drachenmodell."
+          ],
+          [
+            "Hobbit-Leseecke",
+            "Ein Modell, inspiriert von einer gemütlichen Fantasiewelt."
+          ],
+          [
+            "Modulare Schubladen",
+            "Stapelbare Aufbewahrungsmodule."
+          ]
+        ]
+      ],
+      [
+        "Wydrukuj coś z naszej pracowni.",
+        "Modele MORFIAI można pobrać do użytku prywatnego i niekomercyjnego.",
+        [
+          [
+            "Pojemnik na 32 jajka",
+            "Organizer, który pomieści do 32 jajek."
+          ],
+          [
+            "Pojemnik na dwie podłużne bułki",
+            "Dopasowany do kształtu czeskich bułek rohlík."
+          ],
+          [
+            "Pojemnik na dwie kajzerki",
+            "Dwie okrągłe przegródki."
+          ],
+          [
+            "Modułowy lunchbox z klipsami",
+            "Piętrowe elementy łączone klipsami."
+          ],
+          [
+            "Paletki na palec",
+            "Cztery warianty do wydrukowania."
+          ],
+          [
+            "Mały smok",
+            "Model smoka do druku."
+          ],
+          [
+            "Kącik czytelniczy hobbita",
+            "Model inspirowany przytulnym światem fantasy."
+          ],
+          [
+            "Szufladki modułowe",
+            "Moduły do przechowywania, które można ustawiać jeden na drugim."
+          ]
+        ]
+      ]
+    ],
+    "blog": [
+      [
+        "Die Firma, die sich selbst schrieb.",
+        "Geschichten aus der MORFIAI-Werkstatt: Wie Neugier zu Werkzeugen, Figuren und Welten führte.",
+        [
+          [
+            "Eine Aufgabe, die einfach sein sollte",
+            "Die Werkstatt begann mit Experimenten. Ein Einfall brachte den nächsten; mit KI-Werkzeugen wurden aus Skizzen Projekte."
+          ],
+          [
+            "Laya, fünf Steine und ein Fahrrad",
+            "Laya fand fünf Steine, die ihr niemand gegeben hatte. Dann entdeckte sie ein Fahrrad ohne Fahranimation und stürzte. Zur Sicherheit probierte sie es noch einmal."
+          ],
+          [
+            "MILO und der erste Einkauf",
+            "Konnte KI wirklich einkaufen? Die Entwicklerin rechnete mit einer faulen Gurke. Am Ende ging alles gut."
+          ],
+          [
+            "Was Erfolg bedeutet",
+            "Wenn es jemanden dazu bringt, etwas Wunderbares zu erschaffen, ist das ein Erfolg, auch wenn die Entwicklerin nie davon erfährt."
+          ],
+          [
+            "Die ganze illustrierte Chronik lesen",
+            "Ausführliche Kapitel und Animationen gibt es derzeit auf Tschechisch."
+          ]
+        ]
+      ],
+      [
+        "Firma, która napisała się sama.",
+        "Historie z pracowni MORFIAI: jak z ciekawości powstały narzędzia, postacie i całe światy.",
+        [
+          [
+            "Zadanie, które miało być proste",
+            "Pracownia zaczęła się od eksperymentów. Jeden pomysł rodził kolejny, a narzędzia AI pomagały zmieniać szkice w projekty."
+          ],
+          [
+            "Laya, pięć kamieni i rower",
+            "Laya znalazła pięć kamieni, których nikt jej nie dał. Potem znalazła rower bez animacji jazdy i się przewróciła. Dla pewności spróbowała jeszcze raz."
+          ],
+          [
+            "MILO i pierwsze zakupy",
+            "Czy AI poradzi sobie z prawdziwymi zakupami? Autorka obawiała się zgniłego ogórka, ale wszystko się udało."
+          ],
+          [
+            "Co znaczy sukces",
+            "Jeśli kogoś to zainspiruje do stworzenia czegoś niesamowitego, to jest sukces, nawet jeśli autorka nigdy się o tym nie dowie."
+          ],
+          [
+            "Przeczytaj ilustrowaną kronikę",
+            "Pełne rozdziały i animacje są obecnie dostępne po czesku."
+          ]
+        ]
+      ]
+    ]
+  },
+  "ui": {
+    "de": {
+      "lang": "Deutsch",
+      "names": {
+        "": "MORFIAI",
+        "svet": "Laya World · Spielansicht",
+        "3d-tisky": "3D-Druckmodelle",
+        "blog": "Entwicklungschronik"
+      },
+      "brand": "MORFIAI – deutsche Startseite",
+      "projects": "Projekte",
+      "skip": "Zum Inhalt",
+      "home": "Projekte entdecken",
+      "project": "Dieses Projekt entdecken",
+      "explore": "Entdecken",
+      "original": "Tschechische Seite öffnen",
+      "originalLabel": "tschechische Seite öffnen",
+      "note": "Projektübersicht auf Deutsch. Links zu ausschließlich tschechischen Vorführungen, Downloads und vollständigen Artikeln sind gekennzeichnet.",
+      "contact": "Kontakt",
+      "question": "Fragen zu einem Projekt oder Interesse an einer Zusammenarbeit?",
+      "contactLink": "MORFIAI kontaktieren",
+      "flyover": "Aufgezeichneter Überflug",
+      "flyoverDescription": "Ein Rundflug aus dem tatsächlichen Spiel. Dies ist keine Liveübertragung.",
+      "flyoverAria": "Aufgezeichneter Überflug durch Laya World",
+      "flyoverLink": "Aufgezeichneten Überflug öffnen",
+      "nav": [
+        "NexVerse",
+        "Command Center",
+        "MILO",
+        "Laya World",
+        "MinoBuddy",
+        "3D-Druck",
+        "Chronik"
+      ],
+      "cards": [
+        "NexVerse Asset Engine",
+        "AI Command Center",
+        "Laya World",
+        "MinoBuddy",
+        "MILO",
+        "3D-Druckmodelle",
+        "Entwicklungschronik"
+      ]
+    },
+    "pl": {
+      "lang": "Polski",
+      "names": {
+        "": "MORFIAI",
+        "svet": "Laya World · Podgląd gry",
+        "3d-tisky": "Modele do druku 3D",
+        "blog": "Kronika rozwoju"
+      },
+      "brand": "MORFIAI – polska strona główna",
+      "projects": "Projekty",
+      "skip": "Przejdź do treści",
+      "home": "Odkryj projekty",
+      "project": "Poznaj ten projekt",
+      "explore": "Odkryj",
+      "original": "Otwórz czeską stronę",
+      "originalLabel": "otwórz czeską stronę",
+      "note": "Opis projektu po polsku. Linki do pokazów, plików i pełnych artykułów dostępnych tylko po czesku są oznaczone.",
+      "contact": "Kontakt",
+      "question": "Masz pytania o projekt lub pomysł na współpracę?",
+      "contactLink": "Skontaktuj się z MORFIAI",
+      "flyover": "Nagranie przelotu",
+      "flyoverDescription": "Zapis przelotu z gry. To nie jest transmisja na żywo.",
+      "flyoverAria": "Nagranie przelotu nad światem Laya World",
+      "flyoverLink": "Otwórz nagranie przelotu",
+      "nav": [
+        "NexVerse",
+        "Command Center",
+        "MILO",
+        "Laya World",
+        "MinoBuddy",
+        "Druk 3D",
+        "Kronika"
+      ],
+      "cards": [
+        "NexVerse Asset Engine",
+        "AI Command Center",
+        "Laya World",
+        "MinoBuddy",
+        "MILO",
+        "Modele do druku 3D",
+        "Kronika rozwoju"
+      ]
+    }
+  }
+}

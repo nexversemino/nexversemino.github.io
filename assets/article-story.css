@@ -37,7 +37,7 @@
 /* -- Animované scény příběhu -- */
 .article-scene{position:relative;margin:2.5rem 0 0;padding:14px 14px 10px;border:1px solid color-mix(in srgb,var(--border) 85%,transparent);border-radius:14px;background:#080808;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;cursor:pointer;outline:none}
 .article-scene.is-in{opacity:1;transform:none}
-.article-scene canvas{display:block;width:100%;aspect-ratio:640/260;border-radius:8px;background:#080808}
+.article-scene canvas{display:block;width:100%;aspect-ratio:640/260;border-radius:8px;background:#050505}
 .article-scene figcaption{display:flex;align-items:center;gap:.6rem;margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--foreground) 55%,transparent)}
 .article-scene figcaption::before{content:"▶";color:var(--neon-cyan);font-size:9px}
 .article-scene figcaption::after{content:"klik = replay";margin-left:auto;color:color-mix(in srgb,var(--foreground) 35%,transparent);letter-spacing:.1em;text-transform:none}

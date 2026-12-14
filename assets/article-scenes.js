@@ -5,6 +5,7 @@
 const STAGE_W = 640;
 const STAGE_H = 260;
 const GROUND = 212;
+const SCENE_BLACK = '#050505';
 
 const C = {
   cyan: '#00f7f8',
@@ -478,11 +479,7 @@ const doomArt = new Image();
 doomArt.src = new URL('./article-doom.jpg', import.meta.url);
 
 function coffeeRoom(ctx) {
-  const bg = ctx.createLinearGradient(0, 0, 0, STAGE_H);
-  bg.addColorStop(0, '#070812');
-  bg.addColorStop(.71, '#11152a');
-  bg.addColorStop(1, '#0a0b17');
-  box(ctx, 0, 0, STAGE_W, STAGE_H, bg);
+  box(ctx, 0, 0, STAGE_W, STAGE_H, SCENE_BLACK);
   glow(ctx, 454, 119, 161, '#346ae6', .22);
   glow(ctx, 152, 165, 152, '#c63b9c', .14);
   box(ctx, 45, 28, 132, 103, '#0a0e20', 8);
@@ -1032,15 +1029,13 @@ function nvrTitle(ctx, words, x, y, color) {
 }
 
 function nvrWorkshop(ctx,t) {
-  const base=ctx.createLinearGradient(0,0,640,260);
-  base.addColorStop(0,'#0e1227');base.addColorStop(1,'#131020');
-  box(ctx,0,0,640,260,base,0);
-  box(ctx,30,43,580,191,'#151326',10);
+  box(ctx, 0, 0, STAGE_W, STAGE_H, SCENE_BLACK);
+  box(ctx,30,43,580,191,'#0d0d0d',10);
   strokeBox(ctx,30,43,580,191,10,'#464061',1);
   const p=ease(seg(t,1.25,2.85)),r=ease(seg(t,2.62,3.72)),w=ease(seg(t,3.35,4.35));
   box(ctx,46,57,351,153,'#100e21',4);
   const gg=ctx.createRadialGradient(207,123,6,207,123,165);
-  gg.addColorStop(0,'#442d56');gg.addColorStop(.56,'#1b2543');gg.addColorStop(1,'#100e20');
+  gg.addColorStop(0,'#231b2b');gg.addColorStop(.56,'#101014');gg.addColorStop(1,SCENE_BLACK);
   box(ctx,48,59,347,149,gg,4);
   ctx.save();ctx.globalAlpha*=.25* p;
   for(let i=61;i<395;i+=14)line(ctx,i,61,i,207,.6,'#8596c0');
@@ -1064,9 +1059,7 @@ function nvrWorkshop(ctx,t) {
 }
 
 function nvrGame(ctx,t) {
-  const bg=ctx.createLinearGradient(0,0,0,260);
-  bg.addColorStop(0,'#13102a');bg.addColorStop(.63,'#30244a');bg.addColorStop(1,'#18182a');
-  box(ctx,0,0,640,260,bg,0);
+  box(ctx, 0, 0, STAGE_W, STAGE_H, SCENE_BLACK);
   nvrGlow(ctx,359,132,165,'#9b69a2',.27);
   for(let i=0;i<32;i++){
     const x=(i*93+10)%637,y=(i*71+4)%161;
@@ -1075,7 +1068,7 @@ function nvrGame(ctx,t) {
   nvrPoly(ctx,[[0,183],[55,140],[101,154],[145,117],[173,146],[210,113],[268,174],[293,151],[338,177],[389,119],[435,151],[456,129],[490,153],[537,131],[565,164],[620,122],[640,147],[640,224],[0,224]],'#292642');
   nvrPoly(ctx,[[0,187],[58,177],[100,196],[157,178],[201,193],[265,176],[327,190],[396,176],[448,194],[514,184],[554,172],[604,181],[640,171],[640,260],[0,260]],'#211d37');
   const floor=ctx.createLinearGradient(0,183,0,252);
-  floor.addColorStop(0,'#35314f');floor.addColorStop(1,'#1a172b');
+  floor.addColorStop(0,'#1a1a1a');floor.addColorStop(1,'#0b0b0b');
   nvrPoly(ctx,[[48,234],[116,202],[235,190],[465,191],[581,210],[628,259],[8,259]],floor,'#56456a',1);
   for(const [a,b] of [[63,135],[110,153],[500,151],[553,129],[599,154]]) {
     nvrPoly(ctx,[[a-9,197],[a-6,b],[a+9,b-11],[a+15,197]],'#322949','#6d535f',.82);
@@ -1434,9 +1427,7 @@ function hobiWoodTree(ctx,x,y,s,lit) {
 }
 
 function hobiWorkshop(ctx,t) {
-  const bg=ctx.createLinearGradient(0,0,0,260);
-  bg.addColorStop(0,'#1b1524');bg.addColorStop(1,'#0b1720');
-  box(ctx,0,0,640,260,bg,0);
+  box(ctx, 0, 0, STAGE_W, STAGE_H, SCENE_BLACK);
   box(ctx,18,40,262,109,'#241f30',10);
   strokeBox(ctx,18,40,262,109,10,'#4a4458',1);
   for(let y=52;y<145;y+=10)for(let x=28;x<273;x+=10)circle(ctx,x,y,.81,'#61516b',true);
@@ -1563,9 +1554,7 @@ function hobiTrain(ctx,t,cx,cy,rx,ry,lights,front) {
 }
 
 function hobiCity(ctx,t,inset) {
-  const night=ctx.createLinearGradient(0,0,0,260);
-  night.addColorStop(0,'#171423');night.addColorStop(.55,'#1e2b3b');night.addColorStop(1,'#111821');
-  box(ctx,0,0,640,260,night,0);
+  box(ctx, 0, 0, STAGE_W, STAGE_H, SCENE_BLACK);
   hobiLamp(ctx,358,125,236,'#55476b',.31);
   for(let i=0;i<36;i++) {
     const x=(17+i*103)%624+8,y=(11+i*23)%74+3;
@@ -1844,9 +1833,7 @@ const slozite = {
   dur: 11.35,
   poster: 10.55,
   draw(ctx, t) {
-    const bg=ctx.createLinearGradient(0,0,640,260);
-    bg.addColorStop(0,'#101125');bg.addColorStop(1,'#1c192c');
-    box(ctx,0,0,640,260,bg,0);
+    box(ctx, 0, 0, STAGE_W, STAGE_H, SCENE_BLACK);
     ppaGlow(ctx,484,93,136,'#414465',.24);
     const story=ease(seg(t,3.6,4.8));
     ppaPanel(ctx,t,story>.52);
@@ -1860,7 +1847,7 @@ const slozite = {
 /* ---------- Chronicle additions ---------- */
 
 function speech(ctx, text, x, y, w, color) {
-  box(ctx, x - w / 2, y - 18, w, 36, '#171329', 10);
+  box(ctx, x - w / 2, y - 18, w, 36, '#0b0b0b', 10);
   strokeBox(ctx, x - w / 2, y - 18, w, 36, 10, color, 1.5);
   txt(ctx, text, x, y, 17, color);
 }
@@ -2251,11 +2238,9 @@ const mrakodrapyavesnice={
   dur: 10.4,
   poster: 4.05,
   draw(ctx,t) {
-    const sky=ctx.createLinearGradient(0,0,640,240);
-    sky.addColorStop(0,'#100d23');sky.addColorStop(.55,'#242040');sky.addColorStop(1,'#452f43');
-    box(ctx,0,0,640,260,sky,0);
+    box(ctx, 0, 0, STAGE_W, STAGE_H, SCENE_BLACK);
     mvsGlow(ctx,522,90,137,'#b06783',.2);
-    mvsGlow(ctx,151,108,165,'#395e9e',.17);
+    mvsGlow(ctx,151,108,145,'#395e9e',.09);
     for(let i=0;i<35;i++) {
       const x=(i*109+11)%632,y=(i*79+14)%125;
       circle(ctx,x,y,i%6===0?1:.6,i%5===0?'#d7c3e3':'#75678d',true);
@@ -2308,7 +2293,7 @@ const mrakodrapyavesnice={
 const layastones = {
   dur: 10.1,
   draw(ctx,t) {
-    box(ctx,0,0,640,260,'#0b111f',0);
+    box(ctx, 0, 0, STAGE_W, STAGE_H, SCENE_BLACK);
     glow(ctx,310,148,182,C.violet,.19);
     for(const [x,h] of [[37,70],[82,103],[126,65],[185,77],[257,92],[350,75],[432,100],[478,87],[555,104],[609,63]]){
       const base=GROUND-5;
@@ -2491,7 +2476,7 @@ const sonnet = {
       waving>.01?[x-27,y-75-waving*(19-Math.sin(t*12)*11)]:
       land>.01?[x-64,y-91]:[x-12,y-48];
 
-    box(ctx,0,0,640,260,'#0c0d19',0);
+    box(ctx, 0, 0, STAGE_W, STAGE_H, SCENE_BLACK);
     chronicleStage(ctx,muted?C.violet:C.orange);
     line(ctx,346,75,346,200,1,'#33304b');
     sonnetWorkstation(ctx,t,muted);
@@ -2941,11 +2926,7 @@ const pripitek = {
   dur: 9.1,
   poster: 7.24,
   draw(ctx, t) {
-    const bg = ctx.createLinearGradient(0, 0, 0, 260);
-    bg.addColorStop(0, '#050510');
-    bg.addColorStop(.65, '#10112a');
-    bg.addColorStop(1, '#080913');
-    box(ctx, 0, 0, 640, 260, bg);
+    box(ctx, 0, 0, STAGE_W, STAGE_H, SCENE_BLACK);
     for (let i = 0; i < 39; i++) {
       const px = 20 + (i * 193) % 600, py = 13 + (i * 53) % 168;
       ctx.globalAlpha = .18 + .18 * ((i * 7) % 5) / 5;
@@ -3142,7 +3123,7 @@ function initFigure(fig) {
   function paint(time) {
     if (!size()) return;
     ctx.setTransform(canvas.width / STAGE_W, 0, 0, canvas.height / STAGE_H, 0, 0);
-    ctx.clearRect(0, 0, STAGE_W, STAGE_H);
+    box(ctx, 0, 0, STAGE_W, STAGE_H, SCENE_BLACK);
     scene.draw(ctx, time);
   }
 
@@ -3250,7 +3231,7 @@ function initRating(section) {
       canvas.width = w; canvas.height = h;
     }
     ctx.setTransform(w / STAGE_W, 0, 0, h / STAGE_H, 0, 0);
-    ctx.clearRect(0, 0, STAGE_W, STAGE_H);
+    box(ctx, 0, 0, STAGE_W, STAGE_H, SCENE_BLACK);
     hodnoceni.draw(ctx, t, vote);
   }
   const lines = [

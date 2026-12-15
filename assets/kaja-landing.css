@@ -1,0 +1,15 @@
+.kaja-landing .project-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:0}
+.kaja-landing .kaja-hero-copy,.kaja-landing .kaja-hero-visual{min-width:0;padding:clamp(7.5rem,10vw,9rem) clamp(1.25rem,4vw,4.5rem) clamp(2.5rem,5vw,4.5rem)}
+.kaja-landing .project-hero h1{font-size:clamp(3.2rem,6.1vw,6.9rem);overflow-wrap:anywhere}
+.kaja-landing .lead{font-size:clamp(1.05rem,1.7vw,1.4rem)}
+.kaja-landing .kaja-shared-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.55rem}
+.kaja-landing .kaja-shared-cta > a.block{display:inline-flex;align-items:center;justify-content:center;min-height:48px;width:auto;max-width:100%;margin:0;padding:.85rem 1.15rem;border-bottom-width:1px;text-align:center;line-height:1.4}
+.kaja-landing .kaja-home-cta{gap:.65rem 1.3rem;margin-top:1.15rem}
+.kaja-landing .kaja-home-cta > a{font-size:.77rem;letter-spacing:.085em;text-underline-offset:.25em}
+.kaja-landing .kaja-hero-visual{background:#050505}.kaja-landing .kaja-hero-visual svg{display:block;width:100%;height:auto;border:1px solid #293943;border-radius:12px;background:#070809}
+.kaja-landing .kaja-hero-visual figcaption{line-height:1.55}
+.kaja-landing .kaja-anim-controls{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.15rem}.kaja-landing .kaja-anim-controls[hidden]{display:none}
+.kaja-landing .kaja-anim-controls button{min-height:44px;padding:.5rem .85rem;color:#c9f8f2;background:#0a1013;border:1px solid #47616b;font:.76rem/1.35 "JetBrains Mono",monospace;cursor:pointer}
+.kaja-landing .kaja-anim-controls button:focus-visible{outline:2px solid #7efaf0;outline-offset:3px}
+@media(max-width:850px){.kaja-landing .project-hero{grid-template-columns:minmax(0,1fr)}.kaja-landing .kaja-hero-copy{padding-top:7rem;padding-bottom:1.65rem}.kaja-landing .kaja-hero-visual{padding-top:1.3rem;border-inline-start:0}}
+@media(max-width:460px){.kaja-landing .kaja-shared-cta > a.block{padding:.75rem .9rem;letter-spacing:.06em;font-size:.73rem}}

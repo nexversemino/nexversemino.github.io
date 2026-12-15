@@ -1,0 +1,11 @@
+
+header a.morfiai-brand{display:inline-flex;align-items:center;gap:12px;flex-shrink:0;max-width:100%;padding:0;text-decoration:none;outline-offset:4px;line-height:1}
+header .morfiai-brand-symbol{display:block;width:68px;height:68px;flex:none;transition:transform .35s ease}
+header .morfiai-brand-word{font-family:"JetBrains Mono",monospace;font-size:clamp(24px,2.8vw,38px);font-weight:700;letter-spacing:.14em;line-height:1.15;color:#7ce6ff;background-image:linear-gradient(90deg,#26edff,#a382ff,#ee62fa,#ff52c8);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header a.morfiai-brand:hover .morfiai-brand-symbol{transform:rotate(-5deg) scale(1.06)}
+.bar .brand{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.morfiai-live-label{color:inherit;font-size:.82rem}
+@media(max-width:850px){header a.morfiai-brand{gap:7px}header .morfiai-brand-symbol{width:44px;height:44px}header .morfiai-brand-word{font-size:clamp(16px,4vw,25px);letter-spacing:.08em}}
+@media(max-width:360px){header a.morfiai-brand{gap:5px}header .morfiai-brand-symbol{width:32px!important;height:32px!important}header .morfiai-brand-word{font-size:16px!important;letter-spacing:.05em!important}}
+@media(prefers-reduced-motion:reduce){header .morfiai-brand-symbol{transition:none}header a.morfiai-brand:hover .morfiai-brand-symbol{transform:none}}
+@media(forced-colors:active){header .morfiai-brand-word{-webkit-text-fill-color:LinkText;background:none}}

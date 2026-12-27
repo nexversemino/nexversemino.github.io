@@ -24,6 +24,11 @@ body{background:#000;color:#eee;font-family:Karla,system-ui,sans-serif}
 .chair-main a{color:#8ceef1;text-decoration:underline;text-underline-offset:.2em}
 .chair-preview{margin:2.4rem 0 1.5rem}.chair-preview figure{margin:0}.chair-preview img{display:block;width:100%;height:auto;border:1px solid #26494a}.chair-preview figcaption{margin-top:.6rem;color:#ddd;line-height:1.55}.chair-sections section{border-color:#26494a}@media(max-width:1023px){header>div>nav{display:none}}@media(max-width:640px){.chair-hero{grid-template-columns:1fr}.chair-photo{width:min(100%,220px)}}
 .chair-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:1.1rem 0 1.5rem}.chair-gallery figure{min-width:0}
+
+.chair-radio{margin:2.4rem 0;padding:clamp(1rem,3.8vw,1.8rem);border:1px solid #26494a;background:#090e0e;scroll-margin-top:6rem}
+.chair-radio h2{margin-top:0}.chair-radio-player{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:1px solid #26494a;background:#050505}.chair-radio-link{margin-top:.7rem!important}
+.chair-radio h3{margin:1.55rem 0 .65rem;color:#8ceef1;font-size:1.13rem}.chair-radio-tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.8rem}
+.chair-radio-tracks>div{min-width:0;padding:.8rem;background:#111719;border:1px solid #26494a}.chair-radio h4{margin:0 0 .6rem;color:#eee;font-size:.95rem}.chair-radio audio{display:block;width:100%;max-width:100%}
 </style></head>
 <body><header class="fixed inset-x-0 top-0 z-50 border-b bg-background/70 backdrop-blur-md"><div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4"><a href="/" class="morfiai-brand" aria-label="MORFIAI"><img class="morfiai-brand-symbol" src="/assets/morfiai-logo.svg" width="68" height="68" alt=""><span class="morfiai-brand-word text-neon-gradient">MORFIAI</span></a><nav class="hidden gap-8 font-mono text-xs uppercase tracking-widest text-muted-foreground md:flex"><a href="/#funkce" class="hover:text-neon-cyan">Produkty</a><a href="/engine/" class="hover:text-neon-pink">Engine</a><a href="/minobuddy/" class="hover:text-neon-cyan">MinoBuddy</a><a href="/3d-tisky/" class="hover:text-neon-cyan">3D tisky</a><a href="/#kontakt" class="hover:text-neon-lime">Kontakt</a></nav><details class="site-menu"><summary class="block border border-neon-cyan px-4 py-2 font-mono text-xs uppercase tracking-widest text-neon-cyan transition hover:bg-neon-cyan hover:text-primary-foreground">Projekty</summary><nav aria-label="Projekty MORFIAI" class="site-menu-links font-mono text-xs"><a href="/">MORFIAI</a><a href="/engine/">NexVerse Asset Engine</a><a href="/command-center/">AI Command Center</a><a href="/milo/">MILO</a><a href="/laya/">Laya World</a><a href="/minobuddy/">MinoBuddy</a><a href="/3d-tisky/">3D tisky ke stažení</a><a href="/novinky/">Novinky</a><a href="/pata-zidle/" aria-current="page">Pátá židle</a><a href="/blog/">Firma, která se napsala sama</a><a href="/kaja/" lang="cs">Projekt Kája</a></nav></details></div></header>
 <main class="chair-main" id="obsah">
@@ -42,4 +47,15 @@ body{background:#000;color:#eee;font-family:Karla,system-ui,sans-serif}
 </div>
 <section aria-labelledby="vydani"><h2 id="vydani">Plná hra do konce ledna 2027</h2><p>Plnou hru plánuji zpřístupnit do konce ledna 2027. Ještě potřebuje trochu péče: ladím prostředí, pohyb postav i drobnosti, díky kterým město působí živě. První náhledy ukazuji už teď, abyste viděli, jak hra skutečně vypadá během vývoje. Do vydání ji ještě vizuálně doladím.</p><p>Trailer sem po zveřejnění přidám z YouTube, aby šel přehrát přímo na stránce.</p></section>
 <p><a href="/novinky/">Zpět na Novinky MORFIAI</a></p>
+<section class="chair-radio" aria-labelledby="radio-1954">
+  <h2 id="radio-1954">Rádio 1954</h2>
+  <p>Nalaďte si dobové rádio z Páté židle. Skladby můžete přepínat přímo v přehrávači.</p>
+  <iframe class="chair-radio-player" title="Pátá židle: Rádio 1954 — playlist na YouTube" src="https://www.youtube-nocookie.com/embed/znx9ZNPFe3Q?list=PLMwQAiSSkkWQ&amp;rel=0" width="640" height="360" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+  <p class="chair-radio-link"><a href="https://www.youtube.com/playlist?list=PLMwQAiSSkkWQ">Otevřít celý playlist na YouTube</a></p>
+  <h3>Další hudba ze hry</h3>
+  <div class="chair-radio-tracks">
+    <div><h4 id="radio-deska11">Skladba 11 · Under the Floorboard</h4><audio controls preload="none" aria-labelledby="radio-deska11" src="/pata-zidle/audio/skladba-11.mp3"><a href="/pata-zidle/audio/skladba-11.mp3">Přehrát skladbu 11</a></audio></div>
+    <div><h4 id="radio-menu">Hudba do menu</h4><audio controls preload="none" aria-labelledby="radio-menu" src="/pata-zidle/audio/hudba-do-menu.mp3"><a href="/pata-zidle/audio/hudba-do-menu.mp3">Přehrát hudbu do menu</a></audio></div>
+  </div>
+</section>
 </main><footer class="relative z-10 border-t px-6 py-8 text-center font-mono text-xs text-muted-foreground">© 2026 Morfiai · morfiai.eu</footer></body></html>

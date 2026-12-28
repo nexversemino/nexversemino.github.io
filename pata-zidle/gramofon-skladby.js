@@ -91,13 +91,97 @@ window.pataZidleTracks = [
     "title": "Children of the Rising Sun"
   },
   {
-    "src": "/pata-zidle/audio/skladba-11.mp3",
-    "tag": "Skladba 11",
-    "title": "Under the Floorboard"
+    "seconds": 182.0,
+    "bytes": 4368755,
+    "title": "The Needle at Zero",
+    "src": "/pata-zidle/audio/radio/14-the-needle-at-zero.mp3",
+    "tag": "Rádio 1954"
   },
   {
+    "seconds": 182.0,
+    "bytes": 4368755,
+    "title": "Nickel in My Pocket",
+    "src": "/pata-zidle/audio/radio/15-nickel-in-my-pocket.mp3",
+    "tag": "Rádio 1954"
+  },
+  {
+    "seconds": 179.0,
+    "bytes": 4300418,
+    "title": "Spin Around the Flame",
+    "src": "/pata-zidle/audio/radio/16-spin-around-the-flame.mp3",
+    "tag": "Rádio 1954"
+  },
+  {
+    "seconds": 182.0,
+    "bytes": 4368755,
+    "title": "Chrome Jukebox Nights",
+    "src": "/pata-zidle/audio/radio/17-chrome-jukebox-nights.mp3",
+    "tag": "Rádio 1954"
+  },
+  {
+    "seconds": 160.0,
+    "bytes": 3837111,
+    "title": "Polka Dots and Midnight",
+    "src": "/pata-zidle/audio/radio/18-polka-dots-and-midnight.mp3",
+    "tag": "Rádio 1954"
+  },
+  {
+    "seconds": 184.0,
+    "bytes": 4432702,
+    "title": "Portrait in the Dark",
+    "src": "/pata-zidle/audio/radio/19-portrait-in-the-dark.mp3",
+    "tag": "Rádio 1954"
+  },
+  {
+    "seconds": 161.0,
+    "bytes": 3864696,
+    "title": "Sweetest Tune on the Dial",
+    "src": "/pata-zidle/audio/radio/20-sweetest-tune-on-the-dial.mp3",
+    "tag": "Rádio 1954"
+  },
+  {
+    "seconds": 182.0,
+    "bytes": 4368128,
+    "title": "Break the Clock",
+    "src": "/pata-zidle/audio/radio/21-break-the-clock.mp3",
+    "tag": "Rádio 1954"
+  },
+  {
+    "seconds": 182.0,
+    "bytes": 4380040,
+    "title": "Midnight Avenue",
+    "src": "/pata-zidle/audio/radio/22-midnight-avenue.mp3",
+    "tag": "Rádio 1954"
+  },
+  {
+    "seconds": 181.0,
+    "bytes": 4353081,
+    "title": "The Universe Is You",
+    "src": "/pata-zidle/audio/radio/23-the-universe-is-you.mp3",
+    "tag": "Rádio 1954"
+  },
+  {
+    "seconds": 182.0,
+    "bytes": 4380040,
+    "title": "Stronger Than Sorrow",
+    "src": "/pata-zidle/audio/radio/24-stronger-than-sorrow.mp3",
+    "tag": "Rádio 1954"
+  },
+  {
+    "seconds": 160.0,
+    "bytes": 3842126,
+    "title": "Polka-Dot Tie Ride",
+    "src": "/pata-zidle/audio/radio/25-polka-dot-tie-ride.mp3",
+    "tag": "Rádio 1954"
+  },
+  {
+    "title": "Under the Floorboard",
+    "src": "/pata-zidle/audio/skladba-11.mp3",
+    "tag": "Skladba 11"
+  },
+  {
+    "title": "Hudba do menu",
     "src": "/pata-zidle/audio/hudba-do-menu.mp3",
-    "tag": "Ze hry",
-    "title": "Hudba do menu"
+    "tag": "Ze hry"
   }
 ];

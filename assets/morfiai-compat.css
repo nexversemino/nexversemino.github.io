@@ -1,0 +1,77 @@
+/* Baseline for browsers that cannot render the layered colour stylesheet. */
+html.morfiai-compat {color-scheme:dark;background:#080808;
+ --background:#080808;--foreground:#f2f2f2;--card:#151515;--border:#383838;
+ --muted-foreground:#bebebe;--primary-foreground:#080808;
+ --neon-cyan:#65ecf5;--neon-pink:#ff66cb;--neon-lime:#b7f66e;--neon-orange:#ffb16b}
+.morfiai-compat body{background:#080808;color:#f2f2f2;margin:0;font:18px/1.6 Karla,Arial,sans-serif}
+.morfiai-compat *,.morfiai-compat *:before,.morfiai-compat *:after{box-sizing:border-box}
+.morfiai-compat [hidden]{display:none!important}
+.morfiai-compat a{color:#65ecf5}
+.morfiai-compat a:focus,.morfiai-compat button:focus,.morfiai-compat summary:focus,.morfiai-compat select:focus{outline:3px solid #b7f66e;outline-offset:3px}
+.morfiai-compat img,.morfiai-compat video{max-width:100%;height:auto;vertical-align:middle}
+.morfiai-compat .font-mono{font-family:"JetBrains Mono",Consolas,monospace}
+.morfiai-compat .font-display,.morfiai-compat .text-neon-gradient{font-family:"Cormorant Garamond",Georgia,serif}
+.morfiai-compat .text-neon-gradient{color:#65ecf5;-webkit-text-fill-color:#65ecf5;background:none}
+.morfiai-compat .text-neon-cyan{color:#65ecf5}
+.morfiai-compat .text-neon-pink{color:#ff66cb}
+.morfiai-compat .text-neon-lime{color:#b7f66e}
+.morfiai-compat .text-neon-orange{color:#ffb16b}
+.morfiai-compat .text-muted-foreground{color:#bebebe}
+.morfiai-compat .opacity-0{opacity:1!important}
+.morfiai-compat .translate-y-8{transform:none!important}
+.morfiai-compat header.fixed{position:relative;z-index:10;background:#080808;border-bottom:1px solid #383838}
+.morfiai-compat header.fixed>div{max-width:1280px;margin:auto;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.morfiai-compat header.fixed>div>nav{display:block;flex:1;margin:0 12px;text-align:center}
+.morfiai-compat header.fixed>div>nav>a{display:inline-block;padding:10px 8px;text-decoration:none}
+.morfiai-compat header .morfiai-brand-word{font-family:"JetBrains Mono",Consolas,monospace;font-size:26px}
+.morfiai-compat header details>summary{display:block;padding:9px 13px;border:1px solid #65ecf5;color:#65ecf5;cursor:pointer}
+.morfiai-compat header details:not([open])>nav,.morfiai-compat header details:not([open])>.locale-options{display:none}
+.morfiai-compat .site-menu-links{width:272px;max-width:80vw;max-height:70vh;background:#101010;border:1px solid #383838}
+.morfiai-compat .site-menu-links a{color:#f2f2f2}
+.morfiai-compat .locale-options{right:0}
+.morfiai-compat #site-interactions,.morfiai-compat #hopik-mascot,.morfiai-compat #morfiai-arkanoid,.morfiai-compat #morfiai-cursor-ball{display:none!important}
+.morfiai-compat body>div>section[data-title-line1],.morfiai-compat #engine,.morfiai-compat #funkce,.morfiai-compat #kontakt{max-width:1280px;margin:auto;padding:36px 5%}
+.morfiai-compat section[data-title-line1]{display:flex;align-items:center;padding:36px 5%;max-width:1280px;margin:auto;min-height:0}
+.morfiai-compat section[data-title-line1]>div{width:50%}
+.morfiai-compat section[data-title-line1]>div:first-child{padding:0 6% 0 0}
+.morfiai-compat section[data-title-line1]>div:nth-child(2){position:relative;min-height:0}
+.morfiai-compat section[data-title-line1]>div:nth-child(2)>div:first-child{position:static}
+.morfiai-compat section[data-title-line1] img{display:block;width:100%;max-height:70vh;object-fit:contain}
+.morfiai-compat section[data-title-line1] video{display:none!important}
+.morfiai-compat section[data-title-line1] h1{font-size:58px;font-weight:400;line-height:1.04;margin:.3em 0}
+.morfiai-compat section[data-title-line1] .grid-cols-3{display:flex;justify-content:space-between;border-top:1px solid #383838;margin-top:24px;padding-top:12px}
+.morfiai-compat section[data-title-line1] .flex-wrap a,.morfiai-compat .chair-button{display:inline-block;color:#65ecf5;border:1px solid #65ecf5;padding:9px 14px;margin:5px 8px 5px 0;text-decoration:none}
+.morfiai-compat #funkce [data-orb=cards]{display:flex;flex-wrap:wrap;margin:0 -8px}
+.morfiai-compat #funkce [data-orb=cards]>a{width:33.333%;padding:8px}
+.morfiai-compat [data-bounce]{background:#121212;border:1px solid #383838;border-radius:4px;padding:18px}
+.morfiai-compat [data-bounce] h3,.morfiai-compat [data-bounce] h2{margin:.35em 0;font-size:1.7em}
+.morfiai-compat footer{border-top:1px solid #383838;text-align:center;padding:20px 5%}
+.morfiai-compat .chair-main{max-width:1280px;margin:auto;padding:36px 5%;color:#f2f2f2}
+.morfiai-compat .chair-hero{display:flex;align-items:center;margin-bottom:32px}
+.morfiai-compat .chair-hero>div,.morfiai-compat .chair-hero>figure{width:50%}
+.morfiai-compat .chair-hero>div{padding-right:4%}
+.morfiai-compat .chair-hero h1{font-size:58px}
+.morfiai-compat .chair-main h2{font-size:32px}
+.morfiai-compat .chair-gallery,.morfiai-compat .chair-sections{display:flex;flex-wrap:wrap}
+.morfiai-compat .chair-gallery>figure,.morfiai-compat .chair-sections>section{width:32%;margin:0 1% 12px 0}
+.morfiai-compat .chair-era-blend{display:flex}
+.morfiai-compat .chair-gallery .chair-era-blend img{position:static;transform:none;width:50%;height:auto;object-fit:cover;filter:none;mask-image:none;-webkit-mask-image:none}
+.morfiai-compat .chair-era-blend img:first-child{order:2}
+.morfiai-compat .chair-walkthrough video{width:100%;height:auto}
+.morfiai-compat .chair-radio{padding:20px;background:#151515;border:1px solid #383838}
+.morfiai-compat .pz-gram,.morfiai-compat .pz-radio-modern-hint{display:none!important}
+html:not(.morfiai-compat) .pz-radio-compat{display:none!important}
+.morfiai-compat .pz-radio-compat select{display:block;width:100%;max-width:36em;padding:12px;margin:10px 0 15px;color:#f2f2f2;background:#181818;border:1px solid #65ecf5;font:inherit}
+.morfiai-compat .pz-radio-compat audio{max-width:36em}
+@media(max-width:899px){
+ .morfiai-compat header.fixed>div>nav{order:10;flex:0 0 100%;margin:8px 0 0;text-align:left}
+ .morfiai-compat #funkce [data-orb=cards]>a{width:50%}
+}
+@media(max-width:640px){
+ .morfiai-compat section[data-title-line1],.morfiai-compat .chair-hero{display:block}
+ .morfiai-compat section[data-title-line1]>div,.morfiai-compat .chair-hero>div,.morfiai-compat .chair-hero>figure,
+ .morfiai-compat #funkce [data-orb=cards]>a,.morfiai-compat .chair-gallery>figure,.morfiai-compat .chair-sections>section{width:100%}
+ .morfiai-compat section[data-title-line1] h1,.morfiai-compat .chair-hero h1{font-size:42px}
+ .morfiai-compat .chair-hero>div{padding-right:0;margin-bottom:18px}
+ .morfiai-compat header .morfiai-brand-word{font-size:18px}
+}

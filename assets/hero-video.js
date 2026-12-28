@@ -1,5 +1,6 @@
 // Source for the local video enhancement. Original published bundles stay unchanged.
 function attachDragonVideo(){
+ if(document.documentElement.classList.contains("morfiai-compat"))return;
  const brand=[...document.querySelectorAll('header span')].find(el=>el.textContent.trim()==='MORFIAI'&&!el.closest('.morfiai-brand'));
  if(brand){
   const link=document.createElement('a');link.className='morfiai-brand';link.href='/';link.setAttribute('aria-label','Morfiai — úvodní stránka');

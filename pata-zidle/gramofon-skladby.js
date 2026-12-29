@@ -183,5 +183,103 @@ window.pataZidleTracks = [
     "title": "Hudba do menu",
     "src": "/pata-zidle/audio/hudba-do-menu.mp3",
     "tag": "Ze hry"
+  },
+  {
+    "bytes": 3624578,
+    "src": "/pata-zidle/audio/radio/26-loaded-dice.mp3",
+    "tag": "Rádio 1954",
+    "seconds": 150.7,
+    "title": "Loaded Dice"
+  },
+  {
+    "bytes": 4110456,
+    "src": "/pata-zidle/audio/radio/27-zaver-titulky.mp3",
+    "tag": "Ze hry",
+    "seconds": 170.9,
+    "title": "Závěr – titulky"
+  },
+  {
+    "bytes": 4288507,
+    "src": "/pata-zidle/audio/radio/28-the-fifth-chair.mp3",
+    "tag": "Ze hry",
+    "seconds": 178.4,
+    "title": "The Fifth Chair"
+  },
+  {
+    "bytes": 4296374,
+    "src": "/pata-zidle/audio/radio/29-evidence-in-sepia.mp3",
+    "tag": "Ze hry",
+    "seconds": 178.7,
+    "title": "Evidence in Sepia"
+  },
+  {
+    "bytes": 4344304,
+    "src": "/pata-zidle/audio/radio/30-frame-of-fifty-four.mp3",
+    "tag": "Ze hry",
+    "seconds": 180.7,
+    "title": "Frame of Fifty Four"
+  },
+  {
+    "bytes": 4364366,
+    "src": "/pata-zidle/audio/radio/31-the-shadow-on-the-parlor-floor.mp3",
+    "tag": "Ze hry",
+    "seconds": 181.5,
+    "title": "The Shadow on the Parlor Floor"
+  },
+  {
+    "bytes": 3903719,
+    "src": "/pata-zidle/audio/radio/32-blood-on-the-frame.mp3",
+    "tag": "Ze hry",
+    "seconds": 180.7,
+    "title": "Blood on the Frame"
+  },
+  {
+    "bytes": 4355589,
+    "src": "/pata-zidle/audio/radio/33-the-two-am-request.mp3",
+    "tag": "Rádio 1954",
+    "seconds": 181.2,
+    "title": "The Two AM Request"
+  },
+  {
+    "bytes": 3962498,
+    "src": "/pata-zidle/audio/radio/34-my-shiny-machine.mp3",
+    "tag": "Rádio 1954",
+    "seconds": 164.8,
+    "title": "My Shiny Machine"
+  },
+  {
+    "bytes": 4355589,
+    "src": "/pata-zidle/audio/radio/35-how-do-i-live-when-the-music-stops.mp3",
+    "tag": "Rádio 1954",
+    "seconds": 181.2,
+    "title": "How Do I Live When the Music Stops"
+  },
+  {
+    "bytes": 4368755,
+    "src": "/pata-zidle/audio/radio/36-half-past-ten.mp3",
+    "tag": "Rádio 1954",
+    "seconds": 181.7,
+    "title": "Half Past Ten"
+  },
+  {
+    "bytes": 4354962,
+    "src": "/pata-zidle/audio/radio/37-dressed-in-evening-blue.mp3",
+    "tag": "Rádio 1954",
+    "seconds": 181.1,
+    "title": "Dressed in Evening Blue"
+  },
+  {
+    "bytes": 4249009,
+    "src": "/pata-zidle/audio/radio/38-moonlight-on-the-marble.mp3",
+    "tag": "Rádio 1954",
+    "seconds": 176.7,
+    "title": "Moonlight on the Marble"
+  },
+  {
+    "bytes": 4355589,
+    "src": "/pata-zidle/audio/radio/39-ask-me-daddy-o.mp3",
+    "tag": "Rádio 1954",
+    "seconds": 181.2,
+    "title": "Ask Me, Daddy-O"
   }
 ];

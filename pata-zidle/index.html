@@ -54,6 +54,7 @@
 .chair-gallery .chair-era-blend img{transform:scale(1.21);transform-origin:center bottom}
 .chair-era-blend img:first-child{filter:sepia(.38) brightness(1.18) contrast(1.09)}
 .chair-era-blend img:last-child{filter:brightness(1.12);-webkit-mask-image:linear-gradient(to right,#000 49%,transparent 51%);mask-image:linear-gradient(to right,#000 49%,transparent 51%)}
+.chair-films{min-width:0}.chair-hero .chair-films>figure+figure{margin-top:1.15rem}#trailer-blood-on-the-frame{scroll-margin-top:7rem}
 </style><link rel="stylesheet" href="/pata-zidle/gramofon.css?v=1">
 <script src="/pata-zidle/gramofon-skladby.js?v=3" defer></script>
 <script src="/pata-zidle/gramofon.js?v=1" defer></script><script src="/pata-zidle/radio-compat.js?v=1" defer></script>
@@ -66,11 +67,17 @@
 <p>Na Štědrý večer vypadne z rodinného alba fotografie. Na rubu stojí: <em>Babička Hana, Vánoce 1954.</em> Haninu vraždu nikdo nevyřešil. Když se ke snímku vrátíte o samotě, ocitnete se v ulicích téhož města, jen o desítky let dřív.</p>
 <p>Nikdo vám neřekne, kam jít. V moderním oblečení budíte podezření a na druhé straně ulice si vás lidé všimnou dřív, než je stihnete oslovit. Viktor je jeden z mála, kdo vás pozve dál. U něj můžete začít zjišťovat, co se tehdy stalo.</p>
 <div class="chair-actions font-mono uppercase"><a class="chair-button border border-neon-cyan text-neon-cyan" href="#nahlad">Záběry ze hry</a><a class="chair-button border border-neon-cyan text-neon-cyan" href="#radio-1954">Poslechnout Rádio 1954</a></div>
-</div><figure class="chair-walkthrough">
+</div><div class="chair-films" aria-label="Videa z Páté židle">
+<figure class="chair-walkthrough">
 <video controls playsinline preload="none" width="1280" height="720" poster="/pata-zidle/pata-zidle-prochazka-poster.jpg" aria-label="Průchod Pátou židlí s hudbou z menu">
 <source src="/pata-zidle/pata-zidle-prochazka-dvema-dobami.mp4" type="video/mp4">
 <a href="/pata-zidle/pata-zidle-prochazka-dvema-dobami.mp4">Otevřít videoprůchod</a>
-</video><figcaption class="text-muted-foreground">Průchod dvěma dobami · Hudba z menu</figcaption></figure></div>
+</video><figcaption class="text-muted-foreground">Průchod dvěma dobami · Hudba z menu</figcaption></figure>
+<figure class="chair-walkthrough" id="trailer-blood-on-the-frame">
+<video controls playsinline preload="none" width="1920" height="1080" poster="/pata-zidle/blood-on-the-frame-poster.jpg" aria-label="Pátá židle: Blood on the Frame, filmový trailer">
+<source src="/pata-zidle/blood-on-the-frame.mp4" type="video/mp4">
+<a href="/pata-zidle/blood-on-the-frame.mp4">Otevřít trailer Blood on the Frame</a>
+</video><figcaption class="text-muted-foreground">Blood on the Frame · Filmový trailer</figcaption></figure></div></div>
 <section class="chair-preview" aria-labelledby="nahlad"><h2 class="font-display text-neon-gradient" id="nahlad" data-orb="drop" data-orb-color="var(--neon-cyan)">Pátá židle v obrazech</h2><p class="chair-copy">Nádraží, dobová Felicia a jeden pohled na město, který spojuje obě doby.</p>
 <div class="chair-gallery">
 <figure><a href="/pata-zidle/pata-zidle-1954-nadrazi.jpg"><img src="/pata-zidle/pata-zidle-1954-nadrazi.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Parní lokomotiva před osvětleným nádražím za sněžení v roce 1954"></a><figcaption class="text-muted-foreground">1954 · Vlak a nádraží ve sněhu</figcaption></figure>
@@ -82,7 +89,7 @@
 <section data-bounce="true" class="h-full border border-border bg-background p-8 transition duration-300 hover:border-neon-pink hover:glow-cyan"><span aria-hidden="true" class="font-mono text-sm text-neon-pink">[02]</span><h2 class="font-display font-medium leading-tight text-neon-pink"><span data-typed-title="Jedna fotka, jeden přechod">Jedna fotka, jeden přechod</span></h2><p class="text-lg leading-relaxed text-foreground/85">Najděte místo, které odpovídá snímku. Každou fotografii použijete jen jednou. Potom její přední strana vybledne do bíla, ale ručně psaná poznámka na rubu zůstane.</p></section>
 <section data-bounce="true" class="h-full border border-border bg-background p-8 transition duration-300 hover:border-neon-lime hover:glow-cyan"><span aria-hidden="true" class="font-mono text-sm text-neon-lime">[03]</span><h2 class="font-display font-medium leading-tight text-neon-lime"><span data-typed-title="Záhada bez šipek">Záhada bez šipek</span></h2><p class="text-lg leading-relaxed text-foreground/85">Místo značek na mapě vás povedou detaily a vlastní úsudek. Ne každý, kdo něco tají, je vrah. A ne každá stopa vás zavede tam, kam potřebujete.</p></section>
 </div>
-<section aria-labelledby="vydani"><h2 class="font-display text-neon-gradient" id="vydani">Plná hra do konce ledna 2027</h2><p>Plnou hru plánuji zpřístupnit do konce ledna 2027. Ještě potřebuje trochu péče: ladím prostředí, pohyb postav i drobnosti, díky kterým město působí živě. Aktuální náhledy ukazuji už teď, abyste viděli, jak hra skutečně vypadá během vývoje. Do vydání ji ještě vizuálně doladím.</p><p>Trailer sem po zveřejnění přidám z YouTube, aby šel přehrát přímo na stránce.</p></section>
+<section aria-labelledby="vydani"><h2 class="font-display text-neon-gradient" id="vydani">Plná hra do konce ledna 2027</h2><p>Plnou hru plánuji zpřístupnit do konce ledna 2027. Ještě potřebuje trochu péče: ladím prostředí, pohyb postav i drobnosti, díky kterým město působí živě. Aktuální náhledy ukazuji už teď, abyste viděli, jak hra skutečně vypadá během vývoje. Do vydání ji ještě vizuálně doladím.</p><p><strong>Platformy:</strong> Xbox Series X|S je v plánu. Možnost vydání pro PlayStation 5 prověřujeme.</p></section>
 <p><a href="/novinky/">Zpět na Novinky MORFIAI</a></p>
 <section class="chair-radio" aria-labelledby="radio-1954">
   <h2 class="font-display text-neon-gradient" id="radio-1954" data-orb="orbit" data-orb-color="var(--neon-lime)">Rádio 1954</h2>

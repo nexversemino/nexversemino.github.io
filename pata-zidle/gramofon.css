@@ -88,13 +88,6 @@
   background:radial-gradient(circle,#4b3424 0 18%,#ab8e72 20% 28%,#614837 30% 43%,#8d6a4e 46% 52%,#28221d 55% 67%,#87674e 69%);
   box-shadow:0 2px 6px #0008;
 }
-.pz-tonearm span {
-  position:absolute;top:50%;left:44%;width:51%;height:350%;
-  background:linear-gradient(90deg,#40372f,#bda48a,#655748);
-  clip-path:polygon(25% 0,58% 0,58% 62%,79% 78%,100% 85%,100% 100%,24% 100%,21% 86%,37% 79%,15% 65%,15% 0);
-  transform-origin:14% 0;transform:rotate(-15deg);transition:transform .34s cubic-bezier(.32,.68,.45,1);
-}
-.pz-gram[data-playing]:not([data-loading-lp]) .pz-tonearm span{transform:rotate(56deg)}
 .pz-gram[data-playing]:not([data-loading-lp]) .pz-lp{animation-play-state:running}
 @keyframes pzg-spin{to{transform:rotate(360deg)}}
 .pz-deck-dial{position:absolute;right:7%;bottom:13%;width:9%;aspect-ratio:1;border-radius:50%;border:1px solid #c09674;background:repeating-conic-gradient(#5f4b39 0 3deg,#301a14 4deg 12deg);box-shadow:0 2px 3px #000c;display:grid;place-items:center}
@@ -187,3 +180,120 @@
 }
 
 .pz-deck{scroll-margin-top:7rem}
+
+/* Radio 1954: lacquered walnut plinth, rubber mat and a shaped metal tonearm. */
+.pz-deck-board{
+  aspect-ratio:1.35;
+  border:1px solid #a87b52;
+  border-radius:.66rem;
+  background:#674329 url("gramofon-orech.svg") center/cover no-repeat;
+  box-shadow:inset 0 1px 2px #efc693b0,inset 0 0 0 4px #391f15a0,inset 0 -7px 10px #30190e88,0 4px 0 #41291b,0 11px 15px #000b;
+}
+.pz-deck-board::before{
+  content:"";position:absolute;inset:2.4%;border:1px solid #dab18136;border-radius:.28rem;pointer-events:none;
+  box-shadow:0 1px 0 #331d12b0,inset 0 1px 0 #21130948;
+}
+.pz-deck-screws{
+  position:absolute;inset:3.35% 2.8%;pointer-events:none;
+  background:
+    radial-gradient(circle at center,#7f654e 0 18%,#241910 22% 30%,#bb9b73 42%,#655041 61%,#1d150f 67%,transparent 73%) top left/1.45% 1.9% no-repeat,
+    radial-gradient(circle at center,#7f654e 0 18%,#241910 22% 30%,#bb9b73 42%,#655041 61%,#1d150f 67%,transparent 73%) top right/1.45% 1.9% no-repeat,
+    radial-gradient(circle at center,#7f654e 0 18%,#241910 22% 30%,#bb9b73 42%,#655041 61%,#1d150f 67%,transparent 73%) bottom left/1.45% 1.9% no-repeat,
+    radial-gradient(circle at center,#7f654e 0 18%,#241910 22% 30%,#bb9b73 42%,#655041 61%,#1d150f 67%,transparent 73%) bottom right/1.45% 1.9% no-repeat;
+}
+.pz-deck-label{
+  width:21.5%;top:8%;right:5.8%;padding:1.65% .65%;border-radius:.13rem;
+  color:#22170d;border-color:#e4c28a;
+  background:linear-gradient(142deg,#e1bc7d,#ad7b4b 26%,#bf905a 51%,#765139 94%);
+  box-shadow:inset 0 0 0 1px #704f35,inset 0 0 0 2px #ebc88f73,0 2px 3px #20130b8f;
+  text-shadow:0 1px 0 #e9c89445;
+}
+.pz-deck-label::before,.pz-deck-label::after{
+  content:"";position:absolute;top:50%;width:4.15%;aspect-ratio:1;transform:translateY(-50%);
+  border-radius:50%;background:linear-gradient(150deg,#e1ba7a 25%,#614637 36% 61%,#bc975f 70%);
+  box-shadow:0 0 0 1px #35241866;
+}
+.pz-deck-label::before{left:5%}.pz-deck-label::after{right:5%}
+.pz-platter,.pz-lp-slot,.pz-spindle{left:35%;top:50%}
+.pz-platter{
+  width:63.6%;
+  border-color:#44362a;
+  background:conic-gradient(from 25deg,#4c4034,#99856b 12%,#3b3129 25%,#89755d 47%,#342c25 66%,#b5a085 81%,#4c4034);
+  box-shadow:0 2px 0 #3c2c22,0 4px 0 #1d1410,2px 7px 11px #180e0bd6,inset 0 0 0 1px #e3c69880;
+}
+.pz-platter::before{
+  content:"";position:absolute;inset:2.2%;border-radius:50%;border:1px solid #141210;
+  background:
+    radial-gradient(circle,#706153 0 2.7%,#231e1a 3% 6%,transparent 6.5%),
+    radial-gradient(circle at 27% 26%,#71635444,transparent 58%),
+    repeating-radial-gradient(circle,#292623 0 2.1%,#141310 2.2% 2.55%,#39342d 2.6% 2.7%,#1e1b18 2.8% 3.2%);
+  box-shadow:inset 0 0 0 1px #9b836350,inset 0 -.16rem .6rem #0008;
+}
+.pz-lp-slot{width:59.3%}
+.pz-lp{
+  border-color:#4b4038;
+  background:conic-gradient(from 11deg,#171617 0deg,#222121 39deg,#100f10 87deg,#1d1b1b 115deg,#5d5750 124deg,#2b2626 140deg,#121212 165deg,#161515 232deg,#55514a 275deg,#282323 293deg,#161515 320deg,#171617);
+  box-shadow:0 1px 3px #0504039c,inset 0 0 0 1px #9c897254,inset 0 0 0 3px #191516;
+}
+.pz-lp::before{
+  inset:1.8%;
+  background:repeating-radial-gradient(circle,#0000 0 1px,#cab68b26 1.25px 1.55px,#05040338 1.75px 2.15px,#0000 2.4px 3px);
+}
+.pz-lp::after{
+  content:"";position:absolute;inset:28.6%;border-radius:50%;border:1px solid #c1a98245;box-shadow:0 0 0 2px #1f191781;pointer-events:none;
+}
+.pz-lp-label{
+  inset:32%;border:1px solid #d5b887;
+  background:radial-gradient(circle,#442f28 0 4%,#e0c599 4.5% 7%,transparent 8%),radial-gradient(circle,transparent 0 46%,#f7dcaa89 46.5% 47.5%,transparent 49% 79%,#483023 80%),linear-gradient(120deg,#eed6a34d,#13090530),var(--pzg-tone);
+  box-shadow:inset 0 0 0 2px #dfc497a6,0 0 0 1px #14100e;
+}
+.pz-lp-label::after{content:"LONG PLAY";position:absolute;bottom:15%;font:700 clamp(3px,1.3cqw,7px)/1 var(--pzg-label);letter-spacing:.1em;color:#221910}
+.pz-lp-label span{margin-top:17%;font-size:clamp(.31rem,2.1cqw,.7rem)}
+.pz-spindle{
+  width:1.65%;border:1px solid #483b2d;
+  background:radial-gradient(circle at 34% 23%,#f8e8c9,#ae9878 52%,#6a5742 87%);
+  box-shadow:0 1px 2px #000c;
+}
+.pz-tonearm{
+  top:25%;right:7.8%;width:13%;
+  background:radial-gradient(circle,#403832 0 17%,#d1b795 18% 22%,#625b51 23% 30%,#30291f 31% 42%,#ad987f 43% 46%,#52483c 47% 60%,#31251b 61% 64%,#967958 65% 68%,#211912 69%);
+  box-shadow:0 3px 4px #291507a8,inset 0 1px 1px #e3bd914f;
+}
+.pz-tonearm::before{
+  content:"";position:absolute;top:35%;left:30%;width:40%;height:28%;border-radius:22%;z-index:2;
+  background:linear-gradient(90deg,#2a221c,#8b7b65 15%,#c2af8e 33%,#817362 55%,#54483c 75%,#2a221c);
+  box-shadow:0 1px 2px #16120d;
+}
+.pz-arm-wand{
+  position:absolute;left:50%;top:50%;width:98%;height:301%;
+  overflow:visible;transform-origin:50% 0;transform:translateX(-50%) rotate(9deg);
+  transition:transform .43s cubic-bezier(.27,.58,.34,1);filter:drop-shadow(1px 3px 2px #1b100b9e);
+}
+.pz-gram[data-playing]:not([data-loading-lp]) .pz-arm-wand{transform:translateX(-50%) rotate(66deg)}
+.pz-arm-rest{
+  position:absolute;z-index:1;top:64%;right:16%;width:5.3%;height:3.8%;
+  background:linear-gradient(110deg,#3b2c20,#7e6a51,#352a20);border:1px solid #443121;border-radius:20%;
+  box-shadow:0 2px 3px #1b100baf;
+}
+.pz-arm-rest::before{
+  content:"";position:absolute;left:27%;bottom:21%;width:46%;height:144%;border-inline:2px solid #a28b70;
+  border-radius:0 0 .4rem .4rem;background:#3e342b;box-shadow:0 1px 1px #21160e;
+}
+.pz-deck-dial{
+  right:8%;bottom:13%;width:8.8%;
+  background:repeating-conic-gradient(#947659 0 2deg,#2d2119 2deg 7.5deg);
+  border-color:#916b48;box-shadow:0 2px 4px #180e0ab0;
+}
+.pz-deck-dial span{
+  width:79%;border-color:#3a2b20;
+  background:conic-gradient(from 12deg,#a18a69,#69513c,#c3aa82,#8f7555,#a18a69);
+  box-shadow:inset 1px 1px 1px #f4d49c8f;
+}
+.pz-deck-dial i{top:12%;height:22%;background:#34261b}
+.pz-strobe{right:5.9%;bottom:6%;color:#e2c89b;text-shadow:0 1px 2px #201309}
+.pz-strobe span{background:#763b29;box-shadow:0 0 0 1px #3b271a}
+.pz-gram[data-playing] .pz-strobe span{background:#ef9c55;box-shadow:0 0 0 1px #7f5135,0 0 .6rem #ff986caa}
+@media (max-width:400px){
+  .pz-deck-board{box-shadow:inset 0 0 0 2px #391f1560,0 3px 0 #41291b,0 8px 11px #000a}
+  .pz-arm-rest::before{border-inline-width:1px}
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="660" viewBox="0 0 900 660">
+<defs>
+<linearGradient id="wood" x2=".20" y2="1"><stop stop-color="#805536"/><stop offset=".35" stop-color="#69422a"/><stop offset=".75" stop-color="#59341f"/><stop offset="1" stop-color="#362014"/></linearGradient>
+<filter id="fibres" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".010 .112" numOctaves="4" seed="61"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.85" intercept="-.43"/><feFuncG type="linear" slope="1.73" intercept="-.41"/><feFuncB type="linear" slope="1.52" intercept="-.38"/></feComponentTransfer></filter>
+<filter id="pores" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".11 .43" numOctaves="3" seed="38"/><feColorMatrix type="saturate" values="0"/></filter>
+<radialGradient id="wax" cx=".23" cy=".03" r="1.02"><stop stop-color="#ffdcaa" stop-opacity=".29"/><stop offset=".58" stop-color="#deb282" stop-opacity=".04"/><stop offset="1" stop-color="#160d0a" stop-opacity=".36"/></radialGradient>
+</defs>
+<path fill="url(#wood)" d="M0 0h900v660H0z"/>
+<path fill="#f3b77b" filter="url(#fibres)" opacity=".73" style="mix-blend-mode:soft-light" d="M0 0h900v660H0z"/>
+<path fill="#000" filter="url(#pores)" opacity=".38" style="mix-blend-mode:soft-light" d="M0 0h900v660H0z"/>
+<g fill="none" stroke="#230e09" stroke-opacity=".22" stroke-width="1.5">
+<path d="M-20 66c255-57 333 31 547-10s261-22 413-3M-20 74c251-57 344 30 550-10s258-21 410-1M-35 133c282-12 396 33 565-1s305-33 414-11M-25 168c260-10 348 33 554 4s288-40 422-31M-40 256c281-17 366 25 521 8s255-44 470-39M-25 385c232 36 381-35 589-14s210 14 373 1M-25 401c209 29 365-26 597-17s219 17 355 0M-25 593c168 2 367-49 576-19s252-11 369-17M-25 603c172 2 384-54 577-17s251-11 368-19"/>
+</g>
+<path fill="url(#wax)" d="M0 0h900v660H0z"/>
+</svg>

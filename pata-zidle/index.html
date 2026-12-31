@@ -130,6 +130,13 @@
 .chair-spark-4{animation-name:chair-burst-4}@keyframes chair-burst-4{0%,43.18%,44.88%,88.28%,89.98%,100%{opacity:0;transform:translate(11.2px,32.0px) scale(.45)}43.28%,88.38%{opacity:1;transform:translate(0,0) scale(1)}44.08%,89.18%{opacity:.85;transform:translate(7.3px,20.8px) scale(.85)}}
 .chair-spark-5{animation-name:chair-burst-5}@keyframes chair-burst-5{0%,43.40%,45.10%,88.50%,90.20%,100%{opacity:0;transform:translate(18.8px,44.0px) scale(.45)}43.50%,88.60%{opacity:1;transform:translate(0,0) scale(1)}44.30%,89.40%{opacity:.85;transform:translate(12.2px,28.6px) scale(.85)}}
 @media(prefers-reduced-motion:reduce){.chair-sign,.chair-spark{display:none!important}.chair-thigh,.chair-shin,.chair-stick-body{animation:none!important}}
+
+/* Separate shoulder, elbow, wrist, palm and pointing finger. Sign grip is a different pose. */
+.chair-stick-point{animation:chair-natural-point 20s ease-in-out infinite;transform-origin:40px 37px;transform-box:view-box}.chair-holding-arm{opacity:0;animation:chair-hold-visible 20s linear infinite}.chair-point-direction{animation-timing-function:steps(1,end)}
+@keyframes chair-natural-point{0%,10%,33%,44%,50%,58%,80%,92%,100%{transform:rotate(0deg);opacity:1}15%,25%,47%,64%,74%,96%{transform:rotate(-8deg);opacity:1}34%,81%{opacity:1;transform:rotate(-4deg)}36%,41.4%,83%,86.4%{opacity:0;transform:rotate(0deg)}42%,45%,87%,91%{opacity:1;transform:rotate(0deg)}}
+@keyframes chair-hold-visible{0%,34%,42%,81%,87%,100%{opacity:0}36%,41.4%,83%,86.4%{opacity:1}}
+@keyframes chair-sign-raise{0%,34%,42%,81%,87%,100%{opacity:0;transform:scale(.3)}36%,41.4%,83%,86.4%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.chair-holding-arm{display:none!important}.chair-stick-point{opacity:1;animation:none!important;transform:none!important}}
 </style><link rel="stylesheet" href="/pata-zidle/gramofon.css?v=2">
 <script src="/pata-zidle/gramofon-skladby.js?v=3" defer></script>
 <script src="/pata-zidle/gramofon.js?v=1" defer></script><script src="/pata-zidle/radio-compat.js?v=1" defer></script>
@@ -162,7 +169,7 @@
         <ellipse class="chair-stick-mouth" cx="40" cy="23" rx="3.3" ry="1.8" fill="#ff53d8" stroke="none"/>
         <path d="M40 31V56"/>
         <path class="chair-stick-arm" d="M40 37L24 45L15 34"/>
-        <g class="chair-point-direction"><g class="chair-stick-point"><path d="M40 37L60 43L68 62"/><path d="M68 62L69 70"/><g class="chair-sparks"><circle class="chair-spark chair-spark-0" cx="69" cy="69" r="1.8" fill="#5dffed" stroke="none"/><circle class="chair-spark chair-spark-1" cx="69" cy="69" r="2.5" fill="#ff58d2" stroke="none"/><circle class="chair-spark chair-spark-2" cx="69" cy="69" r="1.8" fill="#fbdf7f" stroke="none"/><circle class="chair-spark chair-spark-3" cx="69" cy="69" r="2.5" fill="#91ff3f" stroke="none"/><circle class="chair-spark chair-spark-4" cx="69" cy="69" r="1.8" fill="#5dffed" stroke="none"/><circle class="chair-spark chair-spark-5" cx="69" cy="69" r="2.5" fill="#ff58d2" stroke="none"/></g><g class="chair-stick-emphasis" stroke="#ff50d7" stroke-width="2.5"><path d="M72 54l7-3M73 62l8 1M71 69l6 5"/></g></g></g>
+        <g class="chair-point-direction"><g class="chair-stick-point" aria-hidden="true"><path class="chair-real-upper-arm" d="M40 37Q48 40 56 46"/><path class="chair-real-forearm" d="M56 46Q61 52 65 59"/><g class="chair-real-hand" stroke="currentColor" stroke-width="2.3"><path d="M65 59Q68 58 70 61L72 65Q71 67 69 66L67 63" fill="#06080a"/><path d="M69 64L71 70M67 64L68 66M65 63L66 66"/><path d="M65 61L62.5 63.5"/></g><g class="chair-sparks"><circle class="chair-spark chair-spark-0" cx="71" cy="72" r="1.8" fill="#5dffed" stroke="none"/><circle class="chair-spark chair-spark-1" cx="71" cy="72" r="2.5" fill="#ff58d2" stroke="none"/><circle class="chair-spark chair-spark-2" cx="71" cy="72" r="1.8" fill="#fbdf7f" stroke="none"/><circle class="chair-spark chair-spark-3" cx="71" cy="72" r="2.5" fill="#91ff3f" stroke="none"/><circle class="chair-spark chair-spark-4" cx="71" cy="72" r="1.8" fill="#5dffed" stroke="none"/><circle class="chair-spark chair-spark-5" cx="71" cy="72" r="2.5" fill="#ff58d2" stroke="none"/></g></g></g>
         <g class="chair-thigh chair-thigh-a"><path d="M40 56L40 71"/><g class="chair-shin chair-shin-a"><path d="M40 71L40 87H47"/></g></g>
         <g class="chair-thigh chair-thigh-b"><path d="M40 56L40 71"/><g class="chair-shin chair-shin-b"><path d="M40 71L40 87H47"/></g></g>
         <g class="chair-sign" aria-hidden="true" stroke="#fff4cc">
@@ -170,6 +177,7 @@
           <rect x="46" y="2" width="35" height="33" rx="3" fill="#081418" stroke="#f8c46c" stroke-width="2.2"/>
           <g class="chair-sign-arrow" stroke="#83ff43" stroke-width="3.6"><path d="M63.5 9V26M56 19L63.5 26L71 19"/></g>
         </g>
+        <g class="chair-holding-arm" stroke="currentColor" aria-hidden="true"><path d="M40 37Q48 41 54 48L60 50"/><path d="M59 48Q62 46.5 64 49L63.4 53Q61 54.5 59 51.8Z" fill="#06080a" stroke-width="2"/><path d="M59.7 49.5L62.5 50.2M59.7 51L62.3 51.7" stroke-width="1.3"/></g>
 
       </g>
     </svg>

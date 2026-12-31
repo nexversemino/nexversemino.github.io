@@ -27,7 +27,7 @@
 .chair-hero img,.chair-gallery img{display:block;width:100%;height:auto;border-radius:.45rem;border:1px solid var(--border)}
 .chair-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.3rem}
 .chair-actions a{display:inline-flex;align-items:center;min-height:44px;padding:.6rem 1rem;font-size:.77rem;letter-spacing:.075em;text-decoration:none}
-.chair-actions a:hover{color:var(--primary-foreground);background:var(--neon-cyan)}
+
 .chair-sections,.chair-gallery,.chair-radio-tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
 .chair-sections{margin:2rem 0}
 .chair-sections h2{font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.13;margin:1.5rem 0 1rem}.chair-sections p{margin:0}
@@ -55,7 +55,60 @@
 .chair-era-blend img:first-child{filter:sepia(.38) brightness(1.18) contrast(1.09)}
 .chair-era-blend img:last-child{filter:brightness(1.12);-webkit-mask-image:linear-gradient(to right,#000 49%,transparent 51%);mask-image:linear-gradient(to right,#000 49%,transparent 51%)}
 .chair-films{min-width:0}.chair-hero .chair-films>figure+figure{margin-top:1.15rem}#trailer-blood-on-the-frame{scroll-margin-top:7rem}
-</style><link rel="stylesheet" href="/pata-zidle/gramofon.css?v=2">
+
+/* Scoped homepage-style CTAs, plus a pointer-only animated guide. */
+.chair-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.55rem}
+.chair-actions .chair-button,.chair-cast-guide .chair-cast-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:54px;padding:1rem 1.65rem;box-sizing:border-box;font-size:.875rem;font-weight:700;letter-spacing:.13em;text-align:center;text-decoration:none;line-height:1.35;border-radius:0;
+}
+.chair-actions .chair-button.bg-neon-gradient,.chair-cast-guide .chair-cast-button.bg-neon-gradient{color:#090909}
+.chair-actions .chair-button:not(.bg-neon-gradient){color:var(--foreground,#fff)}
+.chair-actions .chair-button:not(.bg-neon-gradient):hover{color:var(--neon-pink);border-color:var(--neon-pink)}
+.chair-cast-guide{position:relative;isolation:isolate;width:100%;max-width:100%;padding:84px 0 76px;margin-top:15px;overflow:visible}
+.chair-cast-guide .chair-cast-button{display:flex;width:100%;min-height:60px;padding:1.1rem clamp(.8rem,3vw,2rem);font-size:clamp(.82rem,1.15vw,1.02rem);letter-spacing:.12em;text-transform:uppercase;position:relative;z-index:2}
+.chair-cast-guide .chair-cast-button svg{flex:0 0 21px}
+.chair-cast-guide .chair-cast-button span{min-width:0;overflow-wrap:anywhere}
+.chair-stick-bubble{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:1;display:grid;place-items:center;max-width:calc(100% - 150px);min-width:min(160px,54%);height:44px;padding:.4rem .8rem;border:1px solid var(--neon-pink,#ff45cc);color:#fff;background:#080608;box-shadow:0 0 14px #ff42b84d;text-align:center;font-size:clamp(.63rem,1.2vw,.78rem);font-weight:700;letter-spacing:.08em;pointer-events:none}
+.chair-stick-bubble:after{content:"";position:absolute;left:15%;bottom:-7px;width:12px;height:12px;background:#080608;border-right:1px solid var(--neon-pink,#ff45cc);border-bottom:1px solid var(--neon-pink,#ff45cc);transform:rotate(45deg)}
+.chair-speech{grid-area:1/1;white-space:nowrap;animation:chair-chat 9s linear infinite}
+.chair-speech.speech-two{animation-delay:-6s}.chair-speech.speech-three{animation-delay:-3s}
+@keyframes chair-chat{0%,30%{opacity:1}32%,98%{opacity:0}100%{opacity:1}}
+.chair-stickman{position:absolute;top:0;left:0;width:67px;height:76px;z-index:3;pointer-events:none;color:#f5fbff;filter:drop-shadow(0 0 4px #00e9ff);animation:chair-walk-around 9s linear infinite}
+.chair-stickman svg{width:100%;height:100%;overflow:visible;transform-origin:center;animation:chair-face 9s steps(1,end) infinite}
+.chair-stick-body{animation:chair-bob .42s ease-in-out infinite alternate}
+.chair-stick-mouth{transform-origin:40px 23px;animation:chair-talk .34s linear infinite alternate}
+.chair-stick-leg{transform-box:view-box;transform-origin:40px 56px;animation:chair-step .52s ease-in-out infinite alternate}
+.chair-stick-leg.leg-two{animation-delay:-.52s}
+.chair-stick-arm{transform-box:view-box;transform-origin:40px 37px;animation:chair-arm .52s ease-in-out infinite alternate}
+.chair-stick-point{transform-box:view-box;transform-origin:40px 37px;animation:chair-point-hard .34s ease-in-out infinite alternate}
+.chair-stick-emphasis{animation:chair-emphasis .33s steps(1,end) infinite alternate}
+@keyframes chair-walk-around{
+ 0%,10%{left:0;top:3px}36%,45%{left:calc(100% - 67px);top:3px}
+ 50%,58%{left:calc(100% - 67px);top:calc(100% - 76px)}
+ 83%,91%{left:0;top:calc(100% - 76px)}100%{left:0;top:3px}
+}
+@keyframes chair-face{0%,35%{transform:scaleX(1)}36%,82%{transform:scaleX(-1)}83%,100%{transform:scaleX(1)}}
+@keyframes chair-bob{to{transform:translateY(-2px)}}
+@keyframes chair-talk{to{transform:scaleY(2.2)}}
+@keyframes chair-step{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes chair-arm{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes chair-point-hard{from{transform:rotate(-15deg)}to{transform:rotate(21deg)}}
+@keyframes chair-emphasis{50%{opacity:.12}}
+@media(max-width:540px){
+ .chair-actions{gap:.65rem}.chair-actions .chair-button{width:100%;padding:.9rem 1rem;min-height:50px}
+ .chair-cast-guide{padding-top:72px;padding-bottom:68px;margin-top:10px}
+ .chair-cast-guide .chair-cast-button{letter-spacing:.055em;font-size:.82rem;padding:.9rem .65rem}
+ .chair-stickman{width:58px;height:66px;animation-name:chair-walk-around-small}
+ .chair-stick-bubble{top:7px;min-width:0;max-width:calc(100% - 105px);padding:.35rem .45rem;font-size:.65rem}
+ @keyframes chair-walk-around-small{0%,10%{left:0;top:2px}36%,45%{left:calc(100% - 58px);top:2px}50%,58%{left:calc(100% - 58px);top:calc(100% - 66px)}83%,91%{left:0;top:calc(100% - 66px)}100%{left:0;top:2px}}
+}
+@media(prefers-reduced-motion:reduce){
+ .chair-cast-guide *{animation:none!important;transition:none!important}
+ .chair-stickman{left:0;top:3px}
+ .chair-speech.speech-two,.chair-speech.speech-three{display:none}
+}
+
+.chair-point-direction{transform-box:view-box;transform-origin:40px 37px;animation:chair-direct 9s steps(1,end) infinite}@keyframes chair-direct{0%,49%{transform:rotate(0)}50%,91%{transform:rotate(-105deg)}92%,100%{transform:rotate(0)}}</style><link rel="stylesheet" href="/pata-zidle/gramofon.css?v=2">
 <script src="/pata-zidle/gramofon-skladby.js?v=3" defer></script>
 <script src="/pata-zidle/gramofon.js?v=1" defer></script><script src="/pata-zidle/radio-compat.js?v=1" defer></script>
 </head>
@@ -66,7 +119,35 @@
 <h1 class="font-display font-light"><em class="text-neon-gradient" data-orb="bounce" data-orb-color="var(--neon-pink)">Pátá židle</em></h1>
 <p>Na Štědrý večer vypadne z rodinného alba fotografie. Na rubu stojí: <em>Babička Hana, Vánoce 1954.</em> Haninu vraždu nikdo nevyřešil. Když se ke snímku vrátíte o samotě, ocitnete se v ulicích téhož města, jen o desítky let dřív.</p>
 <p>Nikdo vám neřekne, kam jít. V moderním oblečení budíte podezření a na druhé straně ulice si vás lidé všimnou dřív, než je stihnete oslovit. Viktor je jeden z mála, kdo vás pozve dál. U něj můžete začít zjišťovat, co se tehdy stalo.</p>
-<div class="chair-actions font-mono uppercase"><a class="chair-button border border-neon-cyan text-neon-cyan" href="#nahlad">Záběry ze hry</a><a class="chair-button border border-neon-cyan text-neon-cyan" href="#radio-1954">Poslechnout Rádio 1954</a></div>
+<div class="chair-actions font-mono uppercase" aria-label="Rychlé odkazy Páté židle">
+  <a class="chair-button block bg-neon-gradient px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground" href="#nahlad">Záběry ze hry</a>
+  <a class="chair-button block border border-border px-8 py-4 font-mono text-sm uppercase tracking-widest transition hover:border-neon-pink hover:text-neon-pink" href="#radio-1954">Poslechnout Rádio 1954</a>
+</div>
+<div class="chair-cast-guide" aria-label="Uzamčená sekce pro dabéry">
+  <div class="chair-stick-bubble font-mono" aria-hidden="true">
+    <span class="chair-speech speech-one">DABÉŘI, TUDY!</span>
+    <span class="chair-speech speech-two">TADY! TADY!</span>
+    <span class="chair-speech speech-three">MÁŠ HESLO? KLIKNI!</span>
+  </div>
+  <a class="chair-button chair-cast-button block bg-neon-gradient px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground" href="/pata-zidle/daberi/">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="21" height="21"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V6a5 5 0 0 1 10 0v4M12 14v4"/></svg>
+    <span>PRO DABÉRY &nbsp;·&nbsp; UZAMČENÁ ČÁST</span>
+  </a>
+  <div class="chair-stickman" aria-hidden="true">
+    <svg viewBox="0 0 84 96" width="84" height="96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <g class="chair-stick-body">
+        <circle cx="40" cy="17" r="13" fill="#06080a"/><circle cx="35" cy="15" r="1" fill="currentColor" stroke="none"/><circle cx="45" cy="15" r="1" fill="currentColor" stroke="none"/>
+        <ellipse class="chair-stick-mouth" cx="40" cy="23" rx="3.3" ry="1.8" fill="#ff53d8" stroke="none"/>
+        <path d="M40 31V56"/>
+        <path class="chair-stick-arm" d="M40 37L24 45L15 34"/>
+        <g class="chair-point-direction"><g class="chair-stick-point"><path d="M40 37L60 43L68 62"/><path d="M68 62L69 70"/><g class="chair-stick-emphasis" stroke="#ff50d7" stroke-width="2.5"><path d="M72 54l7-3M73 62l8 1M71 69l6 5"/></g></g></g>
+        <path class="chair-stick-leg leg-one" d="M40 56L30 70L24 88H16"/>
+        <path class="chair-stick-leg leg-two" d="M40 56L50 70L56 88H64"/>
+
+      </g>
+    </svg>
+  </div>
+</div>
 </div><div class="chair-films" aria-label="Videa z Páté židle">
 <figure class="chair-walkthrough" id="trailer-blood-on-the-frame">
 <video controls playsinline preload="none" width="1920" height="1080" poster="/pata-zidle/blood-on-the-frame-poster.jpg?v=20261229-pekarna-radio" aria-label="Pátá židle: Blood on the Frame, filmový trailer">
